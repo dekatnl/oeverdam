@@ -2,17 +2,20 @@
 <style>
 *{box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}body{margin:0;background:#58b9ce;font:14px system-ui;color:#12383b}html,body{overflow:hidden;overscroll-behavior:none;height:100%}canvas{position:fixed;inset:0;touch-action:none;-webkit-touch-callout:none}button:disabled{opacity:.42}#bubble{position:fixed;pointer-events:none;transform:translate(-50%,-100%);background:#103638;color:white;border:2px solid #ffda79;padding:7px 12px;border-radius:12px;font-weight:700;white-space:nowrap}header,footer,aside,dialog{background:#12373bee;color:white;border:1px solid #ffffff40;border-radius:22px;padding:10px;box-shadow:0 6px 20px #163c4444}header,footer{position:fixed;left:50%;transform:translateX(-50%);width:min(96%,480px)}header{top:calc(env(safe-area-inset-top) + 8px)}footer{bottom:calc(env(safe-area-inset-bottom) + 8px)}div,nav{display:flex;align-items:center;justify-content:space-between;gap:4px}button{border:none;background:#ffffff16;color:inherit;border-radius:13px;font:bold 14px system-ui;min-height:44px;min-width:44px}button:active{transform:scale(.94)}b{font-size:18px}small{display:block;color:#a6e2d5;font-size:12px}section{padding:5px}nav button{flex:1;font-size:11px;padding:6px 0}i{display:block;font:23px system-ui}.on,#yes,dialog button{background:#ffda79;color:#183d39}.on small{color:inherit}aside{position:fixed;right:9px;bottom:calc(168px + env(safe-area-inset-bottom));display:grid;padding:4px;gap:3px}#msg{padding:4px;font-size:13px;flex:1}dialog{width:min(90%,375px);line-height:1.55;background:#12373b;padding:22px}dialog::backdrop{background:#12373b77}dialog button{width:100%;margin-top:8px}#reset{background:#ffffff18;color:white}#bar{margin-bottom:7px}#yes{padding:0 12px}
 [hidden]{display:none!important}header,footer,aside{background:linear-gradient(145deg,#153f43fa,#092f37fa)}#yes{background:#83f0bd;font-size:15px;min-width:120px}#bar{min-height:48px}#msg{line-height:1.28}#abort{font-size:20px}nav button{border:1px solid #ffffff17;font-size:12px}nav button.on{box-shadow:inset 0 -3px #d39138}#stats{border-top:1px solid #ffffff25;margin-top:3px}#stats strong{font-size:16px}aside button{font-size:19px}#bubble{font-size:13px}body{background:linear-gradient(#57baca,#2e99b9)}@media(max-width:365px){nav{gap:2px}footer{padding:7px}nav button{font-size:11px}#msg{font-size:12px}#yes{min-width:105px;padding:0 6px}}
-dialog{max-height:80dvh;overflow:auto;touch-action:pan-y}dialog *{touch-action:pan-y}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}nav button{padding:3px 1px;line-height:18px}nav i{display:inline;font-size:16px;margin-right:3px}nav small{display:inline;margin-left:3px;font-size:11px}nav .zone{background:var(--tone);color:#082e33;font-weight:800;position:relative;padding:4px 1px 9px}nav .zone small{display:block;color:inherit;line-height:14px}nav .zone.on{outline:2px solid white;outline-offset:-2px;box-shadow:inset 0 0 0 4px #143f42}nav .zone em{position:absolute;height:4px;bottom:5px;left:12%;width:76%;border-radius:8px;background:#082e3338}nav .zone em.active{background:#12373b}aside{bottom:calc(196px + env(safe-area-inset-bottom))}#bar{margin-bottom:4px}#msg{font-size:12px}#layers{font-size:12px}#tools button[data-t="7"]{color:#fff;background:#a06039}#tools button[data-t="7"] em.active{background:white}@media(max-width:370px){nav i{display:none}nav button{font-size:11px}#stats strong{font-size:14px}}</style>
+dialog{max-height:80dvh;overflow:auto;touch-action:pan-y}dialog *{touch-action:pan-y}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}nav button{padding:3px 1px;line-height:18px}nav i{display:inline;font-size:16px;margin-right:3px}nav small{display:inline;margin-left:3px;font-size:11px}nav .zone{background:var(--tone);color:#082e33;font-weight:800;position:relative;padding:4px 1px 9px}nav .zone small{display:block;color:inherit;line-height:14px}nav .zone.on{outline:2px solid white;outline-offset:-2px;box-shadow:inset 0 0 0 4px #143f42}nav .zone em{position:absolute;height:4px;bottom:5px;left:12%;width:76%;border-radius:8px;background:#082e3338}nav .zone em.active{background:#12373b}aside{bottom:calc(196px + env(safe-area-inset-bottom))}#bar{margin-bottom:4px}#msg{font-size:12px}#layers{font-size:12px}#tools button[data-t="7"]{color:#fff;background:#a06039}#tools button[data-t="7"] em.active{background:white}@media(max-width:370px){nav i{display:none}nav button{font-size:11px}#stats strong{font-size:14px}}#nets{font-size:12px;background:#a5edd4;color:#12383b}#nets.warn{background:#ff9979}#nets.on{background:#ffdb78}#panel{padding:16px;max-height:85dvh;font-size:13px}#panel p{margin:9px 0}#rows{padding:0}#rows button{padding:9px 11px;text-align:left;background:#ffffff0e;color:white;border:1px solid #ffffff1a}#rows button.active{border-color:#7fe4c3;background:#255655}#rows strong{font-size:15px}#rows small{font-weight:500;line-height:1.55}#rows span{float:right}#rows progress{width:100%;height:7px;display:block;margin:6px 0}#rows .add{margin:5px 0 0;background:#ffda79;color:#12383b;font-size:13px;text-align:center;padding:5px}#rows article{display:grid;grid-template-columns:1fr 94px;gap:6px}#rows article button{margin:4px 0}#summary button{margin:0;width:44px;min-height:44px}#panel #heat{background:#8dedc7}#panel small{line-height:1.4}#panel::backdrop{background:#0b2836a8}aside{gap:4px}aside button{min-height:44px}#panel{overscroll-behavior:contain}@media(max-height:710px){aside{grid-template-columns:44px 44px}#layers{grid-column:span 2}}</style>
 <canvas id=c></canvas><output id=bubble hidden></output><header><div><button onclick="help()">☰</button><section style="flex:1"><b>Oeverdam</b><small id=stage></small></section><button id=speed onclick="rate=(rate+1)%3;speed.textContent=['Ⅱ','1×','3×'][rate]">1×</button></div><div id=stats></div></header>
-<aside><button id=layers onclick="overlay=!overlay;this.classList.toggle('on',overlay);draw()">Lagen</button><button onclick="zoom(1.25)">＋</button><button onclick="zoom(.8)">−</button><button onclick="X=Y=0;draw()">◎</button></aside>
+<dialog id=panel><div><b>Voorzieningen</b><button style="width:44px;margin:0" onclick="panel.close()">×</button></div><p id=summary></p><section id=rows></section>
+<button id=heat onclick="panel.close();selectTool(5);view=chosen;draw()">Toon op kaart</button>
+<p>Elke dienst start met 6 eenheden per wegennet. Bouw naast een weg. Bij een tekort stopt nieuwbouw op dat net en daalt het aantal woonplekken en banen naar verhouding, tot minimaal de helft.</p><small>Geel op de kaart betekent bijna vol. Rood betekent tekort. Tik met Hand op een weg of gebouw voor het bijbehorende net.</small></dialog>
+<aside><button id=nets onclick="openNet()">Netten</button><button id=layers onclick="overlay=view<0&&!overlay;view=-1;draw()">Lagen</button><button onclick="zoom(1.25)">＋</button><button onclick="zoom(.8)">−</button><button onclick="X=Y=0;draw()">◎</button></aside>
 <footer><div id=bar><span id=msg></span><button id=undoBtn onclick="reverseBuild()">↶ Herstel</button><button id=abort aria-label="Annuleren" onclick="selectTool(5)">×</button><button id=yes onclick="build()">Sloop</button></div><nav id=tools></nav></footer>
-<dialog id=info><b>Oeverdam · 0.3</b><p>Leg een weg aan. Kies een kleur en sleep een rechthoek naast de weg. Tik op Akkoord. Water en bezette vakken worden overgeslagen.</p>
-<p>Per maand kan per kleur één gebouw ontstaan. Een vol balkje betekent vraag. Een weg bedient maximaal drie vakken diep via dezelfde kleur. Een uitroepteken betekent dat de weg ontbreekt.</p>
+<dialog id=info><b>Oeverdam · 0.4</b><p>Leg een weg aan. Kies een kleur en sleep een rechthoek naast de weg. Tik op Akkoord. Water en bezette vakken worden overgeslagen.</p>
+<p>Open <strong>Netten</strong> om voorzieningen naast de weg te bouwen. Elke losse groep wegen start met 6 eenheden per dienst. Leidingen en kabels lopen automatisch onder de straat. Verbind wegen om installaties te delen. De basis blijft 6 per dienst na samenvoegen.</p><p>Per maand kan per kleur één gebouw ontstaan. Een vol balkje betekent vraag. Een weg bedient maximaal drie vakken diep via dezelfde kleur. Een uitroepteken betekent dat de weg ontbreekt.</p>
 <p>🟩 Wonen · 8 plekken. Vanaf 100 inwoners kunnen huizen bij een park bij voldoende vraag flats worden met 24 plekken. Een park binnen twee vakken geeft nog 4 extra plekken.</p>
 <p>🟦 Winkels · 8 banen, vanaf 4 inwoners.<br>🟨 Industrie · 16 banen, vanaf 2 inwoners bij behoefte aan werk.<br>🟫 Landbouw · 5 banen en €3 per maand.</p>
-<p>Zonder werk komen maximaal 4 pioniers. Tik met Hand op een vak voor details. Met de lagenknop zie je alle kleuren. Sloop verwijdert ook de zone.</p><small id=report></small><button onclick="info.close()">Verder bouwen</button><button id=reset onclick="if(confirm('Oeverdam wissen en opnieuw beginnen?')){s=fresh();historyOps=[];clearMark();X=Y=0;info.close();save();selectTool(5)}">Opnieuw beginnen</button></dialog>
+<p>Zonder werk komen maximaal 4 pioniers. Tik met Hand op een vak voor details. Met de lagenknop zie je alle kleuren. Sloop verwijdert ook de zone.</p><small id=report></small><button onclick="info.close()">Verder bouwen</button><button id=reset onclick="if(confirm('Oeverdam wissen en opnieuw beginnen?')){s=fresh();view=-1;overlay=false;focused=null;historyOps=[];clearMark();X=Y=0;info.close();save();selectTool(5)}">Opnieuw beginnen</button></dialog>
 <script>
-const g=c.getContext('2d'),names=['Sloop','Weg','Wonen','Winkels','Park','Hand','Industrie','Landbouw'],cost=[0,20,12,16,65,0,20,8],key='oeverdam01',fresh=()=>({a:{},dev:{},cash:1300,p:0,m:0,level:0})
+const g=c.getContext('2d'),names=['Sloop','Weg','Wonen','Winkels','Park','Hand','Industrie','Landbouw','Windmolen','Watertoren','Zuivering','Milieustraat'],cost=[0,20,12,16,65,0,20,8,180,145,135,110],key='oeverdam01',fresh=()=>({a:{},dev:{},cash:1300,p:0,m:0,level:0})
 let s=fresh(),X=0,Y=0,z=1.28,tool=5,path=[],rate=1,W,H,cap,jobs,net,warning=''
 try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
 const colors={2:'#4bdd87',3:'#56baff',6:'#ffcf45',7:'#bf8050'},zones=[2,3,6,7],zone=t=>zones.includes(t)
@@ -24,27 +27,69 @@ function adj(k){return [1,-1,100,-100].filter(d=>s.a[k+d]==1)}
 function bridge(k){let y=Math.round(k/100);return water(k-100*y,y)}
 function price(k,t){return t===1&&bridge(k)?80:cost[t]||0}
 function total(){return path.reduce((v,k)=>v+price(k,tool),0)}
+const service=['Stroom','Drinkwater','Riolering','Afval'],size=[28,26,24,20],fee=[5,4,4,3],loads={2:[2,2,2,1],3:[3,1,1,2],6:[5,3,3,4],7:[1,4,1,1]},steps=[1,-1,100,-100]
+let grids=[],gridAt=new Map(),view=-1,chosen=0,focused=null,selected=0
 function connected(){
- let seen=new Set(),pending=[]
- for(let id in s.a)if(zone(s.a[id])&&adj(+id).length){seen.add(+id);pending.push(+id)}
+ grids=[];gridAt=new Map()
+ const cells=Object.keys(s.a).map(Number),seen=new Set()
+ for(let k of cells){
+ if(s.a[k]!==1||gridAt.has(k))continue
+ let r={id:grids.length,used:[0,0,0,0],max:[6,6,6,6],roads:0}
+ grids.push(r);gridAt.set(k,r)
+ let q=[k]
+ for(let j=0;j<q.length;j++){
+ let a=q[j];r.roads++
+ for(let d of steps){let b=a+d;if(s.a[b]===1&&!gridAt.has(b)){gridAt.set(b,r);q.push(b)}}
+ }
+ }
+ let pending=[]
+ for(let k of cells){
+ let t=s.a[k];if(!zone(t)&&t<8)continue
+ let r=gridAt.get(k+adj(k)[0]);if(!r)continue
+ gridAt.set(k,r)
+ if(t>=8)r.max[t-8]+=size[t-8]
+ else{seen.add(k);pending.push(k)}
+ }
  for(let depth=1;depth<3;depth++){
  let next=[]
- for(let k of pending)for(let d of [1,-1,100,-100])if(s.a[k+d]===s.a[k]&&!seen.has(k+d)){seen.add(k+d);next.push(k+d)}
+ for(let k of pending)for(let d of steps)if(s.a[k+d]===s.a[k]&&!seen.has(k+d)){seen.add(k+d);gridAt.set(k+d,gridAt.get(k));next.push(k+d)}
  pending=next
+ }
+ for(let k of seen)if(s.dev[k]){
+ let r=gridAt.get(k);loads[s.a[k]].forEach((n,i)=>r.used[i]+=n*(s.dev[k]===2?3:1))
+ }
+ for(let r of grids){
+ r.lack=service.map((_,i)=>i).filter(i=>r.used[i]>r.max[i])
+ r.ratio=Math.max(.5,Math.min(1,...r.max.map((n,i)=>n/(r.used[i]||1))))
  }
  return seen
 }
+function openNet(){
+ calc();let r=gridAt.get(focused)||grids.find(r=>r.lack.length)||grids[0]
+ selected=r?.id||0;chosen=r?.lack[0]??Math.max(0,view);showNet();panel.showModal()
+}
+function showNet(){
+ let r=grids[selected]||{used:[0,0,0,0],max:[6,6,6,6],roads:0}
+ summary.innerHTML=grids.length?'<div><button onclick="selected=(selected+grids.length-1)%grids.length;showNet()">‹</button>Net '+(selected+1)+' van '+grids.length+' · '+r.roads+' wegvakken<button onclick="selected=(selected+1)%grids.length;showNet()">›</button></div>':'Begin met een weg. Hieronder zie je de startcapaciteit.'
+ rows.innerHTML=service.map((name,i)=>{
+ let n=r.used[i],m=r.max[i],color=n>m?'#ff9b80':n>=.8*m?'#ffda79':'#83f0bd'
+ return '<article><button class="'+(chosen===i?'active':'')+'" onclick="chosen='+i+';showNet()"><span style="color:'+color+'">'+n+' / '+m+'</span><strong>'+name+'</strong><progress style="accent-color:'+color+'" max="'+m+'" value="'+n+'"></progress><small>'+names[i+8]+' +'+size[i]+' · €'+fee[i]+'/mnd</small></button><button class="add" onclick="panel.close();view='+i+';selectTool('+(i+8)+')">Bouw<br>€'+cost[i+8]+'</button></article>'
+ }).join('')
+ heat.textContent=service[chosen]+' op de kaart'
+}
+function netHint(r,i){return 'Net '+(r.id+1)+' · '+service[i]+' '+r.used[i]+'/'+r.max[i]+(r.used[i]>r.max[i]?' · tekort':'')}
+function nearNet(k){return gridAt.get(k+adj(k)[0])}
 function nearPark(k){for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(s.a[k+i+j*100]==4)return true;return false}
 function calc(){
  access=connected();cap=jobs=0;counts={2:0,3:0,6:0,7:0}
  let expense=0
  for(let id in s.a){
  let k=+id,t=s.a[k]
- if(!zone(t)){expense+=t===4?2:1;continue}
+ if(!zone(t)){expense+=t>=8?fee[t-8]:t===4?2:1;continue}
  if(!s.dev[k]||!access.has(k))continue
  counts[t]++
- if(t===2)cap+=(s.dev[k]===2?24:8)+(nearPark(k)?4:0)
- else jobs+=({3:8,6:16,7:5})[t]
+ let ratio=gridAt.get(k).ratio; if(t===2)cap+=Math.floor(((s.dev[k]===2?24:8)+(nearPark(k)?4:0))*ratio)
+ else jobs+=Math.floor(({3:8,6:16,7:5})[t]*ratio)
  }
  demand={2:cap===0||cap<=Math.min(s.p+5,jobs+4),3:s.p>=4+counts[3]*12,6:s.p>=2&&jobs<s.p+10,7:counts[7]===0||s.p>=counts[7]*14}
  net=12+s.p*2+Math.min(s.p,jobs)+counts[7]*3+counts[6]*4-expense
@@ -53,13 +98,13 @@ function tick(){
  calc()
  for(let t of zones){
  if(!demand[t])continue
- let land=[...access].filter(k=>s.a[k]===t)
+ let land=[...access].filter(k=>s.a[k]===t&&!gridAt.get(k).lack.length)
  let k=land.find(k=>!s.dev[k])
  if(t===2&&s.p>=100){
  let flat=land.find(k=>s.dev[k]===1&&nearPark(k))
- if(flat!==undefined&&(k===undefined||s.m%2===0)){s.dev[flat]=2;continue}
+ if(flat!==undefined&&(k===undefined||s.m%2===0)){s.dev[flat]=2;calc();continue}
  }
- if(k!==undefined)s.dev[k]=1
+ if(k!==undefined){s.dev[k]=1;calc()}
  }
  calc();s.p+=Math.max(-3,Math.min(2+Math.floor(s.p/25),Math.min(cap,jobs+4)-s.p))
  s.level=Math.max(s.level,+!!Object.keys(s.a).length,s.p>=24?1.5:0,s.p>=100?2:0,s.p>=500?3:0)
@@ -67,7 +112,12 @@ function tick(){
 }
 function help(){calc();report.textContent=warning+'Maand '+(s.m+1)+' · '+cap+' woonplaatsen · '+jobs+' banen. Maandsaldo inclusief €12 subsidie en onderhoud. Slopen levert de helft terug.';info.showModal()}
 function hud(){
-calc();stage.textContent=(s.level==3?'Metropool':s.level==2?'Stad':s.level==1.5?'Dorp':s.level?'Straat':'Leeg land')+' · maand '+(s.m+1)
+let bad=grids.find(r=>r.lack.length)
+nets.className=bad?'warn':view>=0?'on':''
+nets.textContent=bad?'Net !':'Netten'
+layers.textContent=view>=0?'Sluit':'Lagen'
+layers.classList.toggle('on',overlay||view>=0)
+stage.textContent=(s.level==3?'Metropool':s.level==2?'Stad':s.level==1.5?'Dorp':s.level?'Straat':'Leeg land')+' · maand '+(s.m+1)
 stats.innerHTML=['€ '+s.cash,(net>=0?'+':'')+net,s.p+'/'+cap,jobs].map((v,i)=>'<section><strong>'+v+'</strong><small>'+['Kas','Per maand','Bewoners','Banen'][i]+'</small></section>').join('')
 undoBtn.hidden=tool!==5
 undoBtn.disabled=!historyOps.length
@@ -76,6 +126,9 @@ yes.hidden=tool===5||!path.length||!!error()
 yes.textContent=tool?'✓ Akkoord  €'+total():'Sloop  +€'+Math.floor(price(path[0],s.a[path[0]])/2)
 for(let t of zones){let el=document.getElementById('d'+t);if(el)el.classList.toggle('active',!!demand[t])}
 const tips=['Tik om een vak te verwijderen.','Sleep een weg. Brug €80 per vak.','','','Kies een plek bij huizen.',!Object.values(s.a).includes(1)?'Begin met Weg. Sleep je eerste straat.':!Object.values(s.a).includes(2)?'Sleep een groene woonzone naast de weg.':jobs<=s.p?'Maak ruimte voor banen met een werkzone.':'Tik op een vak voor details. Balkjes tonen vraag.']
+if(tool>=8)tips[tool]=names[tool]+' · tik naast een weg. +'+size[tool-8]+' voor €'+fee[tool-8]+'/mnd.'
+if(view>=0&&tool===5)tips[5]=service[view]+' · groen is goed, geel bijna vol, rood tekort.'
+else if(bad&&tool===5)tips[5]=netHint(bad,bad.lack[0])+' · tik op Net !'
 msg.textContent=warning+(note||(zone(tool)?'Sleep een vlak bij de weg. '+(demand[tool]?'Er is vraag.':'Nog geen vraag.'):tips[tool]))
 }
 const historyLimit=25
@@ -91,10 +144,13 @@ function error(){
  if(!path.length)return 'Kies een vrije plek'
  if(tool===0)return s.a[path[0]]?'':'Hier staat niets'
  if(path.some(k=>s.a[k]))return 'Plek bezet'
+ if(tool>=8&&!adj(path[0]).length)return 'Kies een plek naast een weg'
  return total()>s.cash?'Te weinig geld':''
 }
 function selectTool(t){
  prior=null;clearMark();tool=t
+ if(t>=8)overlay=false
+ else view=-1
  tools.innerHTML=[5,1,4,0,...zones].map(i=>'<button data-t="'+i+'" style="--tone:'+colors[i]+'" class="'+(i===t?'on ':'')+(zone(i)?'zone':'')+'" onclick="selectTool('+i+')">'+(zone(i)?names[i]+'<small>€'+cost[i]+' / vak</small><em id="d'+i+'"></em>':'<i>'+({0:'⚒',1:'+',4:'♣',5:'✋'})[i]+'</i>'+names[i]+(i===5?'':'<small>'+(i?'€'+cost[i]:'½')+'</small>'))+'</button>').join('')
  draw()
 }
@@ -118,6 +174,31 @@ function reverseBuild(){
 function poly(col,...p){g.fillStyle=col;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill()}
 function oval(x,y,w,h,col){g.fillStyle=col;g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fill()}
 function tree(x,y,r){oval(x+3,y,r*1.25,r*.54,'#22593555');g.fillStyle='#77553e';g.fillRect(x-1,y-r,3,r);oval(x,y-r*1.3,r,r*1.25,'#227458');oval(x-1,y-r*1.65,r*.87,r,'#44a459');oval(x-2,y-r*2,r*.59,r*.6,'#89cb59')}
+function facility(t){
+ oval(4,2,24,10,'#22384044')
+ function box(x,y,w,h,a,b,c){
+ poly(a,x-w,y,x-w,y-h,x,y-h+w/2,x,y+w/2)
+ poly(b,x,y+w/2,x,y-h+w/2,x+w,y-h,x+w,y)
+ poly(c,x-w,y-h,x,y-h-w/2,x+w,y-h,x,y-h+w/2)
+ }
+ if(t===8){
+ box(0,0,13,4,'#aababa','#75818a','#ebf2ed')
+ poly('#fffefa',-4,-3,0,-42,2,-42,4,-3);poly('#abbdcb',1,-41,2,-42,4,-3,0,-3)
+ g.save();g.translate(0,-39);g.rotate(.26)
+ for(let i=0;i<3;i++){poly('#607784',0,2,-2,-8,0,-23,3,-6);poly('#fff',0,0,-2,-8,0,-23,2,-7);poly('#e75030',0,-23,-.8,-18,.8,-18);g.rotate(Math.PI*2/3)}
+ oval(0,0,4,4,'#486978');oval(-1,-1,3,3,'#ecfbff');g.restore()
+ }else if(t===9){
+ for(let x of [-9,0,9]){g.fillStyle='#61809a';g.fillRect(x-2,-25,4,27)}
+ oval(0,-19,15,7,'#336c97');g.fillStyle='#459ccb';g.fillRect(-15,-34,30,15)
+ g.fillStyle='#98deee';g.fillRect(-11,-33,5,16);oval(0,-34,15,7,'#b1e6f4');oval(0,-35,12,5,'#4884ae');oval(0,-38,5,2,'#d7f0ef')
+ }else if(t===10){
+ box(0,-6,16,8,'#96b4ae','#547983','#e5f4ed')
+ for(let x of [-10,10]){oval(x,4,11,6,'#465f71');oval(x,1,11,6,'#e7e6d3');oval(x,1,9,4,'#369bbb');oval(x-2,0,4,1,'#93e4eb')}
+ }else{
+ box(0,-4,18,14,'#438066','#236758','#7fcb85')
+ for(let i=0;i<3;i++)box(-12+10*i,3+i%2*4,6,6,'#536878','#31495a',['#ffd54e','#56baff','#fb9055'][i])
+ }
+}
 function tile(x,y){
 let k=x+y*100,t=s.a[k],n=Math.abs(Math.sin(x*12.9898+y*78.233)*43758.5453)%1,wet=water(x,y)
 if(wet&&t!==1){if(n<.22)oval(0,0,4+n*30,1,'#b3f3f982');return}
@@ -172,7 +253,14 @@ oval(-11,1,2,2,'#35566b')}
 else for(let i=0;i<20;i+=4)poly(i%8?'#fff':'#fa9642',-i,10-i/2,-i-4,8-i/2,-i-7,13-i/2,-i-3,15-i/2)
 g.restore()}
 if(zone(t)&&s.dev[k]&&!overlay){poly(colors[t],-18,8,0,17,18,8,0,13)}
-if(zone(t)&&!access.has(k)&&!path.includes(k)){oval(12,-24,8,8,'#ffb84c');g.fillStyle='#522';g.font='bold 14px system-ui';g.fillText('!',10,-19)}
+if(t>=8)facility(t)
+let r=gridAt.get(k)
+if(view>=0&&r){
+ let val=r.used[view]/r.max[view],col=val>1?'#ff543d':val>=.8?'#ffd140':'#1ada98'
+ poly(col+'77',-36,0,0,-18,36,0,0,18);g.strokeStyle=col;g.lineWidth=1.6;g.stroke()
+ if(t===1){oval(0,0,5,3,col)}
+}
+if(((zone(t)&&!access.has(k))||(t>=8&&!r)||(zone(t)&&s.dev[k]&&r?.lack.length&&view<0))&&!path.includes(k)){oval(12,-24,8,8,'#ffb84c');g.fillStyle='#522';g.font='bold 14px system-ui';g.fillText('!',10,-19)}
 if(path.includes(k)||mark.includes(k)){poly(invalid||tool===0?'#ff534877':'#fff17833',-36,0,0,-18,36,0,0,18);g.strokeStyle=invalid||tool===0?'#ff4030':'#fff889';g.lineWidth=3;g.stroke()}
 }
 function draw(){calc();
@@ -207,7 +295,7 @@ function preview(x,y){
  }
  let err=error(),label=zone(tool)?names[tool]+' × '+path.length:tool===1?(path.length+' vak'+(path.length===1?'':'ken')+(path.some(bridge)?' · brug':'')):names[tool]
  hint(err||(tool?label+' · €'+total():'Slopen?'),x,y,!!err)
- note=err||(tool===0?'Sloop bevestigen?':zone(tool)?label:label+' · voorbeeld')
+ note=err||(tool>=8?'Net '+(nearNet(path[0]).id+1)+' · +'+size[tool-8]+' '+service[tool-8].toLowerCase():tool===0?'Sloop bevestigen?':zone(tool)?label:label+' · voorbeeld')
  draw()
 }
 function pair(){
@@ -243,6 +331,10 @@ c.onpointerup=e=>{
  if(!drag){
  let [x,y]=initial,k=x+y*100,t=s.a[k]
  note=zone(t)?names[t]+' · '+(!access.has(k)?'geen weg binnen bereik':!s.dev[k]?demand[t]?'wacht op bouw':'wacht op vraag':t===2?(s.dev[k]===2?'Flat · niveau 2':'Huis · niveau 1')+' · '+((s.dev[k]===2?24:8)+(nearPark(k)?4:0))+' plekken':({3:'8 banen',6:'16 banen',7:'5 banen'})[t]):t===1&&bridge(k)?'Brug':names[t]||(water(x,y)?'Water':'Vrije grond')
+ focused=k
+ let r=gridAt.get(k)
+ if(r&&(view>=0||r.lack.length||t>=8||t===1))note=netHint(r,view>=0?view:t>=8?t-8:r.lack[0]??0)
+ if(t>=8&&!r)note=names[t]+' · geen weg'
  mark=[k];draw();clearTimeout(timer);timer=setTimeout(()=>{clearMark();draw()},3500)
  }
  return
@@ -256,5 +348,5 @@ let lastTouch=-1000;document.addEventListener('pointerup',e=>{if(e.pointerType==
  b.click()
 },true)
 document.addEventListener('click',e=>{if(e.detail!==0&&(performance.now()-lastTouch<500||e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents))e.stopImmediatePropagation()},true)
-onresize=resize;resize();selectTool(5);setInterval(()=>{if(rate&&!info.open&&!document.hidden)tick()},6000);setInterval(()=>{if(rate==2&&!info.open&&!document.hidden)tick()},3000)
+onresize=resize;resize();selectTool(5);setInterval(()=>{if(rate&&!info.open&&!panel.open&&!document.hidden)tick()},6000);setInterval(()=>{if(rate==2&&!info.open&&!panel.open&&!document.hidden)tick()},3000)
 </script></html>
