@@ -2,29 +2,69 @@
 <style>
 *{box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}body{margin:0;background:#58b9ce;font:14px system-ui;color:#12383b}html,body{overflow:hidden;overscroll-behavior:none;height:100%}canvas{position:fixed;inset:0;touch-action:none;-webkit-touch-callout:none}button:disabled{opacity:.42}#bubble{position:fixed;pointer-events:none;transform:translate(-50%,-100%);background:#103638;color:white;border:2px solid #ffda79;padding:7px 12px;border-radius:12px;font-weight:700;white-space:nowrap}header,footer,aside,dialog{background:#12373bee;color:white;border:1px solid #ffffff40;border-radius:22px;padding:10px;box-shadow:0 6px 20px #163c4444}header,footer{position:fixed;left:50%;transform:translateX(-50%);width:min(96%,480px)}header{top:calc(env(safe-area-inset-top) + 8px)}footer{bottom:calc(env(safe-area-inset-bottom) + 8px)}div,nav{display:flex;align-items:center;justify-content:space-between;gap:4px}button{border:none;background:#ffffff16;color:inherit;border-radius:13px;font:bold 14px system-ui;min-height:44px;min-width:44px}button:active{transform:scale(.94)}b{font-size:18px}small{display:block;color:#a6e2d5;font-size:12px}section{padding:5px}nav button{flex:1;font-size:11px;padding:6px 0}i{display:block;font:23px system-ui}.on,#yes,dialog button{background:#ffda79;color:#183d39}.on small{color:inherit}aside{position:fixed;right:9px;bottom:calc(168px + env(safe-area-inset-bottom));display:grid;padding:4px;gap:3px}#msg{padding:4px;font-size:13px;flex:1}dialog{width:min(90%,375px);line-height:1.55;background:#12373b;padding:22px}dialog::backdrop{background:#12373b77}dialog button{width:100%;margin-top:8px}#reset{background:#ffffff18;color:white}#bar{margin-bottom:7px}#yes{padding:0 12px}
 [hidden]{display:none!important}header,footer,aside{background:linear-gradient(145deg,#153f43fa,#092f37fa)}#yes{background:#83f0bd;font-size:15px;min-width:120px}#bar{min-height:48px}#msg{line-height:1.28}#abort{font-size:20px}nav button{border:1px solid #ffffff17;font-size:12px}nav button.on{box-shadow:inset 0 -3px #d39138}#stats{border-top:1px solid #ffffff25;margin-top:3px}#stats strong{font-size:16px}aside button{font-size:19px}#bubble{font-size:13px}body{background:linear-gradient(#57baca,#2e99b9)}@media(max-width:365px){nav{gap:2px}footer{padding:7px}nav button{font-size:11px}#msg{font-size:12px}#yes{min-width:105px;padding:0 6px}}
-</style>
+dialog{max-height:80dvh;overflow:auto;touch-action:pan-y}dialog *{touch-action:pan-y}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}nav button{padding:3px 1px;line-height:18px}nav i{display:inline;font-size:16px;margin-right:3px}nav small{display:inline;margin-left:3px;font-size:11px}nav .zone{background:var(--tone);color:#082e33;font-weight:800;position:relative;padding:4px 1px 9px}nav .zone small{display:block;color:inherit;line-height:14px}nav .zone.on{outline:2px solid white;outline-offset:-2px;box-shadow:inset 0 0 0 4px #143f42}nav .zone em{position:absolute;height:4px;bottom:5px;left:12%;width:76%;border-radius:8px;background:#082e3338}nav .zone em.active{background:#12373b}aside{bottom:calc(196px + env(safe-area-inset-bottom))}#bar{margin-bottom:4px}#msg{font-size:12px}#layers{font-size:12px}#tools button[data-t="7"]{color:#fff;background:#a06039}#tools button[data-t="7"] em.active{background:white}@media(max-width:370px){nav i{display:none}nav button{font-size:11px}#stats strong{font-size:14px}}</style>
 <canvas id=c></canvas><output id=bubble hidden></output><header><div><button onclick="help()">☰</button><section style="flex:1"><b>Oeverdam</b><small id=stage></small></section><button id=speed onclick="rate=(rate+1)%3;speed.textContent=['Ⅱ','1×','3×'][rate]">1×</button></div><div id=stats></div></header>
-<aside><button onclick="zoom(1.25)">＋</button><button onclick="zoom(.8)">−</button><button onclick="X=Y=0;draw()">◎</button></aside>
+<aside><button id=layers onclick="overlay=!overlay;this.classList.toggle('on',overlay);draw()">Lagen</button><button onclick="zoom(1.25)">＋</button><button onclick="zoom(.8)">−</button><button onclick="X=Y=0;draw()">◎</button></aside>
 <footer><div id=bar><span id=msg></span><button id=undoBtn onclick="reverseBuild()">↶ Herstel</button><button id=abort aria-label="Annuleren" onclick="selectTool(5)">×</button><button id=yes onclick="build()">Sloop</button></div><nav id=tools></nav></footer>
-<dialog id=info><b>Oeverdam · 0.2</b><p>Kies Weg en sleep om een straat te tekenen. Op de rivier ontstaat een brug (€80 per vak). Tik op een andere plek of sleep opnieuw om het ontwerp te veranderen.</p><p>Kies Huis, Winkel of Park en tik op de kaart. Pas na Akkoord betaal je. Met × annuleer je. Daarna is de hand weer actief. Sleep met één vinger om te kijken of met twee om te zoomen en te schuiven.</p>Huizen en winkels worden actief zodra ze direct aan een weg liggen. Een winkel biedt werk aan 12 mensen. Zonder winkel komen maximaal 4 pioniers. Een park binnen twee vakjes geeft huizen 4 extra plaatsen.<p>Vanaf 24 inwoners heb je een dorp. Bij 100 wordt het een stad en krijgen huizen meer verdiepingen. Haal 500 voor een metropool!</p><small id=report></small><button onclick="info.close()">Verder bouwen</button><button id=reset onclick="if(confirm('Oeverdam wissen en opnieuw beginnen?')){s=fresh();historyOps=[];clearMark();X=Y=0;info.close();save();selectTool(5)}">Opnieuw beginnen</button></dialog>
+<dialog id=info><b>Oeverdam · 0.3</b><p>Leg een weg aan. Kies een kleur en sleep een rechthoek naast de weg. Tik op Akkoord. Water en bezette vakken worden overgeslagen.</p>
+<p>Per maand kan per kleur één gebouw ontstaan. Een vol balkje betekent vraag. Een weg bedient maximaal drie vakken diep via dezelfde kleur. Een uitroepteken betekent dat de weg ontbreekt.</p>
+<p>🟩 Wonen · 8 plekken. Vanaf 100 inwoners kunnen huizen bij een park bij voldoende vraag flats worden met 24 plekken. Een park binnen twee vakken geeft nog 4 extra plekken.</p>
+<p>🟦 Winkels · 8 banen, vanaf 4 inwoners.<br>🟨 Industrie · 16 banen, vanaf 2 inwoners bij behoefte aan werk.<br>🟫 Landbouw · 5 banen en €3 per maand.</p>
+<p>Zonder werk komen maximaal 4 pioniers. Tik met Hand op een vak voor details. Met de lagenknop zie je alle kleuren. Sloop verwijdert ook de zone.</p><small id=report></small><button onclick="info.close()">Verder bouwen</button><button id=reset onclick="if(confirm('Oeverdam wissen en opnieuw beginnen?')){s=fresh();historyOps=[];clearMark();X=Y=0;info.close();save();selectTool(5)}">Opnieuw beginnen</button></dialog>
 <script>
-const g=c.getContext('2d'),names=['Sloop','Weg','Huis','Winkel','Park','Hand'],cost=[0,20,90,140,65],key='oeverdam01',fresh=()=>({a:{},cash:1300,p:0,m:0,level:0})
+const g=c.getContext('2d'),names=['Sloop','Weg','Wonen','Winkels','Park','Hand','Industrie','Landbouw'],cost=[0,20,12,16,65,0,20,8],key='oeverdam01',fresh=()=>({a:{},dev:{},cash:1300,p:0,m:0,level:0})
 let s=fresh(),X=0,Y=0,z=1.28,tool=5,path=[],rate=1,W,H,cap,jobs,net,warning=''
 try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
+const colors={2:'#4bdd87',3:'#56baff',6:'#ffcf45',7:'#bf8050'},zones=[2,3,6,7],zone=t=>zones.includes(t)
+if(!s.dev){s.dev={};for(let k in s.a)if(zone(s.a[k]))s.dev[k]=s.a[k]==2&&s.level>=2?2:1}
+let access=new Set(),demand={},counts={},overlay=false
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{warning='Opslaan lukt niet. '}}
 function water(x,y){return Math.abs(x-6-2*Math.sin(y*.34))<1.15||x*x+y*y>430}
 function adj(k){return [1,-1,100,-100].filter(d=>s.a[k+d]==1)}
 function bridge(k){let y=Math.round(k/100);return water(k-100*y,y)}
 function price(k,t){return t===1&&bridge(k)?80:cost[t]||0}
 function total(){return path.reduce((v,k)=>v+price(k,tool),0)}
+function connected(){
+ let seen=new Set(),pending=[]
+ for(let id in s.a)if(zone(s.a[id])&&adj(+id).length){seen.add(+id);pending.push(+id)}
+ for(let depth=1;depth<3;depth++){
+ let next=[]
+ for(let k of pending)for(let d of [1,-1,100,-100])if(s.a[k+d]===s.a[k]&&!seen.has(k+d)){seen.add(k+d);next.push(k+d)}
+ pending=next
+ }
+ return seen
+}
+function nearPark(k){for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(s.a[k+i+j*100]==4)return true;return false}
 function calc(){
-cap=jobs=0;let expense=0
-for(let id in s.a){let k=+id,t=s.a[k];expense+=[0,1,1,3,2][t];if(!adj(k).length)continue
-if(t==3)jobs+=12
-if(t==2){let park=false;for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(s.a[k+i+j*100]==4)park=true
-cap+=8+4*park+8*(s.level>=2)}}
-net=12+s.p*2+Math.min(s.p,jobs)-expense}
-function tick(){calc();s.p+=Math.max(-3,Math.min(2+Math.floor(s.p/25),Math.min(cap,jobs+4)-s.p));s.level=Math.max(s.level,+!!Object.keys(s.a).length, s.p>=24?1.5:0,s.p>=100?2:0,s.p>=500?3:0);calc();s.cash=Math.max(0,s.cash+net);s.m++;save();draw()}
+ access=connected();cap=jobs=0;counts={2:0,3:0,6:0,7:0}
+ let expense=0
+ for(let id in s.a){
+ let k=+id,t=s.a[k]
+ if(!zone(t)){expense+=t===4?2:1;continue}
+ if(!s.dev[k]||!access.has(k))continue
+ counts[t]++
+ if(t===2)cap+=(s.dev[k]===2?24:8)+(nearPark(k)?4:0)
+ else jobs+=({3:8,6:16,7:5})[t]
+ }
+ demand={2:cap===0||cap<=Math.min(s.p+5,jobs+4),3:s.p>=4+counts[3]*12,6:s.p>=2&&jobs<s.p+10,7:counts[7]===0||s.p>=counts[7]*14}
+ net=12+s.p*2+Math.min(s.p,jobs)+counts[7]*3+counts[6]*4-expense
+}
+function tick(){
+ calc()
+ for(let t of zones){
+ if(!demand[t])continue
+ let land=[...access].filter(k=>s.a[k]===t)
+ let k=land.find(k=>!s.dev[k])
+ if(t===2&&s.p>=100){
+ let flat=land.find(k=>s.dev[k]===1&&nearPark(k))
+ if(flat!==undefined&&(k===undefined||s.m%2===0)){s.dev[flat]=2;continue}
+ }
+ if(k!==undefined)s.dev[k]=1
+ }
+ calc();s.p+=Math.max(-3,Math.min(2+Math.floor(s.p/25),Math.min(cap,jobs+4)-s.p))
+ s.level=Math.max(s.level,+!!Object.keys(s.a).length,s.p>=24?1.5:0,s.p>=100?2:0,s.p>=500?3:0)
+ calc();s.cash=Math.max(0,s.cash+net);s.m++;save();draw()
+}
 function help(){calc();report.textContent=warning+'Maand '+(s.m+1)+' · '+cap+' woonplaatsen · '+jobs+' banen. Maandsaldo inclusief €12 subsidie en onderhoud. Slopen levert de helft terug.';info.showModal()}
 function hud(){
 calc();stage.textContent=(s.level==3?'Metropool':s.level==2?'Stad':s.level==1.5?'Dorp':s.level?'Straat':'Leeg land')+' · maand '+(s.m+1)
@@ -34,8 +74,9 @@ undoBtn.disabled=!historyOps.length
 abort.hidden=tool===5
 yes.hidden=tool===5||!path.length||!!error()
 yes.textContent=tool?'✓ Akkoord  €'+total():'Sloop  +€'+Math.floor(price(path[0],s.a[path[0]])/2)
-const tips=['Tik op wat je wilt slopen.','Tik of sleep voor een straat. Bruggen kosten €80 per vak.','Tik naast een weg voor een huis.','Tik naast een weg voor een winkel.','Kies een plek bij huizen.','Sleep om te kijken of kies een bouwtype.']
-msg.textContent=warning+(note||tips[tool])
+for(let t of zones){let el=document.getElementById('d'+t);if(el)el.classList.toggle('active',!!demand[t])}
+const tips=['Tik om een vak te verwijderen.','Sleep een weg. Brug €80 per vak.','','','Kies een plek bij huizen.',!Object.values(s.a).includes(1)?'Begin met Weg. Sleep je eerste straat.':!Object.values(s.a).includes(2)?'Sleep een groene woonzone naast de weg.':jobs<=s.p?'Maak ruimte voor banen met een werkzone.':'Tik op een vak voor details. Balkjes tonen vraag.']
+msg.textContent=warning+(note||(zone(tool)?'Sleep een vlak bij de weg. '+(demand[tool]?'Er is vraag.':'Nog geen vraag.'):tips[tool]))
 }
 const historyLimit=25
 let prior=null,historyOps=[],note='',timer,mark=[],invalid='',points=new Map(),pinching=false,origin,initial,drag=false
@@ -52,21 +93,25 @@ function error(){
  if(path.some(k=>s.a[k]))return 'Plek bezet'
  return total()>s.cash?'Te weinig geld':''
 }
-function selectTool(t){prior=null;clearMark();tool=t;tools.innerHTML=[5,1,2,3,4,0].map(i=>'<button class="'+(i==t?'on':'')+'" onclick="selectTool('+i+')"><i>'+['⚒','🛣️','🏠','🏪','🌳','✋'][i]+'</i>'+names[i]+'<small>'+(i==5?'Kaart':i?'€'+cost[i]:'50%')+'</small></button>').join('');draw()}
+function selectTool(t){
+ prior=null;clearMark();tool=t
+ tools.innerHTML=[5,1,4,0,...zones].map(i=>'<button data-t="'+i+'" style="--tone:'+colors[i]+'" class="'+(i===t?'on ':'')+(zone(i)?'zone':'')+'" onclick="selectTool('+i+')">'+(zone(i)?names[i]+'<small>€'+cost[i]+' / vak</small><em id="d'+i+'"></em>':'<i>'+({0:'⚒',1:'+',4:'♣',5:'✋'})[i]+'</i>'+names[i]+(i===5?'':'<small>'+(i?'€'+cost[i]:'½')+'</small>'))+'</button>').join('')
+ draw()
+}
 function build(){
  if(tool===5||points.size||error())return
- let before=s.cash,old=path.map(k=>[k,s.a[k]])
- for(let k of path)if(tool){s.a[k]=tool;s.cash-=price(k,tool)}else{s.cash+=Math.floor(price(k,s.a[k])/2);delete s.a[k]}
+ let before=s.cash,old=path.map(k=>[k,s.a[k],s.dev[k]])
+ for(let k of path)if(tool){s.a[k]=tool;s.cash-=price(k,tool)}else{s.cash+=Math.floor(price(k,s.a[k])/2);delete s.a[k];delete s.dev[k]}
  historyOps.push({old,delta:s.cash-before});if(historyOps.length>historyLimit)historyOps.shift()
  if(Object.keys(s.a).length)s.level=Math.max(1,s.level)
  let committed=path;mark=path;path=[]
- note=tool===0?'Gesloopt':names[tool]+' geplaatst'+((tool===2||tool===3)&&!adj(mark[0]).length?' · nog geen weg':'')
+ note=tool===0?'Gesloopt':zone(tool)?names[tool]+' · '+mark.length+' vakken bestemd':names[tool]+' geplaatst'
  let feedback=note;save();selectTool(5);mark=committed;note=feedback;draw();fade()
 }
 function reverseBuild(){
  if(tool!==5)return;let op=historyOps.pop();if(!op)return
  clearMark()
- for(let [k,v] of op.old)if(v)s.a[k]=v;else delete s.a[k]
+ for(let [k,v,d] of op.old){if(v)s.a[k]=v;else delete s.a[k];if(d)s.dev[k]=d;else delete s.dev[k]}
  s.cash=Math.max(0,s.cash-op.delta);if(!Object.keys(s.a).length)s.level=0
  note='Bouwactie teruggedraaid';save();draw();fade()
 }
@@ -77,7 +122,7 @@ function tile(x,y){
 let k=x+y*100,t=s.a[k],n=Math.abs(Math.sin(x*12.9898+y*78.233)*43758.5453)%1,wet=water(x,y)
 if(wet&&t!==1){if(n<.22)oval(0,0,4+n*30,1,'#b3f3f982');return}
 poly(wet?'#80593d':'#528e60',-36,0,36,0,36,5,0,23,-36,5)
-poly(wet?'#dca76e':t==4?'#84cd65':t?'#e1d6b3':['#a7d776','#a2d374','#add97b'][Math.floor(n*3)],-36,0,0,-18,36,0,0,18)
+poly(wet?'#dca76e':zone(t)&&(!s.dev[k]||overlay)?colors[t]:t==4?'#84cd65':t?'#e1d6b3':['#a7d776','#a2d374','#add97b'][Math.floor(n*3)],-36,0,0,-18,36,0,0,18)
 g.strokeStyle=tool===5?'#619d5615':'#48774677';g.stroke()
 if(!t){if(n>.74){tree(-8,2,7+n*3);tree(9,5,6)}else{oval(9,4,3,1,'#83ba59');oval(-11,-3,2,1,'#d7eb8f')}}
 if(t==4){tree(-13,2,9);tree(3,-6,8);tree(12,5,7);oval(-3,8,7,3,'#58bdcb')}
@@ -88,8 +133,28 @@ poly('#526172',-20,0,0,-10,20,0,0,10)
 if(a.length>2){for(let i=-2;i<=2;i++)poly('#eff2df',i*3-5,i*1.5+2,i*3-3,i*1.5+3,i*3+2,i*1.5+.5,i*3,-0.5+i*1.5)}
 else if(n>.63){g.fillStyle='#334a50';g.fillRect(22,-12,1.8,14);oval(23,-12,3,2,'#fff2b0')}
 }
-if(t==2||t==3){
-let shop=t==3,h=shop?16:s.level>=2?38+11*Math.floor(n*2):14+(n>.73?11:0)
+if(zone(t)&&!s.dev[k]){
+ poly('#ffffff52',-27,0,0,-13,27,0,0,13);g.strokeStyle='#ffffffaa';g.stroke()
+ g.fillStyle='#153739';g.font='bold 11px system-ui';g.textAlign='center';g.fillText(({2:'W',3:'€',6:'I',7:'L'})[t],0,4)
+}
+if(t===7&&s.dev[k]&&!overlay){
+ poly('#966137',-34,0,0,-17,34,0,0,17)
+ for(let j=-12;j<=12;j+=5){poly(n>.45?'#f9c74a':'#84bd42',j-15,j/2+7,j+15,j/2-8,j+17,j/2-7,j-13,j/2+8)}
+ poly('#bd4931',-18,2,-18,-9,-9,-14,0,-1,0,11)
+ poly('#903627',0,11,0,-1,11,-7,11,5)
+ poly('#f7e6be',-10,-14,2,-20,13,-7,0,0)
+ g.fillStyle='#633727';g.fillRect(-13,-3,6,8);oval(13,3,4,3,'#f8ce68')
+}
+if(t===6&&s.dev[k]&&!overlay){
+ poly('#69798a',-23,0,-23,-14,0,-3,0,11)
+ poly('#485868',0,11,0,-3,23,-14,23,0)
+ poly('#a3b2b6',-23,-14,0,-25,23,-14,0,-3)
+ for(let i of [-9,2]){g.fillStyle='#a94f34';g.fillRect(i,-32,6,19);g.fillStyle='#f9dfbc';g.fillRect(i,-28,6,4);oval(i+3,-32,3,1.5,'#364552')}
+ for(let j of [4,10,16]){g.fillStyle='#ffcc59';g.fillRect(-j,-6-j*.45,4,4)}
+ poly('#e7a249',4,8,4,0,16,-6,16,2)
+}
+if((t==2||t==3)&&s.dev[k]&&!overlay){
+let shop=t==3,h=shop?16:s.dev[k]===2?38+11*Math.floor(n*2):14+(n>.73?11:0)
 let variant=Math.floor(n*4)
 poly('#48634255',-20,0,4,-13,32,-3,9,13)
 tree(-23,3,4)
@@ -106,10 +171,11 @@ if(n>.33){g.fillStyle='#ad604b';g.fillRect(5,-21,4,8);g.fillStyle='#f9ebcd';g.fi
 oval(-11,1,2,2,'#35566b')}
 else for(let i=0;i<20;i+=4)poly(i%8?'#fff':'#fa9642',-i,10-i/2,-i-4,8-i/2,-i-7,13-i/2,-i-3,15-i/2)
 g.restore()}
-if((t==2||t==3)&&!adj(k).length){oval(12,-24,8,8,'#ffb84c');g.fillStyle='#522';g.font='bold 14px system-ui';g.fillText('!',10,-19)}
+if(zone(t)&&s.dev[k]&&!overlay){poly(colors[t],-18,8,0,17,18,8,0,13)}
+if(zone(t)&&!access.has(k)&&!path.includes(k)){oval(12,-24,8,8,'#ffb84c');g.fillStyle='#522';g.font='bold 14px system-ui';g.fillText('!',10,-19)}
 if(path.includes(k)||mark.includes(k)){poly(invalid||tool===0?'#ff534877':'#fff17833',-36,0,0,-18,36,0,0,18);g.strokeStyle=invalid||tool===0?'#ff4030':'#fff889';g.lineWidth=3;g.stroke()}
 }
-function draw(){
+function draw(){calc();
  let previews=tool&&!error()?path.filter(k=>!s.a[k]):[]
  for(let k of previews)s.a[k]=tool
  g.setTransform(c.width/W,0,0,c.height/H,0,0);g.clearRect(0,0,W,H);g.translate(W/2+X,H*.46+Y);g.scale(z,z)
@@ -127,16 +193,21 @@ function cell(x,y){
 function preview(x,y){
  let [u,v]=cell(x,y),[i,j]=tool===1?initial:[u,v]
  path=[];invalid=''
- for(;;){
+ if(zone(tool)){
+ let [a,b]=initial
+ for(let r=Math.min(a,u);r<=Math.max(a,u);r++)for(let q=Math.min(b,v);q<=Math.max(b,v);q++){
+ let k=r+q*100;if(!water(r,q)&&!s.a[k])path.push(k)
+ }
+ }else for(;;){
  let k=i+j*100
  if(i*i+j*j>430||water(i,j)&&tool!==1&&tool!==0){invalid='Hier is water';break}
  if(tool!==1||s.a[k]!==1)path.push(k)
  if(i===u&&j===v)break
  if(i!==u)i+=Math.sign(u-i);else j+=Math.sign(v-j)
  }
- let err=error(),label=tool===1?(path.length+' vak'+(path.length===1?'':'ken')+(path.some(bridge)?' · brug':'')):names[tool]
+ let err=error(),label=zone(tool)?names[tool]+' × '+path.length:tool===1?(path.length+' vak'+(path.length===1?'':'ken')+(path.some(bridge)?' · brug':'')):names[tool]
  hint(err||(tool?label+' · €'+total():'Slopen?'),x,y,!!err)
- note=err||(tool===0?'Sloop bevestigen?':(tool===2||tool===3)&&!adj(path[0]).length?'Nog geen weg':label+' · voorbeeld')
+ note=err||(tool===0?'Sloop bevestigen?':zone(tool)?label:label+' · voorbeeld')
  draw()
 }
 function pair(){
@@ -168,7 +239,14 @@ c.onpointercancel=e=>{points.delete(e.pointerId);pinching=points.size>0;clearMar
 c.onpointerup=e=>{
  if(!points.delete(e.pointerId))return
  if(pinching){pinching=points.size>0;return}
- if(tool===5)return
+ if(tool===5){
+ if(!drag){
+ let [x,y]=initial,k=x+y*100,t=s.a[k]
+ note=zone(t)?names[t]+' · '+(!access.has(k)?'geen weg binnen bereik':!s.dev[k]?demand[t]?'wacht op bouw':'wacht op vraag':t===2?(s.dev[k]===2?'Flat · niveau 2':'Huis · niveau 1')+' · '+((s.dev[k]===2?24:8)+(nearPark(k)?4:0))+' plekken':({3:'8 banen',6:'16 banen',7:'5 banen'})[t]):t===1&&bridge(k)?'Brug':names[t]||(water(x,y)?'Water':'Vrije grond')
+ mark=[k];draw();clearTimeout(timer);timer=setTimeout(()=>{clearMark();draw()},3500)
+ }
+ return
+ }
  if(e.clientY>document.querySelector('footer').getBoundingClientRect().top||e.clientY<document.querySelector('header').getBoundingClientRect().bottom){clearMark();draw();return}
  bubble.hidden=true;draw()
 }
