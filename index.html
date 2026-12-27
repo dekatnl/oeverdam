@@ -26,17 +26,20 @@ aside{position:fixed;right:11px;bottom:calc(var(--bottom) + 170px);display:grid;
 dialog{padding:18px;width:min(92%,410px);max-height:85dvh;overflow:auto;line-height:1.45}dialog::backdrop{background:#061a1cb0}h2{font:700 24px Georgia;margin:4px 0}dialog p{margin:12px 0} .row{display:flex;gap:8px;align-items:center;justify-content:space-between}.item{margin:7px 0;border-radius:12px;background:#fff1b710;padding:10px 12px}.item b{color:var(--gold)}
 #atlas{display:block;width:100%;border-radius:12px;margin:12px 0;touch-action:none}#bodyText{touch-action:pan-y}#bodyText *:not(button,canvas){touch-action:pan-y}
 @media(max-height:600px){#home{padding:12px 26px}#home p,#home small{display:none}#home section{max-width:300px}#home button{min-height:40px}h1{margin-top:4px}aside{bottom:100px}#tip{width:70%;left:37%}}
-#supply{position:fixed;top:calc(var(--top) + 71px);left:50%;transform:translateX(-50%);width:min(95%,480px);padding:4px;display:flex;gap:3px}#supply button{flex:1;font-size:14px;padding:4px 1px;line-height:18px;border-radius:12px}#supply small{font-size:11px;line-height:15px}#supply b{color:var(--gold)}#supply .full{background:#835e3f}#work{background:#ffda8b;color:#19352e}#work svg{color:#19352e}#construction{padding:9px;display:flex;align-items:center;gap:7px;position:fixed;left:50%;transform:translateX(-50%);width:min(95%,480px);bottom:var(--bottom)}#proposal{flex:1;font-size:13px}#accept{padding:0 12px;font-size:14px}#tip small{font-size:12px}.recipe{display:flex;align-items:center;gap:10px;text-align:left;padding:9px}.recipe b{color:var(--gold);font-size:16px}.recipe small{font-weight:400}.recipe canvas{width:63px;height:53px}.recipe span{flex:1}.recipe em{font-size:19px;color:var(--gold)}#sheet{max-height:87dvh}.good{color:#a7ea9c}#bodyText .item small{font-size:13px}footer{gap:3px}footer button{min-width:40px}@media(max-height:650px){#tip{bottom:calc(var(--bottom) + 75px)}aside{bottom:calc(var(--bottom) + 85px)}} #meters{position:fixed;top:calc(var(--top) + 130px);width:min(95%,480px);left:50%;transform:translateX(-50%);display:flex;gap:7px;min-height:44px;padding:7px 10px;text-align:left}#meters span{display:block;flex:1;font-size:10px;font-weight:600;white-space:nowrap}#meters b{float:right}#meters i,.track{display:block;height:5px;border-radius:4px;background:#ffffff20;margin-top:5px;overflow:hidden}#meters em,.track em{display:block;height:100%;border-radius:4px;background:#9edaab}.mate{display:grid;grid-template-columns:1fr 47%;align-items:center;margin-top:7px;background:#ffffff0b;border-radius:14px;padding:5px 8px;gap:5px}.mate button{text-align:left;padding-left:9px;border:none;background:none;line-height:20px}.mate small{font-weight:400;font-size:11px}.mate select{width:100%;min-height:45px;font-size:16px;background:#28504a;color:#fff4d8;border:1px solid #fff4bf30;border-radius:10px;padding:4px}.sub{display:flex;gap:6px;margin:9px 0}.sub button{flex:1;font-size:12px}.track{height:8px}.condition{margin:12px 0;font-size:13px}.condition b{float:right}#bodyText .condition small{margin-top:5px}#sheet{padding:16px}.mate button b{color:#ffda8b}#meters[hidden]{display:none}#bodyText .danger{color:#ffb387}@media(max-width:370px){#meters span{font-size:9px}#meters{gap:4px}}</style></head>
+#supply{position:fixed;top:calc(var(--top) + 71px);left:50%;transform:translateX(-50%);width:min(95%,480px);padding:4px;display:flex;gap:3px}#supply button{flex:1;font-size:14px;padding:4px 1px;line-height:18px;border-radius:12px}#supply small{font-size:11px;line-height:15px}#supply b{color:var(--gold)}#supply .full{background:#835e3f}#work{background:#ffda8b;color:#19352e}#work svg{color:#19352e}#construction{padding:9px;display:flex;align-items:center;gap:7px;position:fixed;left:50%;transform:translateX(-50%);width:min(95%,480px);bottom:var(--bottom)}#proposal{flex:1;font-size:13px}#accept{padding:0 12px;font-size:14px}#tip small{font-size:12px}.recipe{display:flex;align-items:center;gap:10px;text-align:left;padding:9px}.recipe b{color:var(--gold);font-size:16px}.recipe small{font-weight:400}.recipe canvas{width:63px;height:53px}.recipe span{flex:1}.recipe em{font-size:19px;color:var(--gold)}#sheet{max-height:87dvh}.good{color:#a7ea9c}#bodyText .item small{font-size:13px}footer{gap:3px}footer button{min-width:40px}@media(max-height:650px){#tip{bottom:calc(var(--bottom) + 75px)}aside{bottom:calc(var(--bottom) + 85px)}} #meters{position:fixed;top:calc(var(--top) + 130px);width:min(95%,480px);left:50%;transform:translateX(-50%);display:flex;gap:7px;min-height:44px;padding:7px 10px;text-align:left}#meters span{display:block;flex:1;font-size:10px;font-weight:600;white-space:nowrap}#meters b{float:right}#meters i,.track{display:block;height:5px;border-radius:4px;background:#ffffff20;margin-top:5px;overflow:hidden}#meters em,.track em{display:block;height:100%;border-radius:4px;background:#9edaab}.mate{display:grid;grid-template-columns:1fr 47%;align-items:center;margin-top:7px;background:#ffffff0b;border-radius:14px;padding:5px 8px;gap:5px}.mate button{text-align:left;padding-left:9px;border:none;background:none;line-height:20px}.mate small{font-weight:400;font-size:11px}.mate select{width:100%;min-height:45px;font-size:16px;background:#28504a;color:#fff4d8;border:1px solid #fff4bf30;border-radius:10px;padding:4px}.sub{display:flex;gap:6px;margin:9px 0}.sub button{flex:1;font-size:12px}.track{height:8px}.condition{margin:12px 0;font-size:13px}.condition b{float:right}#bodyText .condition small{margin-top:5px}#sheet{padding:16px}.mate button b{color:#ffda8b}#meters[hidden]{display:none}#bodyText .danger{color:#ffb387}@media(max-width:370px){#meters span{font-size:9px}#meters{gap:4px}}.bar46,.filters46{display:flex;gap:6px;margin:9px 0}.bar46 button,.filters46>*{flex:1;min-width:0}.bar46 button:first-child{color:#ffdc91;flex:1.55}.filters46>*{background:#102d2b;color:#fff4d8;border:1px solid #fff4bf54;font:600 16px system-ui;border-radius:12px;padding:8px;height:46px}.filters46 input{user-select:text;-webkit-user-select:text}.filters46 input::placeholder{color:#c3d6c9;font-size:14px}
+#tabs46{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#tabs46 button{font-size:12px;padding:3px}#tabs46 [aria-pressed=true]{color:#17342f;background:#ffdd97}#count46{font-size:12px;padding:9px 0;color:#c5dbc8}#cards46 button{margin:0 0 6px;padding:7px;min-height:77px}#cards46 small{line-height:1.25}#lens46{position:fixed;top:calc(var(--top) + 230px);width:112px;height:112px;border-radius:50%;border:3px solid #ffe6af;box-shadow:0 5px 16px #07171988;pointer-events:none}
+#adjust46{position:fixed;left:50%;transform:translateX(-50%);width:min(95%,480px);display:flex;gap:5px;bottom:calc(var(--bottom) + 84px);padding:5px;justify-content:center}#adjust46 button{font-size:20px;flex:1}#adjust46 button:last-child{font-size:13px;flex:1.6}#adjust46:not([hidden])~#tip{display:none}#construction button{touch-action:manipulation}.recipe canvas{pointer-events:none}
+</style></head>
 <body>
 <canvas id=world></canvas>
 <div id=home><div><div class=tag>10.000 v.Chr. &nbsp; ◆ &nbsp; Steentijd</div><h1>OEVERDAM</h1><div class=ages>AGES</div></div><section>
 <p>Vijf mensen. Eén vuur. Een nieuw begin.</p>
 <button class=primary id=play onclick="begin()">Ontdek de vallei</button>
 <button onclick="developer()">Dev-modus · teststad</button><button onclick="reroll()">Nieuwe wereld</button>
-<small>Nova &nbsp; · &nbsp; v0.42</small></section></div>
-<div id=hud hidden><header class=panel><button aria-label="Menu" data-icon="menu" onclick="menu()"></button><button style="flex:1;text-align:left;background:none;border:none;padding:0" onclick="agesPanel()"><b id=epoch></b><small id=day></small></button><div id=clock></div><button id=speed onclick="faster()">1×</button></header><div class=panel id=supply></div><button id=meters class=panel onclick="wellbeing()"></button><div class=panel id=construction hidden><button onclick="cancelBuild()">×</button><span id=proposal></span><button id=accept class=primary onpointerup="if(event.pointerType==='touch'&&this.contains(document.elementFromPoint(event.clientX,event.clientY)))construct()" onclick="if(mode)construct()">Akkoord</button></div>
+<small>Zenit &nbsp; · &nbsp; v0.46</small></section></div>
+<div id=hud hidden><header class=panel><button aria-label="Menu" data-icon="menu" onclick="menu()"></button><button style="flex:1;text-align:left;background:none;border:none;padding:0" onclick="agesPanel()"><b id=epoch></b><small id=day></small></button><div id=clock></div><button id=speed onclick="faster()">1×</button></header><div class=panel id=supply></div><button id=meters class=panel onclick="wellbeing()"></button><div class=panel id=construction hidden><button onclick="cancelBuild()">×</button><span id=proposal></span><button id=accept class=primary onclick="if(mode)construct()">Akkoord</button></div>
 <button hidden id=devmark onclick="developer()" style="position:fixed;left:12px;top:calc(var(--top) + 182px);background:#69396b;color:#fff4af;border:2px solid #ffc96a;z-index:5">DEV</button><aside class=panel><button hidden id=dispatch onclick="services()">⚓</button><button hidden id=cash style="font-size:13px;color:#ffde75" onclick="treasury()"></button><button hidden id=bronzeBtn style="font-size:13px;color:#ffca81" onclick="s.trip?market():metal()"></button><button onclick="scaleBy(1.25)">+</button><button onclick="scaleBy(.8)">−</button></aside>
-<div class=panel id=tip></div>
+<canvas hidden width=224 height=224 id=lens46></canvas><div hidden class=panel id=adjust46><button onclick="shift46(-1,0)" aria-label="Linksboven"><svg viewBox="0 0 24 24" style="transform:rotate(-45deg)" aria-hidden="true"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button><button onclick="shift46(0,-1)" aria-label="Rechtsboven"><svg viewBox="0 0 24 24" style="transform:rotate(45deg)" aria-hidden="true"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button><button onclick="shift46(0,1)" aria-label="Linksonder"><svg viewBox="0 0 24 24" style="transform:rotate(-135deg)" aria-hidden="true"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button><button onclick="shift46(1,0)" aria-label="Rechtsonder"><svg viewBox="0 0 24 24" style="transform:rotate(135deg)" aria-hidden="true"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button><button onclick="cancelBuild();buildPanel()">Wissel</button></div><div class=panel id=tip></div>
 <footer class=panel><button data-icon=fire onclick="focusCamp()">Kamp</button><button id=tribeBtn data-icon=people onclick="tribe()">Stam · 5</button><button data-icon=hut id=work onclick="buildPanel()">Bouw</button><button data-icon=map onclick="mapPanel()">Kaart</button><button data-icon=compass onclick="quests()" id=journal>Ontdek</button><button data-icon=pause onclick="pauseGame()" id=pause> Pauze</button></footer></div>
 <dialog id=sheet><div class=row><h2 id=heading></h2><button onclick="sheet.close()" aria-label="Sluiten">×</button></div><div id=bodyText></div></dialog>
 <script>
@@ -81,11 +84,11 @@ function corner(x,y){let v=[];for(let i of [x-1,x])for(let j of [y-1,y])if(insid
 const season=()=>floor(s.seconds/240)%4, cycle=()=>floor(s.seconds/60)%16
 const climates=['Zon','Regen','Zon','Regen','Zon','Hitte','Hitte','Zon','Wind','Regen','Wind','Regen','Sneeuw','Vorst','Sneeuw','Vorst']
 const weather=()=>climates[cycle()], seasons=['Lente','Zomer','Herfst','Winter']
-const era=()=>s.year30>=2120?'Nova · '+s.year30:s.year30>=2070?'Horizon · '+s.year30:s.year30>=2040?'Morgen · '+s.year30:s.year30>=2010?'Groen · '+s.year30:s.year30>=1980?'Digitaal · '+s.year30:s.post?'Groei · '+s.year30:s.motor?'Auto · '+s.year30:s.industrial?'Industrie':s.renaissance?'Renaissance':s.middle?'Middeleeuwen':s.classic?'Oudheid':s.iron?'IJzertijd':s.bronze?'Bronstijd':'Steentijd'
+const era=()=>s.year30>=2160?'Zenit · '+s.year30:s.year30>=2120?'Nova · '+s.year30:s.year30>=2070?'Horizon · '+s.year30:s.year30>=2040?'Morgen · '+s.year30:s.year30>=2010?'Groen · '+s.year30:s.year30>=1980?'Digitaal · '+s.year30:s.post?'Groei · '+s.year30:s.motor?'Auto · '+s.year30:s.industrial?'Industrie':s.renaissance?'Renaissance':s.middle?'Middeleeuwen':s.classic?'Oudheid':s.iron?'IJzertijd':s.bronze?'Bronstijd':'Steentijd'
 function calendar(){
  $('epoch').textContent=era()+' ›'
  $('day').textContent=seasons[season()]+' · '+weather()+' · Jaar '+(1+floor(s.seconds/960))
- document.querySelector('#home .tag').textContent=s.year30>=2120?s.year30+' ◆ Nova':s.year30>=2070?s.year30+' ◆ Horizon':s.year30>=2040?s.year30+' ◆ Stad van morgen':s.year30>=2010?s.year30+' ◆ Duurzame stad':s.year30>=1980?s.year30+' ◆ Digitale stad':s.post?s.year30+' ◆ Groei & luchtvaart':s.motor?s.year30+' ◆ Autotijdperk':s.industrial?'1880 ◆ Industrie':s.renaissance?'1500 ◆ Renaissance':s.middle?'1100 ◆ Middeleeuwen':s.classic?'300 v.Chr. ◆ Oudheid':s.iron?'800 v.Chr. ◆ IJzertijd':s.bronze?'2.500 v.Chr. ◆ Bronstijd':'10.000 v.Chr. ◆ Steentijd'
+ document.querySelector('#home .tag').textContent=s.year30>=2160?s.year30+' ◆ Zenit':s.year30>=2120?s.year30+' ◆ Nova':s.year30>=2070?s.year30+' ◆ Horizon':s.year30>=2040?s.year30+' ◆ Stad van morgen':s.year30>=2010?s.year30+' ◆ Duurzame stad':s.year30>=1980?s.year30+' ◆ Digitale stad':s.post?s.year30+' ◆ Groei & luchtvaart':s.motor?s.year30+' ◆ Autotijdperk':s.industrial?'1880 ◆ Industrie':s.renaissance?'1500 ◆ Renaissance':s.middle?'1100 ◆ Middeleeuwen':s.classic?'300 v.Chr. ◆ Oudheid':s.iron?'800 v.Chr. ◆ IJzertijd':s.bronze?'2.500 v.Chr. ◆ Bronstijd':'10.000 v.Chr. ◆ Steentijd'
 }
 function sky(){
  if(!playing)return
@@ -137,7 +140,7 @@ function advanceAge(){
 }
 function agesPanel(){
  let w=weather()
- panel('Door de eeuwen',(s.year30>=2120?'<button class="wide primary" onclick="city42()">Nova ›</button>':'')+(s.year30>=2070?'<button class="wide primary" onclick="city40()">Horizon ›</button>':'')+(s.year30>=2040?'<button class="wide primary" onclick="city38()">Stad van morgen ›</button>':'')+(s.year30>=2010?'<button class="wide primary" onclick="city36()">Duurzame stad ›</button>':'')+(s.year30>=1980?'<button class="wide primary" onclick="city34()">Digitale stad ›</button>':'')+(s.motor?'<button class="wide primary" onclick="city32()">'+(s.post?'Groei & luchtvaart':'Op naar 1950')+' ›</button>':'')+'<div class=tag>'+seasons[season()]+' · '+w+' · nog '+(60-floor(s.seconds)%60)+' s</div><p>'+['Regen bevloeit akkers gratis.','Hitte vraagt één extra water per maaltijd.','Bij wind verbruikt het vuur meer hout. Regen bevloeit de akkers.','De kou kost extra hout. Akkers groeien half zo snel.'][season()]+'</p><small>Elk seizoen duurt één speldag. Hierna volgt '+climates[(cycle()+1)%16].toLowerCase()+'.</small><h2>'+(s.motor?'Autotijdperk · '+s.year30:s.industrial?'Industrie · 1880':s.renaissance?'Renaissance · 1500':s.middle?'Middeleeuwen · 1100':s.classic?'Oudheid · 300 v.Chr.':s.iron?'IJzertijd · 800 v.Chr.':s.bronze?'Bronstijd · 2.500 v.Chr.':'Op naar de bronstijd')+'</h2>'+(s.bronze?'<button class="wide primary" onclick="village()">Stad · verdediging · tijdperk ›</button><p>Je stam kent brons! Bronnen van hout en steen leveren twee extra eenheden per tocht op. Bouw langhuizen voor zes mensen.</p><button class="wide primary" onclick="metal()">Metaal & ambacht ›</button>':gates().map(([n,b])=>'<div class=item>'+(b?'✓ ':'○ ')+n+'</div>').join('')+'<button class="wide primary" '+(gates().every(x=>x[1])?'':'disabled')+' onclick="advanceAge()">Smelt brons · 10 hout + 8 steen</button>')+Object.keys(s.pens).map((id,i)=>'<button class=wide onclick="pasture('+id+')">Hertenweide '+(i+1)+' · '+s.pens[id].n+' dieren ›</button>').join('')+'<div class=sub><button onclick="research()">Uitvindingen</button><button onclick="buildPanel()">Bouw</button></div>')
+ panel('Door de eeuwen',(s.year30>=2160?'<button class="wide primary" onclick="city44()">Zenit ›</button>':'')+(s.year30>=2120?'<button class="wide primary" onclick="city42()">Nova ›</button>':'')+(s.year30>=2070?'<button class="wide primary" onclick="city40()">Horizon ›</button>':'')+(s.year30>=2040?'<button class="wide primary" onclick="city38()">Stad van morgen ›</button>':'')+(s.year30>=2010?'<button class="wide primary" onclick="city36()">Duurzame stad ›</button>':'')+(s.year30>=1980?'<button class="wide primary" onclick="city34()">Digitale stad ›</button>':'')+(s.motor?'<button class="wide primary" onclick="city32()">'+(s.post?'Groei & luchtvaart':'Op naar 1950')+' ›</button>':'')+'<div class=tag>'+seasons[season()]+' · '+w+' · nog '+(60-floor(s.seconds)%60)+' s</div><p>'+['Regen bevloeit akkers gratis.','Hitte vraagt één extra water per maaltijd.','Bij wind verbruikt het vuur meer hout. Regen bevloeit de akkers.','De kou kost extra hout. Akkers groeien half zo snel.'][season()]+'</p><small>Elk seizoen duurt één speldag. Hierna volgt '+climates[(cycle()+1)%16].toLowerCase()+'.</small><h2>'+(s.motor?'Autotijdperk · '+s.year30:s.industrial?'Industrie · 1880':s.renaissance?'Renaissance · 1500':s.middle?'Middeleeuwen · 1100':s.classic?'Oudheid · 300 v.Chr.':s.iron?'IJzertijd · 800 v.Chr.':s.bronze?'Bronstijd · 2.500 v.Chr.':'Op naar de bronstijd')+'</h2>'+(s.bronze?'<button class="wide primary" onclick="village()">Stad · verdediging · tijdperk ›</button><p>Je stam kent brons! Bronnen van hout en steen leveren twee extra eenheden per tocht op. Bouw langhuizen voor zes mensen.</p><button class="wide primary" onclick="metal()">Metaal & ambacht ›</button>':gates().map(([n,b])=>'<div class=item>'+(b?'✓ ':'○ ')+n+'</div>').join('')+'<button class="wide primary" '+(gates().every(x=>x[1])?'':'disabled')+' onclick="advanceAge()">Smelt brons · 10 hout + 8 steen</button>')+Object.keys(s.pens).map((id,i)=>'<button class=wide onclick="pasture('+id+')">Hertenweide '+(i+1)+' · '+s.pens[id].n+' dieren ›</button>').join('')+'<div class=sub><button onclick="research()">Uitvindingen</button><button onclick="buildPanel()">Bouw</button></div>')
 }
 function farmArt(c,k,id){
  dot(c,2,4,24,10,'#39291554')
@@ -308,7 +311,7 @@ function ironAge(){
 }
 function village(){
  if(!s.bronze)return agesPanel()
- if(s.year30>=2120)return city42();if(s.year30>=2070)return city40();if(s.year30>=2040)return city38();if(s.year30>=2010)return city36();if(s.year30>=1980)return city34();if(s.post)return city32();if(s.motor)return city30();if(s.industrial)return city28();if(s.renaissance)return economy();if(s.middle)return guilds();if(s.classic)return council();if(s.iron)return treasury()
+ if(s.year30>=2160)return city44();if(s.year30>=2120)return city42();if(s.year30>=2070)return city40();if(s.year30>=2040)return city38();if(s.year30>=2010)return city36();if(s.year30>=1980)return city34();if(s.post)return city32();if(s.motor)return city30();if(s.industrial)return city28();if(s.renaissance)return economy();if(s.middle)return guilds();if(s.classic)return council();if(s.iron)return treasury()
  panel('Dorp & verdediging','<div class=tag>'+era()+' · '+s.roles.length+' inwoners</div><div class=item><b>Volgende inval over '+Math.ceil((s.raid??s.life.age+180)-s.life.age)+' s</b><small>Elke 180 seconden proberen rovers 6 voedsel en 6 hout te stelen. Elke toren beschermt 3 van beide. In de ijzertijd volstaat één toren.</small><small>'+s.news+'</small></div><p>Een groene woonwijk naast een weg groeit bij 65% voeding en drinkwater. Met een markt en acht mensen volgt niveau 2.</p>'+Object.keys(s.zones).map(id=>'<div class=item>Wijk · niveau '+s.zones[id].lv+'<small>'+(plotStatus(id)||'Groeit · nog '+(40-s.zones[id].time)+' s')+'</small></div>').join('')+'<h2>'+(s.motor?'Autotijdperk · '+s.year30:s.industrial?'Industrie · 1880':s.renaissance?'Renaissance · 1500':s.middle?'Middeleeuwen · 1100':s.classic?'Oudheid · 300 v.Chr.':s.iron?'IJzertijd · 800 v.Chr.':'Naar de ijzertijd')+'</h2>'+(s.iron?'<button class="wide primary" onclick="treasury()">Stadskas & stadswacht ›</button><p>Je smeden gebruiken ijzeren gereedschap. Mijnbouw en ambachten duren nu 4 in plaats van 6 seconden. De bevolkingsgrens stijgt naar 35.</p>':milestones().map(([n,b])=>'<div class=item>'+(b?'✓ ':'○ ')+n+'</div>').join('')+'<button class="wide primary" '+(milestones().every(x=>x[1])?'':'disabled')+' onclick="ironAge()">Start ijzertijd · 4 werktuigen</button>')+'<button class=wide onclick="buildPanel()">Bouw ›</button>')
 }
 function townTick(){
@@ -476,7 +479,7 @@ function masonry(c,k,id){
 
 const classical=['avenue','aqua','bath','forum','temple','trade']
 let flowing=new Set()
-function network(){
+function network(){routeCache46=null;
  roads30()
  grid28()
  tracks()
@@ -527,7 +530,7 @@ function antiquity(){
 }
 function council(){
  if(!s.classic)return treasury()
- panel(era(),'<button class="wide primary" onclick="services()">Diensten & tijdperk ›</button><div class=tag>'+s.roles.length+' / '+(s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:s.year30>=1980?260:s.post?210:s.motor?160:s.industrial?120:s.middle?90:60)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="treasury()">Stadskas</button></div><div class=item><b>Aquaduct · '+flowing.size+' / '+Object.keys(s.aqua).length+' actief</b><small>Sleep vanaf een oever over land of wegen. Blauwe kanalen leveren elke 15 s tot '+min(4,flowing.size)+' water. Gebouwen binnen 2 vakken krijgen water. Een aangesloten badhuis bedient 4 vakken.</small></div><div class=item><b>Handel · +'+revenue()+' munten per minuut</b><small>Blauwe wijken groeien naast een weg binnen 5 vakken van een bewoonde wijk. Winkels leveren 2 munten. Met water en een forum binnen 4 vakken wordt dat 5.</small></div><p>Een tempel binnen 5 vakken en een forum binnen 4 vakken verhogen geluk. Een gezonde, gelukkige stenen wijk groeit langs een laan uit tot een woonblok met 12 bedden.</p><small>Afstand telt horizontale en verticale stappen. Tik op een wijk om te zien wat er ontbreekt.</small>'+Object.keys(s.zones).map((id,i)=>'<button class=wide onclick="district('+id+')">Wijk '+(i+1)+' · geluk '+mood(id).joy+'% · gezondheid '+mood(id).health+'%</button>').join(''))
+ panel(era(),'<button class="wide primary" onclick="services()">Diensten & tijdperk ›</button><div class=tag>'+s.roles.length+' / '+(s.year30>=2160?800:s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:s.year30>=1980?260:s.post?210:s.motor?160:s.industrial?120:s.middle?90:60)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="treasury()">Stadskas</button></div><div class=item><b>Aquaduct · '+flowing.size+' / '+Object.keys(s.aqua).length+' actief</b><small>Sleep vanaf een oever over land of wegen. Blauwe kanalen leveren elke 15 s tot '+min(4,flowing.size)+' water. Gebouwen binnen 2 vakken krijgen water. Een aangesloten badhuis bedient 4 vakken.</small></div><div class=item><b>Handel · +'+revenue()+' munten per minuut</b><small>Blauwe wijken groeien naast een weg binnen 5 vakken van een bewoonde wijk. Winkels leveren 2 munten. Met water en een forum binnen 4 vakken wordt dat 5.</small></div><p>Een tempel binnen 5 vakken en een forum binnen 4 vakken verhogen geluk. Een gezonde, gelukkige stenen wijk groeit langs een laan uit tot een woonblok met 12 bedden.</p><small>Afstand telt horizontale en verticale stappen. Tik op een wijk om te zien wat er ontbreekt.</small>'+Object.keys(s.zones).map((id,i)=>'<button class=wide onclick="district('+id+')">Wijk '+(i+1)+' · geluk '+mood(id).joy+'% · gezondheid '+mood(id).health+'%</button>').join(''))
 }
 function district(id){
  let m=mood(id),z=s.zones[id]
@@ -720,7 +723,7 @@ function canRide(){return count('keep')&&count('stable')&&s.knights<4&&s.coins>=
 function recruit(){if(!canRide())return;s.knights++;s.coins-=12;s.stock[9]-=3;stocks();save();realm()}
 function realm(){
  if(!s.middle)return services()
- panel('Brood & ridders','<button class=wide onclick="guilds()">Gilden & tijdperk ›</button><div class=tag>'+era()+' · '+s.roles.length+' / '+(s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:s.year30>=1980?260:s.post?210:s.motor?160:s.industrial?120:90)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="tribe()">Stam</button><button onclick="services()">Diensten</button></div><h2>Van akker tot brood</h2><div class=item><b>'+s.grain+' graan · '+s.flour+' meel · '+s.loaves+' brood</b><small>'+count('field')+' akkers · '+s.roles.filter(x=>x===6).length+' boeren · '+(count('windmill')+count('watermill'))+' molens · '+count('oven')+' bakkerijen</small></div><p>Wijs een boer toe via Stam. Elke oogst levert bij terugkomst ook 6 graan. Molens malen 3 graan tot 3 meel. Een bakkerij gebruikt 2 meel en 1 hout voor 6 broden.</p><small>Brood gaat bij elke maaltijd als eerste op. De bakker bewaart 3 hout voor het vuur. Elke voorraad heeft plek voor '+limit()+'.</small>'+Object.keys(s.work).map(i=>'<div class=item>'+labels[s.build[i]]+' · '+production(i,false)+'</div>').join('')+'<h2>Kasteelwacht</h2><p>'+s.knights+' / 4 ridders · '+s.coins+' munten · '+s.stock[9]+' ijzer</p><small>De eerste burchtpoort geeft 2 extra verdediging, het eerste kasteel 4. Een kasteel en paardenstal zijn nodig om ridders te trainen. Elke ridder geeft 2 verdediging. Totaal '+protection()+' tegen een aanval van 18.</small><button class="wide primary" '+(canRide()?'':'disabled')+' onclick="recruit()">Ridder · 12 munten + 3 ijzer</button><button class=wide onclick="treasury()">Stadskas ›</button>')
+ panel('Brood & ridders','<button class=wide onclick="guilds()">Gilden & tijdperk ›</button><div class=tag>'+era()+' · '+s.roles.length+' / '+(s.year30>=2160?800:s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:s.year30>=1980?260:s.post?210:s.motor?160:s.industrial?120:90)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="tribe()">Stam</button><button onclick="services()">Diensten</button></div><h2>Van akker tot brood</h2><div class=item><b>'+s.grain+' graan · '+s.flour+' meel · '+s.loaves+' brood</b><small>'+count('field')+' akkers · '+s.roles.filter(x=>x===6).length+' boeren · '+(count('windmill')+count('watermill'))+' molens · '+count('oven')+' bakkerijen</small></div><p>Wijs een boer toe via Stam. Elke oogst levert bij terugkomst ook 6 graan. Molens malen 3 graan tot 3 meel. Een bakkerij gebruikt 2 meel en 1 hout voor 6 broden.</p><small>Brood gaat bij elke maaltijd als eerste op. De bakker bewaart 3 hout voor het vuur. Elke voorraad heeft plek voor '+limit()+'.</small>'+Object.keys(s.work).map(i=>'<div class=item>'+labels[s.build[i]]+' · '+production(i,false)+'</div>').join('')+'<h2>Kasteelwacht</h2><p>'+s.knights+' / 4 ridders · '+s.coins+' munten · '+s.stock[9]+' ijzer</p><small>De eerste burchtpoort geeft 2 extra verdediging, het eerste kasteel 4. Een kasteel en paardenstal zijn nodig om ridders te trainen. Elke ridder geeft 2 verdediging. Totaal '+protection()+' tegen een aanval van 18.</small><button class="wide primary" '+(canRide()?'':'disabled')+' onclick="recruit()">Ridder · 12 munten + 3 ijzer</button><button class=wide onclick="treasury()">Stadskas ›</button>')
 }
 function production(id,advance){
  let k=s.build[id],b=k==='oven',n=b?18:k==='watermill'?12:weather()==='Wind'?10:20
@@ -904,8 +907,8 @@ function sandbox24(stage){
  sheet.close();cancelBuild();free=true
  if(stage===-1)s=JSON.parse(JSON.stringify(backup.s))
  else{
- s=fresh();s.seed=123;s.seconds=55;s.bronze=stage>=1;s.iron=stage>=2;s.classic=stage>=3;s.middle=stage>=4;s.motor=stage>=8;s.post=stage>=9;s.year30=stage===14?2150:stage===13?2100:stage===12?2060:stage===11?2030:stage===10?2000:s.post?1970:stage>=8?1930:1900;s.industrial=stage>=7;s.renaissance=stage>=5
- s.roles=Array([5,8,12,20,30,35,38,96,125,170,220,280,350,420,520][stage]).fill(-1)
+ s=fresh();s.seed=123;s.seconds=55;s.bronze=stage>=1;s.iron=stage>=2;s.classic=stage>=3;s.middle=stage>=4;s.motor=stage>=8;s.post=stage>=9;s.year30=stage===15?2200:stage===14?2150:stage===13?2100:stage===12?2060:stage===11?2030:stage===10?2000:s.post?1970:stage>=8?1930:1900;s.industrial=stage>=7;s.renaissance=stage>=5
+ s.roles=Array([5,8,12,20,30,35,38,96,125,170,220,280,350,420,520,660][stage]).fill(-1)
  s.tech=Array(4).fill(stage>0);s.build={};s.zones={};s.ind={};s.work={};s.crops={}
  let put=(k,x,y)=>{let i=idx(x,y);s.build[i]=k;return i}
  put('store',-2,0);put('hut',-2,-1);put('hut',-2,1)
@@ -955,7 +958,7 @@ function developer(){
  panel('Dev-modus',dev?'<div class=tag>Teststad · '+era()+'</div><button class="wide primary" onclick="restore24()">Terug naar mijn eigen spel</button><div class=sub><button onclick="overview()">Hele stad</button><button onclick="sheet.close();zoom=1.4;center()">Centrum</button></div><small>Alle wijzigingen in deze teststad verdwijnen bij afsluiten of herladen.</small><div class=sub><button onclick="fill24();sheet.close()">Vul alles</button><button onclick="free=!free;developer()">Gratis bouw · '+(free?'aan':'uit')+'</button></div><div class=sub><button onclick="jump24(30)">+30 s</button><button onclick="jump24(90)">+90 s</button><button onclick="devTime(120)">Dag / nacht</button></div><div class=sub><button onclick="devTime(240)">Seizoen ›</button><button onclick="s.raid=floor(s.life.age)+2;sheet.close()" '+(!s.bronze?'disabled':'')+'>Inval</button><button onclick="s.nextIssue=floor(s.life.age)+2;sheet.close()" '+(!s.classic?'disabled':'')+'>Incident</button></div>'+(s.middle?'<div class=sub><button onclick="guilds()">Gilden</button><button onclick="science()">Onderzoek</button><button onclick="s.studies=[true,true,true,s.renaissance];s.knowledge=500;science()">Alles leren</button></div>':'')+'<h2>Vervang teststad</h2>'+presets():'<p>Speel in een tijdelijke teststad. Je eigen spel blijft apart. Testwijzigingen verdwijnen bij afsluiten of herladen.</p>'+presets())
 }
 function presets(){
- return '<button class="wide primary" onclick="sandbox24(14)">Nova XL · 2150</button><button class="wide" onclick="sandbox24(13)">Horizon XL · 2100</button><button class="wide" onclick="sandbox24(12)">Morgenstad XL · 2060</button><button class="wide" onclick="sandbox24(11)">Groene metropool XL · 2030</button><button class="wide" onclick="sandbox24(10)">Metropool XL · 2000</button><button class="wide" onclick="sandbox24(9)">Jetstad XL · 1970</button><button class="wide" onclick="sandbox24(8)">Autostad XL · 1930</button><button class="wide" onclick="sandbox24(7)">Industriestad XL · 96 inwoners</button><button class="wide" onclick="sandbox24(6)">Stoom & zeehandel · teststad</button><button class="wide" onclick="sandbox24(5)">Renaissance · kant-en-klaar</button><button class=wide onclick="sandbox24(4)">Middeleeuwen · test de overgang</button><button class=wide onclick="sandbox24(-1)">Kopie van mijn eigen stad</button><div class=sub><button onclick="sandbox24(0)">Steentijd</button><button onclick="sandbox24(1)">Bronstijd</button></div><div class=sub><button onclick="sandbox24(2)">IJzertijd</button><button onclick="sandbox24(3)">Oudheid</button></div>'
+ return '<button class="wide primary" onclick="sandbox24(15)">Zenit XL · 2200</button><button class="wide" onclick="sandbox24(14)">Nova XL · 2150</button><button class="wide" onclick="sandbox24(13)">Horizon XL · 2100</button><button class="wide" onclick="sandbox24(12)">Morgenstad XL · 2060</button><button class="wide" onclick="sandbox24(11)">Groene metropool XL · 2030</button><button class="wide" onclick="sandbox24(10)">Metropool XL · 2000</button><button class="wide" onclick="sandbox24(9)">Jetstad XL · 1970</button><button class="wide" onclick="sandbox24(8)">Autostad XL · 1930</button><button class="wide" onclick="sandbox24(7)">Industriestad XL · 96 inwoners</button><button class="wide" onclick="sandbox24(6)">Stoom & zeehandel · teststad</button><button class="wide" onclick="sandbox24(5)">Renaissance · kant-en-klaar</button><button class=wide onclick="sandbox24(4)">Middeleeuwen · test de overgang</button><button class=wide onclick="sandbox24(-1)">Kopie van mijn eigen stad</button><div class=sub><button onclick="sandbox24(0)">Steentijd</button><button onclick="sandbox24(1)">Bronstijd</button></div><div class=sub><button onclick="sandbox24(2)">IJzertijd</button><button onclick="sandbox24(3)">Oudheid</button></div>'
 }
 
 const modern=['bank','coal','factory','station','rail']
@@ -1083,7 +1086,11 @@ function grid28(){sun36=!night();evLevel=0;
  for(let id in s.build){
  let k=s.build[id],a=tiles[id]
  if(k==='stop')stops.push(+id)
- if(k==='fusion40'||k==='solar36'&&sun36||k==='wind36'||k==='plant'&&!s.coalOff&&s.powerUntil>s.life.age)live.add(+id)
+ if(k==='beam44'&&s.sats42>0){
+ for(let x=-4;x<=4;x++)for(let y=-4;y<=4;y++)if(x*x+y*y<=16&&inside(a.x+x,a.y+y)){
+ let j=idx(a.x+x,a.y+y);if(s.build[j]||s.wire[j])live.add(j)
+ }}
+ if(k==='tide44'||k==='fusion40'||k==='solar36'&&sun36||k==='wind36'||k==='plant'&&!s.coalOff&&s.powerUntil>s.life.age)live.add(+id)
  let amount=({factory:32,coal:18,plant:s.coalOff?0:28,park:-22})[k]
  if(!amount)continue
  for(let x=-5;x<=5;x++)for(let y=-5;y<=5;y++){
@@ -1123,7 +1130,7 @@ function pulse28(){
 }
 function city28(){
  if(!s.renaissance)return guilds()
- panel('Industriële revolutie',s.industrial?'<button class="wide primary" onclick="city30()">Autotijdperk · 1900–1930 ›</button><div class=tag>'+(s.motor?s.year30:1880)+' · '+s.roles.length+' / '+(s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:s.year30>=1980?260:s.post?210:s.motor?160:120)+' inwoners</div><div class=item><b>'+s.fuel26+' kolen · '+live.size+' vakken onder stroom</b><small>Elke centrale gebruikt 1 kool per 30 s. Sleep een kabel vanaf de centrale onder woningen, haltes en wegen. Geel betekent stroom, rood is onderbroken.</small></div><div class=sub><button onclick="choose(&quot;plant&quot;)">Centrale</button><button onclick="choose(&quot;wire&quot;)">Kabel</button><button onclick="choose(&quot;cutwire&quot;)">Loshalen</button></div><div class=item><b>Tram · '+(tramLine.length?tramLine.length+' vakken':'geen verbinding')+'</b><small>Verbind twee haltes met een trambaan en geef beide stroom. Je eerste actieve lijn levert 4 munten per 20 s op. Totaal '+s.fares+' munten.</small></div><div class=sub><button onclick="choose(&quot;stop&quot;)">Halte</button><button onclick="choose(&quot;tram&quot;)">Trambaan</button><button '+(!tramLine.length?'disabled':'')+' onclick="sheet.close();follow=-5;zoom=1.6;dirty=true">Volg tram</button></div><h2>Luchtkwaliteit</h2><p>Fabrieken, centrales en mijnen vervuilen de omgeving. Plant parken binnen 5 vakken. Een woonwijk op niveau 6 groeit verder bij stroom en minstens 70% luchtkwaliteit.</p><button class=wide onclick="sheet.close();outlook=true;dirty=true;tip(&quot;Luchtkwaliteit&quot;,&quot;Rood is vervuild. Tik op de kaart om te sluiten.&quot;)">Bekijk luchtkwaliteit</button>':'<p>Voltooi deze doelen in de renaissance.</p>'+targets28().map(([n,b])=>'<div class=item>'+(b?'✓ ':'○ ')+n+'</div>').join('')+'<button class="wide primary" '+(targets28().every(x=>x[1])?'':'disabled')+' onclick="revolution()">Start industriële revolutie</button>')
+ panel('Industriële revolutie',s.industrial?'<button class="wide primary" onclick="city30()">Autotijdperk · 1900–1930 ›</button><div class=tag>'+(s.motor?s.year30:1880)+' · '+s.roles.length+' / '+(s.year30>=2160?800:s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:s.year30>=1980?260:s.post?210:s.motor?160:120)+' inwoners</div><div class=item><b>'+s.fuel26+' kolen · '+live.size+' vakken onder stroom</b><small>Elke centrale gebruikt 1 kool per 30 s. Sleep een kabel vanaf de centrale onder woningen, haltes en wegen. Geel betekent stroom, rood is onderbroken.</small></div><div class=sub><button onclick="choose(&quot;plant&quot;)">Centrale</button><button onclick="choose(&quot;wire&quot;)">Kabel</button><button onclick="choose(&quot;cutwire&quot;)">Loshalen</button></div><div class=item><b>Tram · '+(tramLine.length?tramLine.length+' vakken':'geen verbinding')+'</b><small>Verbind twee haltes met een trambaan en geef beide stroom. Je eerste actieve lijn levert 4 munten per 20 s op. Totaal '+s.fares+' munten.</small></div><div class=sub><button onclick="choose(&quot;stop&quot;)">Halte</button><button onclick="choose(&quot;tram&quot;)">Trambaan</button><button '+(!tramLine.length?'disabled':'')+' onclick="sheet.close();follow=-5;zoom=1.6;dirty=true">Volg tram</button></div><h2>Luchtkwaliteit</h2><p>Fabrieken, centrales en mijnen vervuilen de omgeving. Plant parken binnen 5 vakken. Een woonwijk op niveau 6 groeit verder bij stroom en minstens 70% luchtkwaliteit.</p><button class=wide onclick="sheet.close();outlook=true;dirty=true;tip(&quot;Luchtkwaliteit&quot;,&quot;Rood is vervuild. Tik op de kaart om te sluiten.&quot;)">Bekijk luchtkwaliteit</button>':'<p>Voltooi deze doelen in de renaissance.</p>'+targets28().map(([n,b])=>'<div class=item>'+(b?'✓ ':'○ ')+n+'</div>').join('')+'<button class="wide primary" '+(targets28().every(x=>x[1])?'':'disabled')+' onclick="revolution()">Start industriële revolutie</button>')
 }
 function overlays28(){
  if(!s.industrial)return
@@ -1133,7 +1140,7 @@ function overlays28(){
  if(!['wire','cutwire'].includes(mode))return
  g.fillStyle='#061d2eb0';g.fillRect(-2500,-1550,5000,3100)
  for(let i in s.build)if(['zone','stop','flats','workers'].includes(s.build[i]))diamond(tiles[i],'#70cf8155','#deffb0')
- for(let i of [...Object.keys(s.wire),...Object.keys(s.build).filter(i=>['plant','wind36','solar36','fusion40'].includes(s.build[i]))]){
+ for(let i of [...Object.keys(s.wire),...Object.keys(s.build).filter(i=>['plant','wind36','solar36','fusion40','beam44','tide44'].includes(s.build[i]))]){
  let a=tiles[i],col=live.has(+i)?'#ffed64':'#ff7160'
  for(let b of neighbors(a))if(s.wire[keyOf(b)]||building(b)==='plant')line(g,col,4,a.u,a.v,b.u,b.v)
  dot(g,a.u,a.v,building(a)==='plant'?10:5,5,col)}
@@ -1228,7 +1235,10 @@ function metro28(stage){
  }
  if(stage>=12){put(-4,-1,'ai38');put(-4,5,'farm38');put(-1,-4,'hub38');put(-1,6,'spire38')}
  if(stage>=13){put(-1,-6,'dock40');put(1,6,'dock40');put(-6,-5,'fusion40');put(-6,-3,'bot40');put(2,5,'arc40')}
- if(stage===14){put(-7,-5,'port42');put(3,5,'port42');put(2,1,'holo42');put(-7,-2,'space42');put(3,-3,'mega42')}
+ if(stage>=14){put(-7,-5,'port42');put(3,5,'port42');put(2,1,'holo42');put(-7,-2,'space42');put(3,-3,'mega42')}
+ if(stage===15){
+ put(-6,-1,'beam44');put(-6,2,'loft44');put(2,2,'skypark44');put(-7,1,'vertical44');put(1,-1,'tide44');s.sats42=3
+ }
  s.petrol=16;s.oil=8;s.seconds=stage>=11?36:15;s.flight={id:idx(-1,-1),start:s.life.age-9}
  }
  for(let i in s.build){tiles[i].obj='';if(big&&s.build[i]==='bridge')s.wire[i]=true}
@@ -1248,7 +1258,7 @@ function start30(){
 function city30(){
  if(!s.industrial)return city28()
  if(!s.motor)return panel('Naar 1900',goals30().map(([n,b])=>'<div class=item>'+(b?'✓ ':'○ ')+n+'</div>').join('')+'<button class="wide primary" '+(goals30().every(a=>a[1])?'':'disabled')+' onclick="start30()">Start het autotijdperk</button><button class=wide onclick="city28()">Industrie ›</button>')
- panel('Stad & verkeer','<button class="wide primary" onclick="city32()">'+(s.post?'Groei & luchtvaart':'Op naar 1950')+' ›</button><div class=tag>'+s.year30+' · '+s.roles.length+' / '+(s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:s.year30>=1980?260:s.post?210:160)+' inwoners</div><div class=item><b>'+vehicles.filter(v=>!v.bus).length+' auto’s · '+crossings.length+' kruispunten</b><small>Sleep asfalt over bestaande straten. Auto’s verschijnen vanzelf. Vanaf 1920 regelen verkeerslichten de kruispunten. Elke spelminuut verstrijken 5 jaar, tot 1930.</small></div><div class=sub><button onclick="choose(&quot;asphalt&quot;)">Asfalt</button><button onclick="choose(&quot;bus&quot;)">Bushalte</button><button onclick="buildPanel()">Bouw</button></div><div class=item><b>'+(busLine.length?'Buslijn · '+busLine.length+' vakken':'Geen buslijn')+'</b><small>Plaats twee haltes op één asfaltweg. De bus rijdt tussen het eerste verbonden paar. Elke aankomst levert 3 munten op. Verdiend · '+s.busMoney+'</small><button class=wide '+(!busLine.length?'disabled':'')+' onclick="sheet.close();follow=-6;zoom=2;dirty=true">Volg de bus ›</button></div><h2>Stadsvoorzieningen</h2><p>Een school geeft 10 geluk binnen 5 vakken. Een ziekenhuis geeft 15 gezondheid binnen 6 vakken en behandelt zieken. Elk politiebureau levert 3 verdediging.</p><small>Vanaf 1930 kan een woonwijk op niveau 7 met stroom, een school en een ziekenhuis doorgroeien naar niveau 8. Tik op een wijk om de dekking te bekijken.</small><button class=wide onclick="city28()">Stroom & tram ›</button>')
+ panel('Stad & verkeer','<button class="wide primary" onclick="city32()">'+(s.post?'Groei & luchtvaart':'Op naar 1950')+' ›</button><div class=tag>'+s.year30+' · '+s.roles.length+' / '+(s.year30>=2160?800:s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:s.year30>=1980?260:s.post?210:160)+' inwoners</div><div class=item><b>'+vehicles.filter(v=>!v.bus).length+' auto’s · '+crossings.length+' kruispunten</b><small>Sleep asfalt over bestaande straten. Auto’s verschijnen vanzelf. Vanaf 1920 regelen verkeerslichten de kruispunten. Elke spelminuut verstrijken 5 jaar, tot 1930.</small></div><div class=sub><button onclick="choose(&quot;asphalt&quot;)">Asfalt</button><button onclick="choose(&quot;bus&quot;)">Bushalte</button><button onclick="buildPanel()">Bouw</button></div><div class=item><b>'+(busLine.length?'Buslijn · '+busLine.length+' vakken':'Geen buslijn')+'</b><small>Plaats twee haltes op één asfaltweg. De bus rijdt tussen het eerste verbonden paar. Elke aankomst levert 3 munten op. Verdiend · '+s.busMoney+'</small><button class=wide '+(!busLine.length?'disabled':'')+' onclick="sheet.close();follow=-6;zoom=2;dirty=true">Volg de bus ›</button></div><h2>Stadsvoorzieningen</h2><p>Een school geeft 10 geluk binnen 5 vakken. Een ziekenhuis geeft 15 gezondheid binnen 6 vakken en behandelt zieken. Elk politiebureau levert 3 verdediging.</p><small>Vanaf 1930 kan een woonwijk op niveau 7 met stroom, een school en een ziekenhuis doorgroeien naar niveau 8. Tik op een wijk om de dekking te bekijken.</small><button class=wide onclick="city28()">Stroom & tram ›</button>')
 }
 function roads30(){lastRush=rush();
  let oldBus=vehicles.find(v=>v.bus),oldLine=busLine
@@ -1325,7 +1335,7 @@ function autoArt(a){
  const face=(col,...pts)=>poly(c,col,...pts.flatMap(p=>P(...p)))
  const bar=(col,w,...pts)=>line(c,col,w,...pts.flatMap(p=>P(...p)))
  const wheel=(x,y,z,r,col)=>{c.save();c.translate(...P(x,y,z));c.transform(1,d*e*.44,0,1,0,0);dot(c,0,0,r*.86,r,col);c.restore()}
- const long=['bus','tram','steam'].includes(kind),old=kind==='old',van=kind==='van',L=long?14:van?10:9,W=long?5.6:4.2
+ const long=['bus','tram','steam'].includes(kind),old=kind==='old',van=kind==='van',L=long?14:van?10:v.color===1?7.5:v.color===2?10:9,W=long?5.6:4.2
  const paint=ev?'#e7fffb':({tram:'#b83328',bus:'#e89619',steam:'#233e40',van:'#338781'})[kind]|| (old?['#6d3029','#22433e','#193656','#71412b','#494048']:['#dd4434','#f3c044','#377cbe','#ecded1','#49aba0'])[v.color]
  const glass=night()?'#ffd77c':'#32536b'
  function box(x,X,y,Y,z,Z,col,roof=col){
@@ -1348,13 +1358,13 @@ function autoArt(a){
  for(let x of [-2,5])box(x,x+1,-4.2,4.2,6,11.3,'#cb9444')
  box(7,10,-2,2,11,17,'#212a32');box(6,11,-2.6,2.6,17,19,'#30363a')
  }else{
- let x=long?-L:van?-L+1:old?-7:-6,X=long?L:van?7:old?2:5,z=long?7:5.6,Z=long?14:van?11:old?10:9
- let h=long||van?0:1.6
+ let x=long?-L:van?-L+1:old?-7:v.color===2?-9:-6,X=long?L:van?7:old?2:v.color===1?4:5,z=long?7:5.6,Z=long?14:van?11:old?10:9
+ let h=long||van?0:v.color===2?.8:1.6
  box(x+h,X-h,-W,W,z,Z,glass)
  face(glass,[x,b,z],[X,b,z],[X-h,b,Z],[x+h,b,Z])
  for(let q of [-1,1])bar(paint,1,[q<0?x:X,b,z],[q<0?x+h:X-h,b,Z])
  for(let j=x+(long?4.6:6);j<X-h;j+=long?4.6:6)bar(long?'#f6ddac':'#192e39',.85,[j,b,z],[j,b,Z])
- if(van)box(x,1,-W-.1,W+.1,z,Z,'#f1e4c7')
+ if(van){box(x,1,-W-.1,W+.1,z,Z,'#f1e4c7');bar('#cc592e',1.3,[x+1,b,z+2],[0,b,z+2])}
  if(h)for(let f of [-1,1]){
  let q=f<0?x:X
  face(f===e&&!night()?'#56829a':glass,[q,-W,z],[q,W,z],[q-f*h,W,Z],[q-f*h,-W,Z])
@@ -1368,6 +1378,8 @@ function autoArt(a){
  wheel(x,b,2.35,2.55,'#121b24');wheel(x,b,2.35,1.25,a.engine?'#d64930':'#c6c5b9');wheel(x,b,2.35,.55,'#505761')
  }
  if(ev){bar('#00c9a7',1.9,[-L,b,3.8],[L,b,3.8]);face('#16485b',[-4,-3,10],[2,-3,10],[2,3,10],[-4,3,10])}
+ if(!ev&&kind==='car'&&v.color===2)for(let y of [-3,3])bar('#273440',1,[-8,y,10.5],[3,y,10.5])
+ if(kind==='bus')box(-6,-3,15,4,3,16,'#647177','#acbfd0')
  if(ev&&smart38){dot(c,0,-11,3.8,2.2,'#142d52');dot(c,0,-12,3,1.6,'#31caff')}
  bar('#d1d6cd',1.1,[u,-W,2],[u,W,2])
  bar('#252d35',1.5,[u,-2,3.8],[u,2,3.8])
@@ -1383,7 +1395,9 @@ function roadSurface(c,list){
  c.save();c.lineCap='round';c.lineJoin='round'
  let types=['path','pave','avenue','asphalt','highway']
  let styles=[[13,'#996637','#c18d54','#e5b678'],[17,'#645a50','#eee1c6','#c6bdab'],[21,'#896849','#fcebd4','#e5ca96'],[22,'#303945','#d0ccbd','#515965'],[28,'#242f39','#acb9be','#374350']]
- let groups=styles.map(()=>new Path2D()),marks=[]
+ let groups,marks
+ if(routeCache46&&list.length===routeCache46.list.length&&list.every((a,i)=>routeCache46.list[i]===a)){({groups,marks}=routeCache46)}else{
+ groups=styles.map(()=>new Path2D());marks=[]
  for(let a of list){
  let k=building(a),i=k==='bus'?3:types.indexOf(k),path=groups[i]
  let adj=neighbors(a).filter(b=>road(building(b))||(!i&&!b.x&&!b.y))
@@ -1394,6 +1408,7 @@ function roadSurface(c,list){
  if(i>=3)marks.push([a,dx,dy,i,adj.length])
  }
  }
+ routeCache46={groups,marks,list}}
  for(let pass=0;pass<4;pass++)groups.forEach((p,i)=>{
  let [w,edge,curb,fill]=styles[i]
  c.lineWidth=w-[0,1.8,4.5,6][pass]
@@ -1469,7 +1484,7 @@ function city32(){
  if(!s.motor)return city30()
  if(!s.post)return panel('Op naar 1950',target32().map(([n,b])=>'<div class=item>'+(b?'✓ ':'○ ')+n+'</div>').join('')+'<button class="wide primary" '+(target32().every(x=>x[1])?'':'disabled')+' onclick="enter32()">Start 1950</button><button class=wide onclick="city30()">Stad & verkeer ›</button>')
  let blocked=vehicles.filter(v=>v.delay>.5).length
- panel('Groei & luchtvaart',(s.year30>=1980?'<button class="wide primary" onclick="city34()">Digitale stad ›</button>':s.year30===1970?'<button class="wide primary" onclick="start34()">Start 1980</button>':'')+'<div class=tag>'+s.year30+' · '+s.roles.length+' / '+(s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:s.year30>=1980?260:210)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="city30()">Verkeer</button><button onclick="city28()">Stroom</button></div><div class=item><b>'+s.oil+' olie · '+s.petrol+' brandstof</b><small>Oliepomp → raffinaderij → tankstation of vliegveld. Leg asfalt naast de gebouwen en sluit de raffinaderij en het vliegveld aan op stroom.</small></div><div class=item><b>'+s.landings+' vluchten voltooid</b><small>Een retourvlucht kost 4 brandstof en brengt na 45 s 22 munten op. Eén vliegtuig bedient de stad.</small>'+(s.flight?'<button class="wide primary" onclick="sheet.close();follow=-7;zoom=1.35;dirty=true">Volg vliegtuig ›</button>':'')+'</div><div class=item><b>'+(rush()?'Spits':'Buiten de spits')+' · '+blocked+' van '+vehicles.length+' voertuigen wachten</b><small>Spits van 7 tot 10 en 16 tot 19 uur. Leg snelwegen over asfalt voor extra rijstroken.</small><button class=wide onclick="sheet.close();trafficMap=true;dirty=true;tip(&quot;Verkeer&quot;,&quot;Rood = wachtrij · tik om te sluiten&quot;)">Bekijk files</button></div><p>Elke minuut gaan er 5 jaar voorbij tot 1970. Kies daarna Start 1980. Vanaf 1960 kun je winkelcentra en kantoren bouwen.</p>'+Object.keys(s.build).filter(i=>postwar.includes(s.build[i])&&!['villa','highway'].includes(s.build[i])).map(i=>'<button class=wide onclick="sheet.close();center(tiles['+i+'].u,tiles['+i+'].v);zoom=1.7;tip(labels[s.build['+i+']],reason32('+i+'))">'+labels[s.build[i]]+'<small>'+reason32(i)+'</small></button>').join(''))
+ panel('Groei & luchtvaart',(s.year30>=1980?'<button class="wide primary" onclick="city34()">Digitale stad ›</button>':s.year30===1970?'<button class="wide primary" onclick="start34()">Start 1980</button>':'')+'<div class=tag>'+s.year30+' · '+s.roles.length+' / '+(s.year30>=2160?800:s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:s.year30>=1980?260:210)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="city30()">Verkeer</button><button onclick="city28()">Stroom</button></div><div class=item><b>'+s.oil+' olie · '+s.petrol+' brandstof</b><small>Oliepomp → raffinaderij → tankstation of vliegveld. Leg asfalt naast de gebouwen en sluit de raffinaderij en het vliegveld aan op stroom.</small></div><div class=item><b>'+s.landings+' vluchten voltooid</b><small>Een retourvlucht kost 4 brandstof en brengt na 45 s 22 munten op. Eén vliegtuig bedient de stad.</small>'+(s.flight?'<button class="wide primary" onclick="sheet.close();follow=-7;zoom=1.35;dirty=true">Volg vliegtuig ›</button>':'')+'</div><div class=item><b>'+(rush()?'Spits':'Buiten de spits')+' · '+blocked+' van '+vehicles.length+' voertuigen wachten</b><small>Spits van 7 tot 10 en 16 tot 19 uur. Leg snelwegen over asfalt voor extra rijstroken.</small><button class=wide onclick="sheet.close();trafficMap=true;dirty=true;tip(&quot;Verkeer&quot;,&quot;Rood = wachtrij · tik om te sluiten&quot;)">Bekijk files</button></div><p>Elke minuut gaan er 5 jaar voorbij tot 1970. Kies daarna Start 1980. Vanaf 1960 kun je winkelcentra en kantoren bouwen.</p>'+Object.keys(s.build).filter(i=>postwar.includes(s.build[i])&&!['villa','highway'].includes(s.build[i])).map(i=>'<button class=wide onclick="sheet.close();center(tiles['+i+'].u,tiles['+i+'].v);zoom=1.7;tip(labels[s.build['+i+']],reason32('+i+'))">'+labels[s.build[i]]+'<small>'+reason32(i)+'</small></button>').join(''))
 }
 let trafficMap=false,lastRush=false
 function tick32(){
@@ -1553,15 +1568,15 @@ const homes34=['hut','stone','long','workers','timber','villa','zone','flats','t
 const renew34=new Set([...homes34,...digital,'bank','office','school','police','hospital','brigade','clinic','mall','trade','market','store','industry','factory','shop','smith','forge','press','oven','uni'])
 let underground=false
 function block34(c,k,id){
- let seed=+(id||0),n=seed%5,modern=s.year30>=2000,pc=s.year30>=1980
+ let seed=+(id||0),n=floor(hash(seed%80,floor(seed/80),692)*5),modern=s.year30>=2000,pc=s.year30>=1980
  let lv=(s.zones[id]||s.ind[id]||s.retail[id])?.lv??2
  if(!lv||k==='villa'&&s.homes[id]<25)return false
  let home=k==='garden36'||homes34.includes(k),shop=['trade','market','mall','oven'].includes(k),industry=['factory','industry','store','shop','forge','smith','press'].includes(k)
  let high=['office','bank','tower30','sky34'].includes(k)
  let floors=k==='garden36'?12:k==='sky34'?11:k==='tower30'?8:k==='office'?6:k==='zone'?max(1,lv-3):k==='flats'?4:home?1+(n%2):industry?1:shop?lv:3
- if(modern&&high)floors++
+ if(modern&&high)floors++;if(home&&floors>=3&&!high&&n===2)floors++;if(k==="flats"&&n===4)floors--
  if(k==='metro34')floors=1
- let w=home&&floors<3?10:13,h=9*floors
+ let w=home&&floors<3?9+n%3:home?12+n%3:13,h=9*floors
  let color=home&&!high?(modern?['#e3e3d6','#e8d8ae','#ded5c9','#efe7ce','#d49969']:pc?['#dd9b67','#b86347','#eac687','#dfd1ad','#ba7150']:['#b96441','#d59a68','#c67250','#f1cb92','#ab6249'])[n]:industry?'#8f999c':shop?'#f2d896':high?'#386386':'#d6e3db'
  if(s.year30>=2010&&(high||home&&floors>2))color=['#457989','#716353','#274c6a','#5e7882','#af6e50'][n]
  let glass=s.year30>=2010?(high?'#218a9b':'#305d79'):modern?'#237798':pc?'#365773':'#485359'
@@ -1590,6 +1605,7 @@ function block34(c,k,id){
  }
  if(home&&floors>=3&&!high&&pc)for(let j=1;j<floors;j++)box(-w+1,w,j*9,-1,w+3,j*9+2,'#536675','#eae3d5')
  box(-2,w,0,2,w+1,6,'#293c4b','#f4e3ba')
+ if(home&&floors<=2&&n%2===0){box(-w,1,0,-w+6,w+3,5,'#c7af84','#f0dec9');box(-w+1,w+3,0,-w+5,w+4,4,'#40586a','#816958')}
  if(home&&floors<=2){dot(c,15,4,4,5,"#367353");dot(c,14,2,3,3,"#89b548")}if(home&&floors<=2&&(!modern||n===1||n===3)){
  let a=w+1,t=h+(pc?7:5)
  f('#fae3c2',[-a,a,h],[a,a,h],[0,a,t])
@@ -1631,6 +1647,11 @@ function block34(c,k,id){
  if(floors>=3||shop){line(c,neon,2,-2*w,-h,0,-h-w,2*w,-h,0,-h+w,-2*w,-h)
  if(s.year30>=2150)for(let y=4;y<h-5;y+=16)line(c,neon,1.8,2*w-5,-y,2*w-5,-y-7)}
  }
+ if(s.year30>=2160&&(home||high)&&floors>=3){
+ let lit44=live.has(seed)?'#92fff9':'#7c9aab'
+ for(let j of [-1,1])line(c,lit44,1.8,j*(2*w-3),0,j*(2*w-3),-h*.6,j*w,-h-3)
+ if(s.year30===2200&&floors>4){dot(c,0,-h-7,12,5,'#314576');dot(c,0,-h-10,9,4,lit44)}
+ }
  if(high&&modern){box(-6,-6,h,6,6,h+5,'#468ba5','#83d5e0');line(c,'#57616a',1.5,0,-h-5,0,-h-16);dot(c,0,-h-16,1.3,1.3,'#ff5533')}
  if(industry)for(let x of [-10,-4])box(x,-9,h,x+3,-6,h+9,'#78838b','#38424d')
  if(shop||!home&&!high&&!industry){
@@ -1667,7 +1688,7 @@ function run34(){
 }
 function city34(){
  let {lab,stations,net}=dig34()
- panel('Digitale stad',(s.year30>=2010?'<button class="wide primary" onclick="city36()">Duurzame stad ›</button>':s.year30===2000?'<button class="wide primary" onclick="start36()">Start 2010</button>':'')+'<div class=tag>'+s.year30+' · '+s.roles.length+' / '+(s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:260)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="city32()">Verkeer</button><button onclick="city28()">Stroom</button></div><div class=item><b>'+s.pcs+' computers · '+lab+' computerfabrieken met stroom</b><small>Elke fabriek maakt in 20 s één computer uit één fabriekswaar. Voorraad waren · '+s.goods+'</small></div><div class=item><b>Internet '+(net?'online':'offline')+' · '+s.sessions+' leveringen</b><small>Vanaf 1990 verbruikt het netwerk elke 20 s één computer voor 10 munten plus 2 per kantoor met stroom. Sluit een datacentrum aan.</small></div><div class=item><b>'+stations.length+' actieve metrohaltes · '+s.riders+' reizigers</b><small>Vanaf 1990 verbinden twee of meer haltes met stroom zich automatisch onder de stad. Elke halte vervoert vier reizigers per 20 s voor vier munten.</small>'+(stations.length>1?'<button class=wide onclick="sheet.close();underground=true;overview();tip(&quot;Metrokaart&quot;,&quot;Tik op de kaart om te sluiten&quot;)">Bekijk metrolijn</button>':'')+'</div><p>Elke speelminuut verstrijken vijf jaar tot 2000. Bestaande woningen, bedrijven en voorzieningen krijgen nieuwe gevels. Monumenten behouden hun historische vorm.</p>')
+ panel('Digitale stad',(s.year30>=2010?'<button class="wide primary" onclick="city36()">Duurzame stad ›</button>':s.year30===2000?'<button class="wide primary" onclick="start36()">Start 2010</button>':'')+'<div class=tag>'+s.year30+' · '+s.roles.length+' / '+(s.year30>=2160?800:s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:260)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="city32()">Verkeer</button><button onclick="city28()">Stroom</button></div><div class=item><b>'+s.pcs+' computers · '+lab+' computerfabrieken met stroom</b><small>Elke fabriek maakt in 20 s één computer uit één fabriekswaar. Voorraad waren · '+s.goods+'</small></div><div class=item><b>Internet '+(net?'online':'offline')+' · '+s.sessions+' leveringen</b><small>Vanaf 1990 verbruikt het netwerk elke 20 s één computer voor 10 munten plus 2 per kantoor met stroom. Sluit een datacentrum aan.</small></div><div class=item><b>'+stations.length+' actieve metrohaltes · '+s.riders+' reizigers</b><small>Vanaf 1990 verbinden twee of meer haltes met stroom zich automatisch onder de stad. Elke halte vervoert vier reizigers per 20 s voor vier munten.</small>'+(stations.length>1?'<button class=wide onclick="sheet.close();underground=true;overview();tip(&quot;Metrokaart&quot;,&quot;Tik op de kaart om te sluiten&quot;)">Bekijk metrolijn</button>':'')+'</div><p>Elke speelminuut verstrijken vijf jaar tot 2000. Bestaande woningen, bedrijven en voorzieningen krijgen nieuwe gevels. Monumenten behouden hun historische vorm.</p>')
 }
 function metroView(){
  if(!underground)return
@@ -1717,7 +1738,7 @@ function city36(){
  if(s.year30<2010)return city34()
  refresh36()
  let wind=count('wind36'),ev=vehicles.filter(electric36).length
- panel('Duurzame stad',(s.year30>=2040?'<button class="wide primary" onclick="city38()">Stad van morgen ›</button>':s.year30===2030?'<button class="wide primary" onclick="start38()">Start 2040</button>':'')+'<div class=tag>'+s.year30+' · '+s.roles.length+' / '+(s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:320)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="city34()">Internet</button><button onclick="choose(&quot;wire&quot;)">Kabels</button></div>'+
+ panel('Duurzame stad',(s.year30>=2040?'<button class="wide primary" onclick="city38()">Stad van morgen ›</button>':s.year30===2030?'<button class="wide primary" onclick="start38()">Start 2040</button>':'')+'<div class=tag>'+s.year30+' · '+s.roles.length+' / '+(s.year30>=2160?800:s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:320)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="city34()">Internet</button><button onclick="choose(&quot;wire&quot;)">Kabels</button></div>'+
  '<div class=item><b>'+(!night()?count('solar36'):0)+' zonneparken actief · '+wind+' windturbines</b><small>Zon levert stroom van 06.00 tot 20.00 uur. Wind levert ook ’s nachts. Verbind de bron met kabels met je gebouwen. Controleer het net voor je de kolencentrales uitschakelt.</small><button class=wide onclick="coal36()">Kolencentrales '+(s.coalOff?'inschakelen':'uitschakelen')+'</button><small>'+live.size+' vakken met stroom · '+(s.coalOff?'kolen uit':'kolen toegestaan')+'</small></div>'+
  '<div class=item><b>'+s.phones+' smartphones · '+s.sales36+' verkocht</b><small>'+active34('phone36').length+' fabrieken met stroom. Elke 20 s zet elke fabriek één computer om in drie smartphones. Elk aangesloten datacentrum verkoopt maximaal drie toestellen voor 7 munten per stuk per ronde. Overige computers blijven beschikbaar voor internet.</small></div>'+
  '<div class=item><b>'+ev+' elektrische auto’s · '+s.charges+' laadbeurten</b><small>Vanaf 2020 elektrificeert elk laadplein met stroom naast asfalt of snelweg twee van de vijf autogroepen, tot vier groepen. De witte auto’s met turquoise accenten leveren per vier laadbeurten één munt op, naar boven afgerond.</small></div><p>2010 · Zon en smartphones<br>2015 · Windenergie<br>2020 · Elektrisch rijden<br>2025 · Groene gevels<br>2030 · Tuinflats met 48 bedden</p><small>Tot 2030 gaat de tijd elke speelminuut vijf jaar vooruit.</small>')
@@ -1790,7 +1811,7 @@ function run38(){
 }
 function city38(){
  let n=Object.keys(s.drones).length
- panel('Stad van morgen',(s.year30>=2070?'<button class="wide primary" onclick="city40()">Horizon ›</button>':s.year30===2060?'<button class="wide primary" onclick="start40()">Start 2070</button>':'')+'<div class=tag>'+s.year30+' · '+s.roles.length+' / '+(s.year30>=2120?600:s.year30>=2070?480:400)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="city36()">Energie</button><button onclick="choose(&quot;wire&quot;)">Kabels</button></div>'+
+ panel('Stad van morgen',(s.year30>=2070?'<button class="wide primary" onclick="city40()">Horizon ›</button>':s.year30===2060?'<button class="wide primary" onclick="start40()">Start 2070</button>':'')+'<div class=tag>'+s.year30+' · '+s.roles.length+' / '+(s.year30>=2160?800:s.year30>=2120?600:s.year30>=2070?480:400)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="city36()">Energie</button><button onclick="choose(&quot;wire&quot;)">Kabels</button></div>'+
  '<div class=item><b>AI '+(smart38?'online':'offline')+' · '+(smart38?vehicles.filter(electric36).length:0)+' zelfrijdende auto’s</b><small>Geef een AI-centrum en een datacentrum stroom. Elektrische auto’s kiezen dan bij kruispunten de rustigste afslag. Je herkent ze aan de blauwe daksensor.</small></div>'+
  '<div class=item><b>'+active34('farm38').length+' verticale boerderijen met stroom</b><small>Vanaf 2045 levert elke boerderij per 20 s maximaal 12 voedsel voor 2 water. Bij volle opslag stopt de teelt. Totale oogst · '+s.harvest38+'</small></div>'+
  '<div class=item><b>'+n+' drones onderweg · '+s.delivered+' ritten voltooid</b><small>Vanaf 2050 verstuurt elke dronehaven met stroom en AI één fabriekswaar naar een wijk, winkel of kantoor. Een retourvlucht duurt 18 s en levert 14 munten op. Voorraad · '+s.goods+' waren.</small>'+
@@ -1862,7 +1883,7 @@ function run40(){
 function city40(){
  if(s.year30<2070)return city38()
  let tracks=max(0,route40.length-1)
- panel('Horizon',(s.year30>=2120?'<button class="wide primary" onclick="city42()">Nova ›</button>':s.year30===2100?'<button class="wide primary" onclick="start42()">Start 2120</button>':'')+( '<div class=tag>'+s.year30+' · '+s.roles.length+' / '+(s.year30>=2120?600:480)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="city38()">AI</button><button onclick="choose(&quot;wire&quot;)">Kabels</button></div>'+
+ panel('Horizon',(s.year30>=2120?'<button class="wide primary" onclick="city42()">Nova ›</button>':s.year30===2100?'<button class="wide primary" onclick="start42()">Start 2120</button>':'')+( '<div class=tag>'+s.year30+' · '+s.roles.length+' / '+(s.year30>=2160?800:s.year30>=2120?600:480)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="city38()">AI</button><button onclick="choose(&quot;wire&quot;)">Kabels</button></div>'+
  '<div class=item><b>'+count('fusion40')+' fusiecentrales</b><small>Elke centrale voedt dag en nacht de aangesloten kabels zonder kolen. Schakel kolencentrales uit via Energie.</small><button class=wide onclick="city36()">Energie</button></div>'+
  '<div class=item><b>'+active34('bot40').length+' robotfabrieken met stroom</b><small>Vanaf 2075 maakt elke fabriek iedere 20 seconden één robot uit één ijzer. Die levert direct zes fabriekswaren voor handel en drones. Laat zes plekken vrij in de opslag.</small><p>'+s.stock[9]+' ijzer · '+s.goods+' waren · '+s.botsMade+' robots gemaakt</p><button class=wide onclick="s.robotsOn=!s.robotsOn;save();city40()">'+(s.robotsOn?'Productie pauzeren':'Productie hervatten')+'</button></div>'+
  '<div class=item><b>'+route40.length+' actieve zweefstations · '+s.hoverTrips+' ritten</b><small>Vanaf 2080 verbinden stations met stroom zich automatisch van noord naar zuid. Iedere verbinding vervoert zes reizigers per 20 seconden voor twee munten per persoon.</small>'+
@@ -1943,7 +1964,7 @@ function run42(){
  if(!mode)tip('Jaar '+s.year30,({2130:'Bouw twee luchttaxihavens',2140:'Lanceer je eerste satelliet',2150:'De megatoren is beschikbaar'})[s.year30])
  }
  if(s.mission42&&s.life.age-s.mission42.start>=24){
- s.sats42++;s.mission42=null;save();if(!mode)tip('Satelliet in een baan om de aarde',s.sats42+' van 5 actief')
+ s.sats42++;s.mission42=null;grid28();save();if(!mode)tip('Satelliet in een baan om de aarde',s.sats42+' van 5 actief')
  }
  if(now%20)return
  let rides=max(0,ports42.length-1)*8
@@ -1958,7 +1979,7 @@ function run42(){
 function city42(){
  if(s.year30<2120)return city40()
  let launch=active34('space42').length&&s.goods>=8&&s.petrol>=6
- panel('Nova','<div class=tag>'+s.year30+' · '+s.roles.length+' / 600 inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="city40()">Horizon</button><button onclick="choose(&quot;wire&quot;)">Kabels</button></div>'+
+ panel('Nova',(s.year30>=2160?'<button class="wide primary" onclick="city44()">Zenit ›</button>':s.year30===2150?'<button class="wide primary" onclick="start44()">Start 2160</button>':'')+'<div class=tag>'+s.year30+' · '+s.roles.length+' / '+(s.year30>=2160?800:600)+' inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="city40()">Horizon</button><button onclick="choose(&quot;wire&quot;)">Kabels</button></div>'+
  '<div class=item><b>Hologrammen · '+s.ads42+' munten verdiend</b><small>Elk hologram met stroom verdient elke 20 s acht munten als er binnen vier vakken een markt, handelswijk of winkelcentrum ligt.</small></div>'+
  '<div class=item><b>'+ports42.length+' actieve luchttaxihavens · '+s.taxis42+' passagiers</b><small>Vanaf 2130 vliegen luchttaxi’s tussen havens met stroom. Elke verbinding vervoert acht reizigers per 20 s voor twee munten per persoon.</small>'+(ports42.length>=2?'<button class=wide onclick="sheet.close();follow=-10;zoom=1.55;dirty=true">Volg luchttaxi</button>':'')+'</div>'+
  '<div class=item><b>Ruimtevaart · '+s.sats42+' / 5 satellieten</b><small>Vanaf 2140 heb je een ruimtehaven met stroom nodig. Elke satelliet levert 12 munten per 20 s. Een lancering kost 8 fabriekswaren en 6 brandstof.</small><p>Voorraad · '+s.goods+' waren en '+s.petrol+' brandstof</p>'+
@@ -2014,7 +2035,99 @@ function art42(c,k,id){
  line(c,'#fff4ff',1,-w,y,0,y-19,w,y,0,y+16,-w,y)
 }
 
+const zenith44={beam44:2160,loft44:2170,tide44:2180,skypark44:2190,vertical44:2200}
+function start44(){
+ if(s.year30!==2150)return
+ s.year30=2160;s.nextYear=floor(s.life.age)+60;calendar();grid28();dirty=true;save();city44()
+}
+function run44(){
+ if(s.year30<2160)return
+ let now=floor(s.life.age)
+ if(now>=s.nextYear&&s.year30<2200){
+ s.year30+=10;s.nextYear+=60;calendar();dirty=true;save()
+ if(!mode)tip('Jaar '+s.year30,({2170:'Zweefwoningen beschikbaar',2180:'Bouw een getijdencentrale aan het water',2190:'Open een luchtpark',2200:'Tijdlijn voltooid! Bouw verder met verticale steden.'})[s.year30])
+ }
+ if(now%20)return
+ let n=active34('skypark44').length
+ s.coins+=n*15;s.parkCredits+=n*15
+ for(let id of active34('vertical44')){
+ let f=max(0,min(10,space(0)-s.stock[0])),w=max(0,min(8,space(3)-s.stock[3]))
+ s.stock[0]+=f;s.stock[3]+=w;s.food44+=f;s.water44+=w
+ }
+ stocks()
+}
+function status44(id){
+ let k=s.build[id],on=live.has(+id)
+ if(k==='beam44')return s.sats42?'Draadloze stroom · straal 4 vakken':'Lanceer een satelliet via Nova'
+ if(k==='tide44')return 'Levert dag en nacht stroom via kabels'
+ if(k==='loft44')return on?'Zweeft · 72 bedden':'Geland · 72 bedden · stroom nodig'
+ if(k==='skypark44')return on?'Open · 15 munten per 20 s':'Gesloten · stroom nodig'
+ return on?'180 bedden · voedsel en water':'180 bedden · productie wacht op stroom'
+}
+function city44(){
+ if(s.year30<2160)return city42()
+ let units=Object.keys(s.build).filter(i=>zenith44[s.build[i]])
+ panel('Zenit','<div class=tag>'+s.year30+' · '+s.roles.length+' / 800 inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="city42()">Nova</button><button onclick="choose(&quot;wire&quot;)">Kabels</button></div>'+
+ (s.year30===2200?'<div class=item><b>2200 · Tijdlijn voltooid</b><small>Je kunt blijven bouwen, handelen en uitbreiden. Het jaar blijft 2200.</small></div>':'<p>Iedere speelminuut verstrijken tien jaar tot 2200.</p>')+
+ '<div class=item><b>2160 · Satellietenergie</b><small>Met één satelliet voeden alle ontvangsttorens gebouwen en kabels binnen vier vakken, ook ’s nachts. Actieve satellieten · '+s.sats42+'. Vanaf 2180 levert een getijdencentrale aan de oever ook zonder satelliet stroom.</small></div>'+
+ '<div class=item><b>2170 · Zweefwoningen</b><small>Bij stroomuitval landen ze op hun basis. De bewoners houden hun bedden. Luchtparken sluiten dan tijdelijk. Sinds 2190 verdiend · '+s.parkCredits+' munten.</small></div>'+
+ '<div class=item><b>2200 · Verticale stad</b><small>Met stroom leveren daktuinen en waterrecycling elke 20 s tot 10 voedsel en 8 water per stad. Totaal opgeslagen · '+s.food44+' voedsel en '+s.water44+' water.</small></div>'+
+ units.map(i=>'<button class=wide onclick="sheet.close();center(tiles['+i+'].u,tiles['+i+'].v-48);zoom=1.6;tip(labels[s.build['+i+']],status44('+i+'))">'+labels[s.build[i]]+'<small>'+status44(i)+'</small></button>').join(''))
+}
+function art44(c,k,id){
+ let on=id==null||live.has(+id),a=on?'#5cfff3':'#7c909e',b=on?'#ff8aca':'#839198'
+ function disk(x,y,w,col){dot(c,x,y,w,w*.39,col)}
+ function slab(x,y,w,col){disk(x,y+3,w,'#112538');disk(x,y+1,w,col);disk(x,y-1,w,'#305070')}
+ function tree(x,y){line(c,'#5c4235',1.5,x,y,x,y-6);dot(c,x,y-7,3.8,5,'#207557');dot(c,x-1,y-9,3,3,'#9ddd66')}
+ function floor44(x,y,w,j){
+ disk(x,y,w,'#153658');c.fillStyle='#153658';c.fillRect(x-w,y-7,w*2,7)
+ for(let i=-3;i<=3;i++){let p=x+i*w/4,q=y+w*.36-i*i*.28
+ line(c,on&&night()&&(j+i)%3?'#ffee94':'#63a9ca',1.7,p,q-5,p,q-1)}
+ slab(x,y-8,w+1,j%3===0?b:a)
+ }
+ slab(0,0,22,'#bbcbda')
+ if(k==='beam44'){
+ let lit=id==null||s.sats42
+ line(c,'#b8d5dc',6,0,-2,0,-25)
+ for(let j=0;j<3;j++)slab(0,-10-j*7,8+j*4,lit?a:'#8599ad')
+ if(lit){poly(c,'#67f6fe48',-4,-28,-14,-77,14,-77,4,-28);for(let j=0;j<3;j++){let h=(t*14+15*j)%45;disk(0,-30-h,3+h*.16,'#afffffad')}}
+ dot(c,0,-29,6,6,lit?'#99ffff':'#446276');return
+ }
+ if(k==='tide44'){
+ for(let j of [-1,1]){
+ c.save();c.translate(j*10,-10);c.scale(.79,1);disk(0,0,13,'#5aeeff');dot(c,0,0,11,11,'#124874');c.rotate(t*2*j)
+ for(let n=0;n<6;n++){c.rotate(TAU/6);poly(c,'#6be8f9',0,0,-3,-9,2,-9)}
+ dot(c,0,0,3,3,'#e1fcff');c.restore()
+ }return
+ }
+ if(k==='vertical44'){
+ for(let j=0;j<21;j++){
+ let y=-8*j,w=14+4*cos(j*.6)
+ floor44(0,y,w,j)
+ if(j%5===4){slab(0,y-9,25,a);disk(0,y-10,23,'#36926c');tree(-18,y-8);tree(18,y-8)}
+ }
+ for(let sign of [-1,1]){
+ line(c,'#dee6ec',2.4,sign*10,3,sign*10,-168)
+ let h=(t*22+(sign+1)*45)%300
+ dot(c,sign*10,-(150-abs(h-150)),3,5,on?b:'#485764')
+ }
+ slab(0,-171,13,b);dot(c,0,-179,7,9,'#a4fcff');return
+ }
+ let h=on?43+4*sin(t*1.6+(+id||0)):7
+ if(on)for(let x of [-10,10])poly(c,'#4efbff59',x-3,-h,x+3,-h,x+7,-2,x-7,-2)
+ c.save();c.translate(0,-h);slab(0,0,24,a)
+ if(k==='skypark44'){
+ disk(0,-2,22,'#52b570');for(let x of [-15,-8,2,14])tree(x,-3+cos(x)*3)
+ disk(3,0,7,'#81eaf3');line(c,'#f1ffff',1.6,3,-2,3,-11)
+ }else{
+ for(let j=0;j<6;j++)floor44(0,-8*j,15+2*sin(j),j)
+ disk(0,-50,13,'#589969');tree(0,-51)
+ }
+ c.restore()
+}
+
 function generate(stage=-1){
+ s.parkCredits??=0;s.food44??=0;s.water44??=0;
  s.sats42??=0;s.mission42??=null;s.ads42??=0;s.taxis42??=0;ports42=[];
  s.botsMade??=0;s.robotsOn??=true;s.hoverTrips??=0;s.hide40??=false;route40=[];
  s.drones??={};s.delivered??=0;s.harvest38??=0;s.dispatch38??=true;smart38=false;
@@ -2035,13 +2148,13 @@ vehicles=[];busLine=[];
  s.stock??=[15,10,5,0];while(s.made.length<6)s.made.push(0);while(s.stock.length<10)s.stock.push(0)
  s.pens??={};s.meat??=0;s.bronze??=false;calendar()
  s.carry??={};s.tech??=[false,false,false,false];s.haul??=[0,0,0];s.wild??={};s.crops??={};s.build??={};s.got??=[0,0,0,0];s.tasks??={};s.goals??=[];s.roles??=Array(5).fill(-1);s.life??={food:100,drink:100,warm:100,health:100,fuel:65,growth:0,age:0,autoFire:true};
- seed=s.seed;chars=[];tiles=[];features=[];waterTiles=[];points=[];focus=[];sprites=[]
+ bins46.clear();seed=s.seed;chars=[];tiles=[];features=[];waterTiles=[];points=[];focus=[];sprites=[]
  for(let y=-R;y<R;y++)for(let x=-R;x<R;x++)tiles[idx(x,y)]=land(x,y)
  bg.setTransform(.8,0,0,.8,1940,1220);bg.clearRect(-2425,-1525,4850,2888)
  for(let l=-80;l<=78;l++)for(let x=-40;x<40;x++){
  let y=l-x;if(!inside(x,y))continue
  let a=tiles[idx(x,y)],{type,b,wet}=a,hs=[corner(x,y),corner(x+1,y),corner(x+1,y+1),corner(x,y+1)],z=hs.reduce((a,b)=>a+b)/4
- let [u,v]=proj(x,y,z);Object.assign(a,{u,v,z,hs})
+ let [u,v]=proj(x,y,z);Object.assign(a,{u,v,z,hs});let bin=bucket46(u,v);if(!bins46.has(bin))bins46.set(bin,[]);bins46.get(bin).push(a)
  let p=[0,-15-hs[0]+z,30,z-hs[1],0,15-hs[2]+z,-30,z-hs[3]]
  bg.save();bg.translate(u,v)
  if(y===39||x===39)poly(bg,'#526745',-30,p[7],30,p[3],30,p[3]+30,0,p[5]+30,-30,p[7]+30)
@@ -2107,7 +2220,7 @@ function makeSprites(){
  sprites.push(el)
  }
 }
-const people=['Ari','Nura','Taro','Sena','Orin','Mira','Koa','Lumi','Eran','Yara','Bram','Ila','Aven','Nima','Vigo','Runa','Enna','Nilo','Asha','Tavi','Oda','Milo','Nora','Ravi','Zora','Ula','Suri','Timo','Garo','Lana','Kian','Elo','Indra','Joar','Dara','Liv','Janus','Amara','Nero','Titus','Mae','Galo','Pia','Nico','Juno','Vera','Leo','Cora','Dana','Alba','Tia','Miloš','Remo','Una','Lucia','Livia','Felix','Auro','Iris','Sara',...('Ada Abel Otto Fenne Dirk Wout Aaf Hein Eva Lode Rosa Maud Finn Roos Merel Daan Noor Bent Kaat Eef Luuk Jade Tess Jurre Gijs Willem Wende Rolf Freya Rik').split(' '),...('Lars Koen Mike Alex Ida Bas Tim Ties Siem Romy Senna Kai Mats Rens Lotte Kas Ria Didi Arun Din Yuki Ine Max Beau Nel Kim Roan Evi Bo Saar').split(' '),...Array.from({length:480},(_,i)=>'Bewoner '+(121+i))],clothes=['#b94627','#269480','#e2a235','#8c5174','#3877a0']
+const people=['Ari','Nura','Taro','Sena','Orin','Mira','Koa','Lumi','Eran','Yara','Bram','Ila','Aven','Nima','Vigo','Runa','Enna','Nilo','Asha','Tavi','Oda','Milo','Nora','Ravi','Zora','Ula','Suri','Timo','Garo','Lana','Kian','Elo','Indra','Joar','Dara','Liv','Janus','Amara','Nero','Titus','Mae','Galo','Pia','Nico','Juno','Vera','Leo','Cora','Dana','Alba','Tia','Miloš','Remo','Una','Lucia','Livia','Felix','Auro','Iris','Sara',...('Ada Abel Otto Fenne Dirk Wout Aaf Hein Eva Lode Rosa Maud Finn Roos Merel Daan Noor Bent Kaat Eef Luuk Jade Tess Jurre Gijs Willem Wende Rolf Freya Rik').split(' '),...('Lars Koen Mike Alex Ida Bas Tim Ties Siem Romy Senna Kai Mats Rens Lotte Kas Ria Didi Arun Din Yuki Ine Max Beau Nel Kim Roan Evi Bo Saar').split(' '),...Array.from({length:680},(_,i)=>'Bewoner '+(121+i))],clothes=['#b94627','#269480','#e2a235','#8c5174','#3877a0']
 function spawn(){
  let home=tiles[idx(0,0)]
  function add(a,kind,n){
@@ -2119,6 +2232,20 @@ function spawn(){
  let open=tiles.filter(a=>!a.obj&&!a.wet&&a.type!=='Oever'&&hypot(a.x,a.y)>3.2)
  open.sort((a,b)=>hypot(a.x,a.y)-hypot(b.x,b.y))
  for(let i=0;i<38;i++)add(open[i<3?i*4:floor(hash(i,77)*open.length)],i%3===0?'rabbit':'deer',5+i)
+}
+let occupied46=null
+function step46(dt){
+ occupied46=new Map()
+ for(let p of chars)occupied46.set(p.to,(occupied46.get(p.to)||0)+1)
+ for(let p of chars)if(playing||!p.job){
+ let old=p.to
+ move(p,dt)
+ if(old!==p.to){
+ occupied46.set(old,occupied46.get(old)-1)
+ occupied46.set(p.to,(occupied46.get(p.to)||0)+1)
+ }
+ }
+ occupied46=null
 }
 function move(p,dt){
  if(gone(p)||p.kind!=='person'&&!p.phase&&members().some(m=>m.job?.target===p&&!m.job.back))return
@@ -2132,7 +2259,7 @@ function move(p,dt){
  let b=tiles[idx(a.x+i,a.y+j)]
  if((b.wet&&building(b)!=='bridge')||b.obj||solid(b)||abs(a.z-b.z)>9||(!b.x&&!b.y))continue
  if(p.kind==='person'?(s.industrial?hypot(b.x-p.base.x,b.y-p.base.y)>5:hypot(b.x,b.y)>3.7):hypot(b.x-p.base.x,b.y-p.base.y)>5)continue
- if(chars.some(o=>o!==p&&o.to===b))continue
+ if(occupied46?occupied46.get(b)>(p.to===b?1:0):chars.some(o=>o!==p&&o.to===b))continue
  opts.push(b)
  }
  if(!opts.length){
@@ -2149,7 +2276,7 @@ function move(p,dt){
 function glow(c,x,y,r,col){let f=c.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,col);f.addColorStop(1,'#ffb53700');c.fillStyle=f;c.fillRect(x-r,y-r,2*r,2*r)}
 function actor(p){
  let step=sin(p.phase*PI*6),q=p.kind==='person'?p.n%5:p.n
- g.save();g.translate(p.u,p.v);if(s.motor){let size=p.kind==="person"?.43:.54;g.scale(size,size)};dot(g,1,1,7,2.4,'#15242450');g.scale(p.dir,1)
+ g.save();g.translate(p.u,p.v);{let size=s.motor?(p.kind==="person"?.43:.54):s.industrial?.57:s.middle?.67:s.classic?.74:s.bronze?.84:.93;g.scale(size,size)};dot(g,1,1,7,2.4,'#15242450');g.scale(p.dir,1)
  if(p.kind==='person'){
  let skin=['#d18b53','#af633c','#e9a365','#94532f','#c37c4a'][q],cloth=clothes[q],hair=['#493121','#252321','#6d3e2d','#38211c','#342924'][q]
  g.translate(0,-abs(step)*1.3)
@@ -2220,7 +2347,7 @@ function draw(){
  let x0=-ox/zoom,y0=-oy/zoom,x1=x0+W/zoom,y1=y0+H/zoom
  g.drawImage(ground,-2425,-1525,4850,2887.5)
  if(playing){g.fillStyle=['#a5e02b09','#f9ef3a1c','#f67f183d','#e4faff80'][season()];g.fillRect(x0,y0,W/zoom,H/zoom)}
- let visible=a=>a.u>x0-40&&a.u<x1+40&&a.v>y0-22&&a.v<y1+95
+ let visible=a=>a.u>x0-40&&a.u<x1+40&&a.v>y0-22&&a.v<y1+200
  let items=features.filter(visible),surface=[]
  for(let id in s.aqua)if(visible(tiles[id]))items.push({...tiles[id],built:'aqua'})
  for(let id in s.build){let a=tiles[id];if(!visible(a))continue
@@ -2250,11 +2377,18 @@ function draw(){
  let l=a.obj==='rock'?9:20
  g.save();g.translate(a.u,a.v);g.transform(1,0,sx/12,1,0,0);dot(g,0,3,l,7,'#172a2838');g.restore()
  }
- for(let b of Object.values(s.fleet))items.push(boat(b));for(let v of vehicles)items.push(autoPos(v));let tram=tramPos();if(tram)items.push(tram);let loco=engine();if(loco)items.push(loco);squad(items);let cart=wagon();if(cart)items.push(cart)
- for(let p of chars)if(!gone(p)&&visible(p))items.push(p)
+ for(let b of Object.values(s.fleet))items.push(boat(b));for(let v of vehicles){let pos=autoPos(v);if(visible(pos))items.push(pos)};let tram=tramPos();if(tram)items.push(tram);let loco=engine();if(loco)items.push(loco);squad(items);let cart=wagon();if(cart)items.push(cart)
+ for(let p of chars)if(!gone(p)&&visible(p)&&(p.kind!=='person'||follow===p.n||zoom>=1||p.n%max(1,Math.ceil(s.roles.length/(low?55:130)))===0))items.push(p)
  let camp=tiles[idx(0,0)];items.push(camp);items.sort((a,b)=>a.v-b.v)
  for(let a of items){
- if(a.sign)sign30(a);else if(a.built){g.save();g.translate(a.u,a.v);g.globalAlpha=a.ghost?.83:mode?.52:1;structure(g,a.built,a.b,a.ghost?null:keyOf(a));g.restore()}
+ if(a.sign)sign30(a);else if(a.built){g.save();g.translate(a.u,a.v);g.globalAlpha=a.ghost?.83:mode?.52:1;let k=a.built,lot=keyOf(a)
+ if(!s.post&&['hut','long','stone','timber','workers','flats','zone'].includes(k)&&!a.ghost&&(!s.zones[lot]||s.zones[lot].lv)){
+ let n=lot%3
+ poly(g,'#45653275',0,-13,27,0,0,13,-27,0)
+ if(n!==1){let x=n===0?18:-18;line(g,'#705138',1.7,x,6,x,-4);dot(g,x,-5,4,6,season()===2?'#ba6936':'#346143');dot(g,x-1,-7,3,4,season()===3?'#d9ece2':'#85ad4f')}
+ g.scale(n===0?-.88:n===1?1:.9,n===1?1:.93)
+ }
+ structure(g,k,a.b,a.ghost?null:lot);g.restore()}
  else if(a.car||a.tram||a.engine)autoArt(a);else if(a.ship)shipArt(a);else if(a.fighter)fighter(a);else if(a.cart)wagonArt(a);else if(a.kind)actor(a)
  else if(a===camp){g.save();g.translate(0,camp.v);fire();g.restore()}
  else{
@@ -2297,7 +2431,7 @@ function draw(){
  }}
  g.save();g.globalCompositeOperation='lighter';g.globalAlpha=s.life.fuel>0?1-daylight:0;glow(g,0,-12,(s.year30>=2120?30:91)+sin(t*8)*3,'#ffad38cb');g.restore()
  }
- if(playing)for(let p of members())if(p.job){
+ if(playing)for(let p of members())if(p.job&&visible(p)&&(!s.motor||zoom>1||follow===p.n)){
  let j=p.job
  dot(g,p.u,p.v-30,5,5,'#14342d');dot(g,p.u,p.v-30,3.3,3.3,tones[j.i])
  if(j.harvest>0)line(g,'#ffdc80',2,p.u-6,p.v-37,p.u-6+12*(1-j.harvest/(j.i>=4?(s.iron?4:6):j.role===5?6:j.role?4:2)),p.v-37)
@@ -2327,6 +2461,7 @@ function discover(type){
 function inspect(x,y){if(underground){underground=false;dirty=true;return}if(trafficMap){trafficMap=false;dirty=true;return}
  if(outlook){outlook=false;dirty=true;return}
  let at=tileAt(x,y)
+ if(at&&zenith44[building(at)])return tip(labels[building(at)],status44(keyOf(at)))
  if(at&&orbit42[building(at)])return building(at)==='space42'?city42():tip(labels[building(at)],building(at)==='mega42'?'120 bedden':live.has(keyOf(at))?'Stroom aangesloten · zie Nova':'Leg een stroomkabel onder dit vak')
  if(at&&horizon40[building(at)])return tip(labels[building(at)],building(at)==='arc40'?'88 bedden':live.has(keyOf(at))?'Stroom aangesloten · zie Horizon':'Leg een stroomkabel onder dit vak')
  if(at&&future38[building(at)])return tip(labels[building(at)],building(at)==='spire38'?'64 bedden':live.has(keyOf(at))?'Stroom aangesloten · zie Stad van morgen':'Leg een stroomkabel onder dit vak')
@@ -2391,7 +2526,7 @@ const touches=new Map()
 let drag=false,origin,previousPos
 function pair(){let [[a,b],[x,y]]=touches.values();return [(a+x)/2,(b+y)/2,max(5,hypot(a-x,b-y))]}
 C.onpointerdown=e=>{
- if(!playing)return
+ if(!playing||touches.size>=2)return
  C.setPointerCapture(e.pointerId);let p=[e.clientX,e.clientY];touches.set(e.pointerId,p)
  if(touches.size===1){drag=false;origin=previousPos=p;if(mode){prior=plan.slice();startTile=tileAt(...p);preview(...p)}}else{drag=true;if(mode){plan=prior;review();startTile=null}}
 }
@@ -2406,12 +2541,14 @@ C.onpointermove=e=>{
  previousPos=[x,y];dirty=true
 }
 C.onpointerup=e=>{
- if(!touches.delete(e.pointerId))return
+ if(!touches.has(e.pointerId))return
+ if(mode&&touches.size===1&&startTile&&drag)preview(e.clientX,e.clientY)
+ touches.delete(e.pointerId);$('lens46').hidden=true
  if(!mode&&!drag)inspect(e.clientX,e.clientY)
  if(touches.size)previousPos=touches.values().next().value
  dirty=true
 }
-C.onpointercancel=()=>{touches.clear();drag=true;if(mode){plan=prior;review()}}
+C.onpointercancel=()=>{$("lens46").hidden=true;touches.clear();drag=true;if(mode){plan=prior;review()}}
 C.oncontextmenu=e=>e.preventDefault()
 C.onwheel=e=>{e.preventDefault();scaleBy(Math.exp(-e.deltaY*.002),e.clientX,e.clientY)}
 function panel(title,content){
@@ -2495,7 +2632,7 @@ function need(){return Math.ceil(s.roles.length/3)}
 function night(){let h=(s.seconds/10+6)%24;return h<6||h>=20}
 function barrier(){
  let l=s.life,n=s.roles.length
- if(n>=(s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:s.year30>=1980?260:s.post?210:s.motor?160:s.industrial?120:s.middle?90:s.classic?60:s.iron?35:25))return 'Je stam heeft de bevolkingsgrens bereikt.'
+ if(n>=(s.year30>=2160?800:s.year30>=2120?600:s.year30>=2070?480:s.year30>=2040?400:s.year30>=2010?320:s.year30>=1980?260:s.post?210:s.motor?160:s.industrial?120:s.middle?90:s.classic?60:s.iron?35:25))return 'Je stam heeft de bevolkingsgrens bereikt.'
  if(beds()<=n)return 'Bouw een hut voor een vrije slaapplaats.'
  if(l.health<75||l.warm<60||l.food<65||l.drink<65)return 'Herstel de gezondheid en houd de stam warm, gevoed en gehydrateerd.'
  if(s.stock[0]+s.loaves<need()*2||s.stock[3]<need()*2)return 'Zorg voor '+(need()*2)+' voedsel en evenveel water.'
@@ -2535,7 +2672,7 @@ function distribute(){
  if(changed)stocks()
 }
 function survival(){
- tick32();run34();run36();run38();run40();run42();if(s.motor&&s.year30<1930&&s.life.age>=s.nextYear){s.year30+=5;s.nextYear+=60;calendar();if(!mode)tip('Jaar '+s.year30,s.year30===1920?'Verkeerslichten zijn actief.':s.year30===1930?'Hoogbouw is beschikbaar.':'De stad groeit verder.')}
+ tick32();run34();run36();run38();run40();run42();run44();if(s.motor&&s.year30<1930&&s.life.age>=s.nextYear){s.year30+=5;s.nextYear+=60;calendar();if(!mode)tip('Jaar '+s.year30,s.year30===1920?'Verkeerslichten zijn actief.':s.year30===1930?'Hoogbouw is beschikbaar.':'De stad groeit verder.')}
  pulse28();tick26();civic24();if(s.middle)for(let id in s.work)production(id,true)
  tickYear();civicTick();watchmen();townTick();unload(false)
  for(let id in s.crops)if(s.crops[id]===null&&(weather()==='Regen'||s.stock[3]>need()*2)){if(weather()!=='Regen')s.stock[3]--;s.crops[id]=floor(s.life.age)+40;stocks()}
@@ -2593,7 +2730,7 @@ function mapPanel(){
  el.onpointerup=e=>{let b=el.getBoundingClientRect(),a=tiles[idx(clamp(floor(80*(e.clientX-b.left)/b.width)-40,-40,39),clamp(floor(80*(e.clientY-b.top)/b.height)-40,-40,39))];if(!a)return;sheet.close();center(a.u,a.v);picked=a;tip('Vallei · '+s.seed,'Tik op de kaart om de omgeving te onderzoeken.')}
 }
 function menu(){if(dev)return developer()
- panel('Oeverdam Ages','<button class=wide onclick="developer()">Dev-modus · teststad</button><div class=tag>Nova · v0.42</div><p>Verken het landschap rond het kamp. Tik op het tijdperk bovenaan voor de seizoenen en de bronstijd. Open Stam → Uitvindingen en verdeel de nieuwe beroepen. Tik op de vier balkjes voor gezondheid en groei. Gebruik twee vingers om te zoomen en het ontdekboek om dieren en plekken te vinden.</p><div class=item><b>Wereld '+s.seed+'</b><small>'+(canSave?'Automatisch lokaal opgeslagen':'Lokale opslag niet beschikbaar')+'</small></div><button class=wide onclick="low=!low;resize();save();menu()">Batterijbesparing · '+(low?'aan':'uit')+'</button><button class=wide onclick="sheet.close();homeScreen()">Beginscherm</button><button class="primary wide" onclick="sheet.close()">Verder verkennen</button>')
+ panel('Oeverdam Ages','<button class=wide onclick="developer()">Dev-modus · teststad</button><div class=tag>Zenit · v0.46</div><p>Verken het landschap rond het kamp. Tik op het tijdperk bovenaan voor de seizoenen en de bronstijd. Open Stam → Uitvindingen en verdeel de nieuwe beroepen. Tik op de vier balkjes voor gezondheid en groei. Gebruik twee vingers om te zoomen en het ontdekboek om dieren en plekken te vinden.</p><div class=item><b>Wereld '+s.seed+'</b><small>'+(canSave?'Automatisch lokaal opgeslagen':'Lokale opslag niet beschikbaar')+'</small></div><button class=wide onclick="low=!low;resize();save();menu()">Batterijbesparing · '+(low?'aan':'uit')+'</button><button class=wide onclick="sheet.close();homeScreen()">Beginscherm</button><button class="primary wide" onclick="sheet.close()">Verder verkennen</button>')
 }
 function homeScreen(){cancelBuild();rate=1;previous=1;controls();stamp=-1;save();playing=false;center();zoom=1.7;picked=null;$('play').textContent=s.started?'Verder verkennen':'Ontdek de vallei';$('home').hidden=false;$('hud').hidden=true}
 function reroll(){
@@ -2617,19 +2754,19 @@ function loop(now){
 }
  if(!dt&&!dirty)return
  dirty=false
- for(let p of chars)if(playing||!p.job)move(p,dt)
+ step46(dt)
  if(floor(s.seconds)!==stamp){
  stamp=floor(s.seconds);let h=(s.seconds/10+6)%24
  calendar()
  $('clock').innerHTML=String(floor(h)).padStart(2,'0')+':'+String(floor(h%1*60)).padStart(2,'0')+'<small>'+(h<6||h>=20?'Nacht':h<10?'Ochtend':h<17?'Middag':'Avond')+'</small>'
  if(stamp%10===0&&playing)save()
  }
- draw()
+ draw();loupe46()
 }
-const resources=['Voedsel','Hout','Steen','Water','Koper','Tin','Brons','Werktuigen','Erts','IJzer'],tones=['#fa8061','#d4a467','#bdc8ca','#5cdff3','#ff9f69','#c2e6ff','#ffbf62','#95efce','#d7aea0','#bcdaf7'],yields=[5,5,4,6,4,2,2,2,4,2],labels={hut:'Huiden hut',path:'Zandpad',store:'Opslagplaats',field:'Akker',pen:'Hertenweide',forge:'Smeltoven',long:'Langhuis',copper:'Kopermijn',tin:'Tinmijn',shop:'Werkplaats',market:'Dorpsmarkt',pave:'Steenweg',bridge:'Houten brug',stable:'Paardenstal',zone:'Woonwijk',tower:'Wachttoren',ore:'IJzermijn',smith:'Smederij',stone:'Stenen huis',wall:'Stadsmuur',gate:'Stadspoort',avenue:'Geplaveide laan',aqua:'Aquaduct',bath:'Badhuis',forum:'Forum',temple:'Tempel',trade:'Handelswijk',harbor:'Haven',outlet:'Zuivering',sewer:'Riool',clearpipe:'Buis verwijderen',brigade:'Brandwacht',clinic:'Ziekenpost',square:'Stadsplein',statue:'Monument',keep:'Kasteel',fortgate:'Burchtpoort',timber:'Vakwerkhuis',windmill:'Windmolen',watermill:'Watermolen',oven:'Bakkerij',church:'Kerk',abbey:'Klooster',industry:'Industriewijk',guild:'Gildehuis',fair:'Marktterrein',uni:'Universiteit',palace:'Paleis',press:'Drukkerij',bank:'Bank',coal:'Kolenmijn',factory:'Stoomfabriek',station:'Station',rail:'Spoor',plant:'Kolencentrale',wire:'Stroomkabel',cutwire:'Kabel verwijderen',workers:'Arbeiderswoning',flats:'Appartementen',park:'Stadspark',tram:'Trambaan',stop:'Tramhalte',asphalt:'Asfaltweg',bus:'Bushalte',school:'School',hospital:'Ziekenhuis',police:'Politiebureau',tower30:'Wolkenkrabber',highway:'Snelweg',derrick:'Oliepomp',refinery:'Raffinaderij',gas:'Tankstation',airport:'Vliegveld',villa:'Vrijstaande woning',mall:'Winkelcentrum',office:'Kantoor',lab34:'Computerfabriek',metro34:'Metrohalte',server34:'Datacentrum',sky34:'Woontoren',solar36:'Zonnepark',phone36:'Smartphonefabriek',wind36:'Windturbine',charge36:'Laadplein',garden36:'Tuinflat',ai38:'AI-centrum',farm38:'Verticale boerderij',hub38:'Dronehaven',spire38:'Luchttoren',fusion40:'Fusiecentrale',bot40:'Robotfabriek',dock40:'Zweefstation',arc40:'Boogtoren',holo42:'Hologram',port42:'Luchttaxihaven',space42:'Ruimtehaven',mega42:'Megatoren',remove:'Slopen'},costs={hut:[8,3],path:[1,0],store:[12,6],field:[4,1],pen:[8,2],forge:[10,10],long:[12,5],copper:[8,5],tin:[8,5],shop:[10,5],market:[12,6],pave:[0,2],bridge:[3,1],stable:[10,4],zone:[6,2],tower:[10,6],ore:[10,8],smith:[12,10],stone:[6,12],wall:[1,3],gate:[6,6],avenue:[0,3],aqua:[0,2],bath:[6,12],forum:[4,10],temple:[8,16],trade:[4,3],harbor:[12,6],outlet:[4,8],sewer:[0,1],clearpipe:[0,0],brigade:[8,8],clinic:[8,10],square:[1,3],statue:[4,15],keep:[20,24],fortgate:[8,12],timber:[10,5],windmill:[12,6],watermill:[10,10],oven:[8,6],church:[12,16],abbey:[12,18],industry:[4,3],guild:[12,8],fair:[8,4],uni:[14,16],palace:[18,22],press:[12,10],bank:[10,14],coal:[8,10],factory:[14,16],station:[10,8],rail:[1,1],plant:[12,16],wire:[0,1],cutwire:[0,0],workers:[5,9],flats:[9,17],park:[4,2],tram:[1,1],stop:[5,4],asphalt:[0,2],bus:[3,3],school:[8,10],hospital:[12,18],police:[8,12],tower30:[18,24],highway:[2,4],derrick:[8,9],refinery:[14,18],gas:[6,6],airport:[20,24],villa:[5,4],mall:[12,12],office:[14,16],lab34:[10,14],metro34:[8,14],server34:[12,18],sky34:[18,24],solar36:[8,10],phone36:[15,14],wind36:[12,18],charge36:[6,8],garden36:[20,26],ai38:[16,18],farm38:[12,15],hub38:[8,10],spire38:[24,30],fusion40:[18,24],bot40:[14,18],dock40:[8,14],arc40:[24,32],holo42:[8,10],port42:[14,18],space42:[20,24],mega42:[26,36],remove:[0,0]}
+const resources=['Voedsel','Hout','Steen','Water','Koper','Tin','Brons','Werktuigen','Erts','IJzer'],tones=['#fa8061','#d4a467','#bdc8ca','#5cdff3','#ff9f69','#c2e6ff','#ffbf62','#95efce','#d7aea0','#bcdaf7'],yields=[5,5,4,6,4,2,2,2,4,2],labels={hut:'Huiden hut',path:'Zandpad',store:'Opslagplaats',field:'Akker',pen:'Hertenweide',forge:'Smeltoven',long:'Langhuis',copper:'Kopermijn',tin:'Tinmijn',shop:'Werkplaats',market:'Dorpsmarkt',pave:'Steenweg',bridge:'Houten brug',stable:'Paardenstal',zone:'Woonwijk',tower:'Wachttoren',ore:'IJzermijn',smith:'Smederij',stone:'Stenen huis',wall:'Stadsmuur',gate:'Stadspoort',avenue:'Geplaveide laan',aqua:'Aquaduct',bath:'Badhuis',forum:'Forum',temple:'Tempel',trade:'Handelswijk',harbor:'Haven',outlet:'Zuivering',sewer:'Riool',clearpipe:'Buis verwijderen',brigade:'Brandwacht',clinic:'Ziekenpost',square:'Stadsplein',statue:'Monument',keep:'Kasteel',fortgate:'Burchtpoort',timber:'Vakwerkhuis',windmill:'Windmolen',watermill:'Watermolen',oven:'Bakkerij',church:'Kerk',abbey:'Klooster',industry:'Industriewijk',guild:'Gildehuis',fair:'Marktterrein',uni:'Universiteit',palace:'Paleis',press:'Drukkerij',bank:'Bank',coal:'Kolenmijn',factory:'Stoomfabriek',station:'Station',rail:'Spoor',plant:'Kolencentrale',wire:'Stroomkabel',cutwire:'Kabel verwijderen',workers:'Arbeiderswoning',flats:'Appartementen',park:'Stadspark',tram:'Trambaan',stop:'Tramhalte',asphalt:'Asfaltweg',bus:'Bushalte',school:'School',hospital:'Ziekenhuis',police:'Politiebureau',tower30:'Wolkenkrabber',highway:'Snelweg',derrick:'Oliepomp',refinery:'Raffinaderij',gas:'Tankstation',airport:'Vliegveld',villa:'Vrijstaande woning',mall:'Winkelcentrum',office:'Kantoor',lab34:'Computerfabriek',metro34:'Metrohalte',server34:'Datacentrum',sky34:'Woontoren',solar36:'Zonnepark',phone36:'Smartphonefabriek',wind36:'Windturbine',charge36:'Laadplein',garden36:'Tuinflat',ai38:'AI-centrum',farm38:'Verticale boerderij',hub38:'Dronehaven',spire38:'Luchttoren',fusion40:'Fusiecentrale',bot40:'Robotfabriek',dock40:'Zweefstation',arc40:'Boogtoren',holo42:'Hologram',port42:'Luchttaxihaven',space42:'Ruimtehaven',mega42:'Megatoren',beam44:'Satellietontvanger',loft44:'Zweefwoningen',tide44:'Getijdencentrale',skypark44:'Luchtpark',vertical44:'Verticale stad',remove:'Slopen'},costs={hut:[8,3],path:[1,0],store:[12,6],field:[4,1],pen:[8,2],forge:[10,10],long:[12,5],copper:[8,5],tin:[8,5],shop:[10,5],market:[12,6],pave:[0,2],bridge:[3,1],stable:[10,4],zone:[6,2],tower:[10,6],ore:[10,8],smith:[12,10],stone:[6,12],wall:[1,3],gate:[6,6],avenue:[0,3],aqua:[0,2],bath:[6,12],forum:[4,10],temple:[8,16],trade:[4,3],harbor:[12,6],outlet:[4,8],sewer:[0,1],clearpipe:[0,0],brigade:[8,8],clinic:[8,10],square:[1,3],statue:[4,15],keep:[20,24],fortgate:[8,12],timber:[10,5],windmill:[12,6],watermill:[10,10],oven:[8,6],church:[12,16],abbey:[12,18],industry:[4,3],guild:[12,8],fair:[8,4],uni:[14,16],palace:[18,22],press:[12,10],bank:[10,14],coal:[8,10],factory:[14,16],station:[10,8],rail:[1,1],plant:[12,16],wire:[0,1],cutwire:[0,0],workers:[5,9],flats:[9,17],park:[4,2],tram:[1,1],stop:[5,4],asphalt:[0,2],bus:[3,3],school:[8,10],hospital:[12,18],police:[8,12],tower30:[18,24],highway:[2,4],derrick:[8,9],refinery:[14,18],gas:[6,6],airport:[20,24],villa:[5,4],mall:[12,12],office:[14,16],lab34:[10,14],metro34:[8,14],server34:[12,18],sky34:[18,24],solar36:[8,10],phone36:[15,14],wind36:[12,18],charge36:[6,8],garden36:[20,26],ai38:[16,18],farm38:[12,15],hub38:[8,10],spire38:[24,30],fusion40:[18,24],bot40:[14,18],dock40:[8,14],arc40:[24,32],holo42:[8,10],port42:[14,18],space42:[20,24],mega42:[26,36],beam44:[16,24],loft44:[18,20],tide44:[14,20],skypark44:[12,16],vertical44:[28,38],remove:[0,0]}
 labels.hut='Hut van huiden'
 let mode='',plan=[],prior=[],startTile,issue='',berryTiles=[],deposits=[],sources=[],reachable
-const keyOf=a=>idx(a.x,a.y),building=a=>s.build[keyOf(a)],solid=a=>building(a)&&!road(building(a)),count=k=>Object.values(s.build).filter(x=>x===k).length,beds=()=>count('mega42')*120+count('arc40')*88+count('spire38')*64+count('garden36')*48+count('sky34')*36+Object.values(s.homes||{}).filter(n=>n>=25).length*6+count('tower30')*24+count('workers')*8+count('flats')*16+count('stone')*8+count('timber')*10+villageBeds()+count('hut')*3+count('long')*6,limit=()=>25+count('store')*40
+const keyOf=a=>idx(a.x,a.y),building=a=>s.build[keyOf(a)],solid=a=>building(a)&&!road(building(a)),count=k=>Object.values(s.build).filter(x=>x===k).length,beds=()=>count('vertical44')*180+count('loft44')*72+count('mega42')*120+count('arc40')*88+count('spire38')*64+count('garden36')*48+count('sky34')*36+Object.values(s.homes||{}).filter(n=>n>=25).length*6+count('tower30')*24+count('workers')*8+count('flats')*16+count('stone')*8+count('timber')*10+villageBeds()+count('hut')*3+count('long')*6,limit=()=>25+count('store')*40
 const steps=[[1,0],[0,1],[-1,0],[0,-1]]
 function neighbors(a){return steps.map(([dx,dy])=>inside(a.x+dx,a.y+dy)?tiles[idx(a.x+dx,a.y+dy)]:null).filter(Boolean)}
 function connect(){
@@ -2745,14 +2882,63 @@ function advice(){return objectives().find(v=>!v[1])?.[0]||'Alle kampdoelen beha
 function missions(){
  panel('Kampdoelen',objectives().map(([n,b])=>'<div class=item>'+(b?'✓ ':'○ ')+n+'</div>').join('')+'<p>Tik op de voorraadbalk om iemand één keer te laten verzamelen. Halverwege het werk zie je een grondstof boven het stamlid. Zandpaden versnellen het lopen.</p><small>De stam eet en drinkt elke 30 spelseconden. Bronnen raken niet uitgeput. Tik op Stam voor beroepen.</small><button class="wide primary" onclick="buildPanel()">Bouwen</button>')
 }
+const eras46=['Steentijd','Bronstijd','IJzertijd','Oudheid','Middeleeuwen','Renaissance','Industrie','1900–1930','1950–1970','1980–2000','2010–2030','2040–2060','2070–2100','2120–2150','2160–2200']
+const groups46=['Alles','Wonen','Vervoer','Energie & water','Werk & voedsel','Voorzieningen']
+const sets46=[[],['pave','bridge','zone','tower','stable','long','copper','tin','shop','market'],ironBuildings,[...classical,...new20],[...middle,...dawnBuildings.filter(k=>!['palace','press'].includes(k))],[...modern,'palace','press'],electric,motor,postwar,digital,...[green36,future38,horizon40,orbit42,zenith44].map(Object.keys)]
+function era46(k){return max(0,sets46.findIndex(list=>list.includes(k)))}
+function current46(){return s.motor?7+[1950,1980,2010,2040,2070,2120,2160].filter(y=>s.year30>=y).length:s.industrial?6:s.renaissance?5:s.middle?4:s.classic?3:s.iron?2:s.bronze?1:0}
+function category46(k){
+ if([...homes34,'garden36','spire38','arc40','mega42','loft44','vertical44'].includes(k))return 1
+ if(road(k)||'stable harbor station rail tram stop gas airport metro34 charge36 hub38 dock40 port42 space42'.split(' ').includes(k))return 2
+ if('aqua outlet sewer clearpipe plant wire cutwire solar36 wind36 fusion40 beam44 tide44'.split(' ').includes(k))return 3
+ if('store field forge pen copper tin shop market ore smith trade windmill watermill oven industry guild fair press bank coal factory derrick refinery mall office lab34 phone36 farm38 bot40'.split(' ').includes(k))return 4
+ return 5
+}
+function unlocked46(k){
+ let year=green36[k]||future38[k]||horizon40[k]||orbit42[k]||zenith44[k]||({tower30:1930,mall:1960,office:1960,metro34:1990,server34:1990,sky34:2000})[k]
+ return era46(k)<=current46()&&(!year||s.year30>=year)
+}
+let tab46=0
 function buildPanel(){
- panel('Nederzetting',(s.year30>=2120?'<div class=sub><button onclick="city42()">Nova</button><button onclick="document.getElementById(&quot;rholo42&quot;).scrollIntoView()">2120–2150 ↓</button></div>':'')+(s.year30>=2070?'<div class=sub><button onclick="city40()">Horizon</button><button onclick="document.getElementById(&quot;rfusion40&quot;).scrollIntoView()">2070–2100 ↓</button></div>':'')+(s.year30>=2040?'<div class=sub><button onclick="city38()">Stad van morgen</button><button onclick="document.getElementById(&quot;rai38&quot;).scrollIntoView()">2040–2060 ↓</button></div>':'')+(s.year30>=2010?'<div class=sub><button onclick="city36()">Duurzame stad</button><button onclick="document.getElementById(&quot;rsolar36&quot;).scrollIntoView()">2010–2030 ↓</button></div>':'')+(s.year30>=1980?'<div class=sub><button onclick="city34()">Digitale stad</button><button onclick="document.getElementById(&quot;rlab34&quot;).scrollIntoView()">1980–2000 ↓</button></div>':'')+(s.post?'<div class=sub><button onclick="city32()">Luchtvaart</button><button onclick="document.getElementById(&quot;rhighway&quot;).scrollIntoView()">Nieuw ↓</button></div>':'')+(s.motor?'<div class=sub><button onclick="city30()">Verkeer</button><button onclick="document.getElementById(&quot;rasphalt&quot;).scrollIntoView()">Autotijdperk ↓</button></div>':'')+(s.industrial?'<div class=sub><button onclick="city28()">Stroom & tram</button><button onclick="document.getElementById(&quot;rplant&quot;).scrollIntoView()">Industrie ↓</button></div>':'')+(s.renaissance?'<div class=sub><button onclick="economy()">Bank</button><button onclick="exchange()">Zeehandel</button><button onclick="document.getElementById(&quot;rbank&quot;).scrollIntoView()">Stoom ↓</button></div>':'')+(s.middle?'<div class=sub><button onclick="guilds()">Gilden</button><button onclick="science()">Onderzoek</button><button onclick="document.getElementById(&quot;rindustry&quot;).scrollIntoView()">Nieuw ↓</button></div>':'')+(s.middle?'<div class=sub><button onclick="realm()">Brood & ridders</button><button onclick="document.getElementById(&quot;rkeep&quot;).scrollIntoView()">Middeleeuwen ↓</button></div>':'')+(s.classic?'<div class=sub><button onclick="services()">Diensten</button><button onclick="document.getElementById(&quot;rharbor&quot;).scrollIntoView()">Haven & riool ↓</button></div>':'')+(s.classic?'<div class=sub><button onclick="council()">Stad</button><button onclick="document.getElementById(&quot;ravenue&quot;).scrollIntoView()">Oudheid ↓</button><button onclick="choose(&quot;remove&quot;)">Slopen</button></div>':'')+(s.bronze?'<div class=sub><button onclick="metal()">Ambacht</button><button onclick="market()">Markt</button></div>':'')+'<button class=wide onclick="agesPanel()">Seizoenen · verdediging · tijdperken ›</button><button class="wide primary" onclick="research()">Uitvindingen ›</button><small>'+beds()+' slaapplaatsen · opslag tot '+limit()+' per soort</small>'+Object.keys(labels).map((k,i)=>'<button class="wide recipe" id="r'+k+'" onclick="choose(&quot;'+k+'&quot;)"><canvas width="126" height="106"></canvas><span><b>'+labels[k]+'</b><small>'+['3 slaapplaatsen','Sneller lopen · per vak','+40 per soort en inleverpunt',s.tech[2]?'40 s · winter 80 s · vereist boer':'Ontwikkel de graafstok','Tik na de bouw om herten te temmen','Nodig voor de bronstijd',s.bronze?'6 slaapplaatsen':'Vanaf de bronstijd','Mijnwerker · 4 koper','Mijnwerker · 2 tin','Ambachtsman · werktuigen','Ruil met vier buurdorpen','Sneller · ook over zandpad','Tik op rivier · prijs per vak','Handel circa 35% sneller','Groeit naast wegen · 3–15 bedden','Beschermt hout en voedsel','Ertsdelver · 4 erts','IJzersmid · 2 ijzer','8 bedden','Sleep om een muur te bouwen','Doorgang · ook over een weg','Sneller lopen · niveau 4','Sleep vanaf de oever','Water nodig · gezondheid','Plein · geluk en handel','Geluk · bereik 5 vakken','Blauw · winkels groeien vanzelf','Aan de oever · tik om te varen','Aan de oever · start riool','Sleep onder gebouwen','Alleen ondergrond','Bereik 5 vakken','Bereik 5 vakken','Sleep een rechthoek · per vak','Geluk +12 · 6 vakken',...desc22,'Geel · naast weg','Verkoopt waren · bereik 5','Jaarmarkt · 90 seconden','Onderzoek · 6 kennis per minuut','Renaissance · geluk +15','Renaissance · extra kennis','Sparen en lenen','3 kolen per 20 s','Aan weg · 5 waren','Verbind twee stations','Sleep tussen stations','1 kool per 30 s','Onder gebouwen · sleep','Alleen stroom','8 bedden','16 bedden','Betere lucht','Sleep tussen haltes','Geef beide haltes stroom','Sleep over bestaande wegen','Plaats op asfalt','Geluk · 5 vakken','Gezondheid · 6 vakken','Verdediging +3','Vanaf 1930 · 24 bedden','Sleep over asfalt','4 olie per 20 s','Olie → brandstof · stroom','Verkoopt brandstof','Vluchten · stroom','6 bedden · na 25 s','1960 · verkoopt waren','1960 · 6 munten per 30 s','1980 · 1 waar → 1 computer','1990 · met stroom','1990 · internet','2000 · 36 bedden','2010 · overdag stroom','2010 · 1 computer → 3 telefoons','2015 · dag en nacht stroom','2020 · stroom en asfalt','2030 · 48 bedden','2040 · stroom en datacentrum','2045 · 2 water → 12 voedsel','2050 · AI en fabriekswaren','2060 · 64 bedden','2070 · continu stroom','2075 · 1 ijzer → 6 waren','2080 · verbind twee stations','2100 · 88 bedden','2120 · nabij winkels','2130 · verbind twee havens','2140 · lanceer satellieten','2150 · 120 bedden','De helft van het materiaal terug'][i]+'</small>'+(k!=='remove'?free?'Gratis · DEV':costs[k][0]+' hout'+(costs[k][1]?' · '+costs[k][1]+' steen':''):'')+'</span><em>›</em></button>').join('')+'<button class=wide onclick="missions()">Kampdoelen · '+objectives().filter(v=>v[1]).length+' / 38</button>')
- for(let k in labels){let c=$('r'+k).querySelector('canvas').getContext('2d');c.translate(63,73);let sc=k==="mega42"?.38:orbit42[k]?1:k==="arc40"?.5:horizon40[k]?1:k==="spire38"?.45:future38[k]?1:k==="garden36"?.47:k==="wind36"?1:k==="phone36"?1.4:k==="sky34"?.5:s.post&&["tower30","office"].includes(k)?.7:2;c.scale(sc,sc)
+ tab46=0;let e=current46()
+ panel('Bouwen','<div class="bar46"><button onclick="agesPanel()">'+era()+' ›</button><button onclick="choose(&quot;remove&quot;)">Slopen</button></div><div class="filters46"><select aria-label="Tijdperk" id="era46" onchange="tab46=0;document.getElementById(&quot;find46&quot;).value=String();list46()"><option value="-1">Alle tijdperken</option>'+eras46.slice(0,e+1).map((v,i)=>'<option value="'+i+'" '+(i===e?'selected':'')+'>'+v+'</option>').reverse().join('')+'</select><input id="find46" type="search" placeholder="Zoek gebouw" aria-label="Zoek gebouw" oninput="tab46=0;list46()"></div><div id="tabs46"></div><div id="count46"></div><div id="cards46"></div><div class="bar46"><button onclick="research()">Uitvindingen</button><button onclick="missions()">Kampdoelen</button></div>')
+ list46()
+}
+function list46(){
+ let q=$('find46').value.toLowerCase().trim(),e=+$('era46').value
+ let all=Object.keys(labels).filter(k=>k!=='remove'&&unlocked46(k)),keys=all.filter(k=>q?(labels[k]+' '+({wire:'stroom elektriciteit',sewer:'riolering waterleiding',aqua:'waterleiding',path:'weg straat',asphalt:'straat weg',zone:'huis'}[k]||'')).toLowerCase().includes(q):e===-1||era46(k)===e)
+ $('tabs46').innerHTML=groups46.map((g,i)=>i&&!all.some(k=>category46(k)===i)?'':'<button aria-pressed="'+(i===tab46)+'" onclick="tab46='+i+';list46()">'+g+'</button>').join('')
+ if(tab46)keys=all.filter(k=>category46(k)===tab46&&(!q||keys.includes(k)))
+ $('count46').textContent=keys.length+' opties · '+(q||tab46||e===-1?'alle vrijgespeelde tijdperken':eras46[e])+' · '+(free?'gratis':s.stock[1]+' hout · '+s.stock[2]+' steen')
+ $('cards46').innerHTML=keys.map(k=>{let i=Object.keys(labels).indexOf(k);return '<button class="wide recipe" id="r'+k+'" onclick="choose(&quot;'+k+'&quot;)"><canvas width="126" height="106"></canvas><span><b>'+labels[k]+'</b><small>'+['3 slaapplaatsen','Sneller lopen · per vak','+40 per soort en inleverpunt',s.tech[2]?'40 s · winter 80 s · vereist boer':'Ontwikkel de graafstok','Tik na de bouw om herten te temmen','Nodig voor de bronstijd',s.bronze?'6 slaapplaatsen':'Vanaf de bronstijd','Mijnwerker · 4 koper','Mijnwerker · 2 tin','Ambachtsman · werktuigen','Ruil met vier buurdorpen','Sneller · ook over zandpad','Tik op rivier · prijs per vak','Handel circa 35% sneller','Groeit naast wegen · 3–15 bedden','Beschermt hout en voedsel','Ertsdelver · 4 erts','IJzersmid · 2 ijzer','8 bedden','Sleep om een muur te bouwen','Doorgang · ook over een weg','Sneller lopen · niveau 4','Sleep vanaf de oever','Water nodig · gezondheid','Plein · geluk en handel','Geluk · bereik 5 vakken','Blauw · winkels groeien vanzelf','Aan de oever · tik om te varen','Aan de oever · start riool','Sleep onder gebouwen','Alleen ondergrond','Bereik 5 vakken','Bereik 5 vakken','Sleep een rechthoek · per vak','Geluk +12 · 6 vakken',...desc22,'Geel · naast weg','Verkoopt waren · bereik 5','Jaarmarkt · 90 seconden','Onderzoek · 6 kennis per minuut','Renaissance · geluk +15','Renaissance · extra kennis','Sparen en lenen','3 kolen per 20 s','Aan weg · 5 waren','Verbind twee stations','Sleep tussen stations','1 kool per 30 s','Onder gebouwen · sleep','Alleen stroom','8 bedden','16 bedden','Betere lucht','Sleep tussen haltes','Geef beide haltes stroom','Sleep over bestaande wegen','Plaats op asfalt','Geluk · 5 vakken','Gezondheid · 6 vakken','Verdediging +3','Vanaf 1930 · 24 bedden','Sleep over asfalt','4 olie per 20 s','Olie → brandstof · stroom','Verkoopt brandstof','Vluchten · stroom','6 bedden · na 25 s','1960 · verkoopt waren','1960 · 6 munten per 30 s','1980 · 1 waar → 1 computer','1990 · met stroom','1990 · internet','2000 · 36 bedden','2010 · overdag stroom','2010 · 1 computer → 3 telefoons','2015 · dag en nacht stroom','2020 · stroom en asfalt','2030 · 48 bedden','2040 · stroom en datacentrum','2045 · 2 water → 12 voedsel','2050 · AI en fabriekswaren','2060 · 64 bedden','2070 · continu stroom','2075 · 1 ijzer → 6 waren','2080 · verbind twee stations','2100 · 88 bedden','2120 · nabij winkels','2130 · verbind twee havens','2140 · lanceer satellieten','2150 · 120 bedden','2160 · satelliet nodig','2170 · 72 bedden','2180 · aan de oever','2190 · 15 munten per 20 s','2200 · 180 bedden','De helft van het materiaal terug'][i]+'</small>'+(k!=='remove'?free?'Gratis · DEV':costs[k][0]+' hout'+(costs[k][1]?' · '+costs[k][1]+' steen':''):'')+'</span><em>›</em></button>'}).join('')||'<p>Geen resultaten. Zoek op een andere naam of kies Alles.</p>'
+ for(let k of keys){let c=$('r'+k).querySelector('canvas').getContext('2d');c.translate(63,73);let sc=k==="vertical44"?.34:zenith44[k]?.6:k==="mega42"?.38:orbit42[k]?1:k==="arc40"?.5:horizon40[k]?1:k==="spire38"?.45:future38[k]?1:k==="garden36"?.47:k==="wind36"?1:k==="phone36"?1.4:k==="sky34"?.5:s.post&&["tower30","office"].includes(k)?.7:2;c.scale(sc,sc)
  if(k==='path'){line(c,'#986d3c',14,-25,2,-4,-10,22,3);line(c,'#e3bd78',11,-25,2,-4,-10,22,3)}
  else if(k==='remove'){line(c,'#bb8254',5,-11,8,7,-24);poly(c,'#b8cbca',-7,-27,13,-24,18,-15,-9,-18)}
  else structure(c,k,.8)}
+
 }
-function choose(k){if(orbit42[k]&&s.year30<orbit42[k])return s.year30>=2120?city42():city40();if(horizon40[k]&&s.year30<horizon40[k])return s.year30>=2070?city40():city38();if(future38[k]&&s.year30<future38[k])return s.year30>=2040?city38():city36();if(green36[k]&&s.year30<green36[k])return s.year30>=1980?city34():city32();if(digital.includes(k)&&s.year30<[1980,1990,1990,2000][digital.indexOf(k)])return s.year30>=1980?city34():city32();if(postwar.includes(k)&&(!s.post||['office','mall'].includes(k)&&s.year30<1960))return city32();outlook=false;if(motor.includes(k)&&(!s.motor||k==='tower30'&&s.year30<1930))return city30();if(electric.includes(k)&&!s.industrial)return city28();if(modern.includes(k)&&!s.renaissance)return s.middle?guilds():agesPanel()
+let bins46=new Map(),routeCache46=null
+function bucket46(u,v){return floor(u/90)*1000+floor(v/90)}
+function shift46(x,y){
+ if(!mode||!plan.length||touches.size)return
+ if(plan.some(a=>!inside(a.x+x,a.y+y)))return
+ let shifted=plan.map(a=>tiles[idx(a.x+x,a.y+y)])
+ let end=shifted.at(-1),[ox,oy]=camera()
+ startTile=shifted[0];preview(ox+zoom*end.u,oy+zoom*end.v)
+ if(!plan.length){plan=shifted.map(a=>tiles[idx(a.x-x,a.y-y)]);review()}
+ let a=plan.at(-1),x1=ox+a.u*zoom,y1=oy+a.v*zoom
+ if(x1<26||x1>W-26||y1<195||y1>H-184)center(a.u,a.v)
+}
+function loupe46(){
+ let a=plan.at(-1),el=$('lens46')
+ if(!mode||!a||!touches.size||touches.size!==1||!startTile){el.hidden=true;return}
+ let [ox,oy]=camera(),x=ox+a.u*zoom,y=oy+a.v*zoom
+ el.hidden=false;el.style.left=(x>W/2?15:W-133)+'px'
+ let c=el.getContext('2d'),size=82*zoom*D
+ c.fillStyle='#153530';c.fillRect(0,0,224,224);c.drawImage(C,x*D-size/2,y*D-size*.61,size,size,0,0,224,224)
+ c.strokeStyle=issue?'#ff745a':'#ffe19a';c.lineWidth=5;c.beginPath();c.moveTo(112,96);c.lineTo(193,137);c.lineTo(112,178);c.lineTo(31,137);c.closePath();c.stroke()
+}
+function choose(k){if(zenith44[k]&&s.year30<zenith44[k])return s.year30>=2160?city44():city42();if(orbit42[k]&&s.year30<orbit42[k])return s.year30>=2120?city42():city40();if(horizon40[k]&&s.year30<horizon40[k])return s.year30>=2070?city40():city38();if(future38[k]&&s.year30<future38[k])return s.year30>=2040?city38():city36();if(green36[k]&&s.year30<green36[k])return s.year30>=1980?city34():city32();if(digital.includes(k)&&s.year30<[1980,1990,1990,2000][digital.indexOf(k)])return s.year30>=1980?city34():city32();if(postwar.includes(k)&&(!s.post||['office','mall'].includes(k)&&s.year30<1960))return city32();outlook=false;if(motor.includes(k)&&(!s.motor||k==='tower30'&&s.year30<1930))return city30();if(electric.includes(k)&&!s.industrial)return city28();if(modern.includes(k)&&!s.renaissance)return s.middle?guilds():agesPanel()
 
  if(dawnBuildings.includes(k)&&!s.middle)return s.classic?services():agesPanel()
  if(['palace','press'].includes(k)&&!s.renaissance)return guilds()
@@ -2763,13 +2949,13 @@ function choose(k){if(orbit42[k]&&s.year30<orbit42[k])return s.year30>=2120?city
  review()
 }
 function cancelBuild(){
- mode='';plan=[];prior=[];startTile=null;$('construction').hidden=true;document.querySelector('footer').hidden=false;document.querySelector('aside').hidden=false;dirty=true
+ $('adjust46').hidden=$('lens46').hidden=true;mode='';plan=[];prior=[];startTile=null;$('construction').hidden=true;document.querySelector('footer').hidden=false;document.querySelector('aside').hidden=false;dirty=true
  if(playing)tip('Je kamp',advice())
 }
 function tileAt(x,y){
  let [ox,oy]=camera(),u=(x-ox)/zoom,v=(y-oy)/zoom
  let hit,score=44
- for(let a of tiles){let r=abs(a.u-u)+abs(a.v-v)*2;if(r<score){score=r;hit=a}}
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let a of bins46.get(bucket46(u,v)+1000*i+j)||[]){let r=abs(a.u-u)+abs(a.v-v)*2;if(r<score||r===score&&hit&&keyOf(a)<keyOf(hit)){score=r;hit=a}}
  return hit
 }
 function preview(x,y){
@@ -2815,7 +3001,7 @@ function review(){
  if(mode==='rail'&&['path','pave','avenue'].includes(building(a)))continue
  if(mode==='wire'){if(!reachable.has(a)){issue='Kies bereikbaar land of een brug';break}continue}
  if(mode==='sewer'){if(a.wet||!reachable.has(a)){issue='Leg buizen onder land';break}continue}
- if(['watermill','harbor','outlet'].includes(mode)&&!neighbors(a).some(b=>b.wet)){issue='Kies een oever';break}
+ if(['tide44','watermill','harbor','outlet'].includes(mode)&&!neighbors(a).some(b=>b.wet)){issue='Kies een oever';break}
  if(mode==='bridge'){
  if(!a.wet||n>3||a.x<0||building(a)){issue='Tik op een vrij stuk rivier';break}
  if(!plan.some(b=>neighbors(b).some(c=>!c.wet&&reachable.has(c)))){issue='Geen bereikbare oever';break}
@@ -2832,7 +3018,7 @@ function review(){
  if(!issue&&(w>s.stock[1]||r>s.stock[2]))issue='Nodig: '+w+' hout · '+r+' steen'
  text=w+' hout'+(r?' · '+r+' steen':'')+(road(mode)?' · '+n+' vakken':'')
  }
- $('proposal').textContent=issue||text;$('accept').hidden=!n||!!issue;dirty=true
+ $('adjust46').hidden=!n;$('proposal').textContent=(n?labels[mode]+' · ':'')+(issue||text);$('accept').hidden=!n||!!issue;dirty=true
 }
 function construct(){
  if(!mode)return
@@ -2865,11 +3051,11 @@ function construct(){
  let hint=mode==='harbor'?'Tik op de haven voor je eerste vaart.':mode==='sewer'?(plan.every(a=>drains.has(keyOf(a)))?'Aangesloten op de zuivering.':'Verbind oranje buizen met de zuivering.'):mode==='aqua'?(plan.some(a=>flowing.has(keyOf(a)))?'Water stroomt · bereik 2 vakken':'Nog droog · verbind met een turkoois oevervak'):mode==='zone'?'Leg een weg naast de wijk. Tik op groen voor de groei.':mode==='tower'?'Tik op de toren voor de volgende inval.':mode==='pen'?'Tik op de weide om twee herten te temmen.':mode==='forge'?'Tik op de oven voor de bronstijd.':advice();cancelBuild();tip(title+end,hint);stocks();save()
 }
 function diamond(a,col,edge){poly(g,col,a.u,a.v-15,a.u+30,a.v,a.u,a.v+15,a.u-30,a.v);g.lineWidth=1;g.strokeStyle=edge;g.stroke()}
-function structure(c,k,b,id){if(orbit42[k])return art42(c,k,id);if(horizon40[k])return art40(c,k,id);if(future38[k])return art38(c,k,id);if(green36[k])return art36(c,k,id);if((s.post||digital.includes(k))&&renew34.has(k)&&block34(c,k,id))return;if(postwar.includes(k))return paint32(c,k,id);if(motor.includes(k))return civicArt(c,k,id);if(electric.includes(k))return render28(c,k,id);if(modern.includes(k))return steamArt(c,k,id);if(dawnBuildings.includes(k))return art24(c,k,id);if(middle.includes(k))return medievalArt(c,k,id);if(new20.includes(k))return portArt(c,k);if(classical.includes(k))return classicalArt(c,k,id);if(ironBuildings.includes(k))return masonry(c,k,id);if(['tower','stable','zone','bridge','pave'].includes(k))return townArt(c,k,id);if(['copper','tin','shop','market'].includes(k))return tradeArt(c,k);if(['forge','pen','long'].includes(k))return farmArt(c,k,id);if(k==='field')return field(c,id)
+function structure(c,k,b,id){if(zenith44[k])return art44(c,k,id);if(orbit42[k])return art42(c,k,id);if(horizon40[k])return art40(c,k,id);if(future38[k])return art38(c,k,id);if(green36[k])return art36(c,k,id);if((s.post||digital.includes(k))&&renew34.has(k)&&block34(c,k,id))return;if(postwar.includes(k))return paint32(c,k,id);if(motor.includes(k))return civicArt(c,k,id);if(electric.includes(k))return render28(c,k,id);if(modern.includes(k))return steamArt(c,k,id);if(dawnBuildings.includes(k))return art24(c,k,id);if(middle.includes(k))return medievalArt(c,k,id);if(new20.includes(k))return portArt(c,k);if(classical.includes(k))return classicalArt(c,k,id);if(ironBuildings.includes(k))return masonry(c,k,id);if(['tower','stable','zone','bridge','pave'].includes(k))return townArt(c,k,id);if(['copper','tin','shop','market'].includes(k))return tradeArt(c,k);if(['forge','pen','long'].includes(k))return farmArt(c,k,id);if(k==='field')return field(c,id)
  dot(c,4,3,23,9,'#29282250')
  if(k==='hut'){
  dot(c,0,1,20,9,'#593e2c')
- poly(c,'#c38c4b',-20,1,-2,-29,19,1,11,7,-5,9)
+ poly(c,['#c38c4b','#b86a41','#d6ab67'][floor(b*3)%3],-20,1,-2,-29,19,1,11,7,-5,9)
  poly(c,'#905631',-2,-29,19,1,11,7,5,5)
  poly(c,'#f1cc7d',-20,1,-2,-29,-10,5)
  for(let x of [-19,-10,10,19])line(c,'#684329',1.2,x,x===10?7:2,-x*.18-2,-34)
