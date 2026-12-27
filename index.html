@@ -33,9 +33,9 @@ dialog{padding:18px;width:min(92%,410px);max-height:85dvh;overflow:auto;line-hei
 <p>Vijf mensen. Eén vuur. Een nieuw begin.</p>
 <button class=primary id=play onclick="begin()">Ontdek de vallei</button>
 <button onclick="reroll()">Nieuwe wereld</button>
-<small>De oorsprong &nbsp; · &nbsp; v0.08</small></section></div>
-<div id=hud hidden><header class=panel><button aria-label="Menu" data-icon="menu" onclick="menu()"></button><section><b>Steentijd</b><small>10.000 v.Chr. · <span id=day></span></small></section><div id=clock></div><button id=speed onclick="faster()">1×</button></header><div class=panel id=supply></div><button id=meters class=panel onclick="wellbeing()"></button><div class=panel id=construction hidden><button onclick="cancelBuild()">×</button><span id=proposal></span><button id=accept class=primary onpointerup="if(event.pointerType==='touch'&&this.contains(document.elementFromPoint(event.clientX,event.clientY)))construct()" onclick="if(mode)construct()">Akkoord</button></div>
-<aside class=panel><button onclick="scaleBy(1.25)">+</button><button onclick="scaleBy(.8)">−</button></aside>
+<small>De oorsprong &nbsp; · &nbsp; v0.18</small></section></div>
+<div id=hud hidden><header class=panel><button aria-label="Menu" data-icon="menu" onclick="menu()"></button><button style="flex:1;text-align:left;background:none;border:none;padding:0" onclick="agesPanel()"><b id=epoch></b><small id=day></small></button><div id=clock></div><button id=speed onclick="faster()">1×</button></header><div class=panel id=supply></div><button id=meters class=panel onclick="wellbeing()"></button><div class=panel id=construction hidden><button onclick="cancelBuild()">×</button><span id=proposal></span><button id=accept class=primary onpointerup="if(event.pointerType==='touch'&&this.contains(document.elementFromPoint(event.clientX,event.clientY)))construct()" onclick="if(mode)construct()">Akkoord</button></div>
+<aside class=panel><button hidden id=cash style="font-size:13px;color:#ffde75" onclick="treasury()"></button><button hidden id=bronzeBtn style="font-size:13px;color:#ffca81" onclick="s.trip?market():metal()"></button><button onclick="scaleBy(1.25)">+</button><button onclick="scaleBy(.8)">−</button></aside>
 <div class=panel id=tip></div>
 <footer class=panel><button data-icon=fire onclick="focusCamp()">Kamp</button><button id=tribeBtn data-icon=people onclick="tribe()">Stam · 5</button><button data-icon=hut id=work onclick="buildPanel()">Bouw</button><button data-icon=map onclick="mapPanel()">Kaart</button><button data-icon=compass onclick="quests()" id=journal>Ontdek</button><button data-icon=pause onclick="pauseGame()" id=pause> Pauze</button></footer></div>
 <dialog id=sheet><div class=row><h2 id=heading></h2><button onclick="sheet.close()" aria-label="Sluiten">×</button></div><div id=bodyText></div></dialog>
@@ -75,8 +75,501 @@ function poly(c,fill,...p){c.fillStyle=fill;c.beginPath();for(let i=0;i<p.length
 function dot(c,x,y,w,h,fill){c.fillStyle=fill;c.beginPath();c.ellipse(x,y,w,h,0,0,TAU);c.fill()}
 function line(c,col,width,...p){c.strokeStyle=col;c.lineWidth=width;c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.stroke()}
 function corner(x,y){let v=[];for(let i of [x-1,x])for(let j of [y-1,y])if(inside(i,j))v.push(tiles[idx(i,j)].h);return v.includes(0)?0:v.reduce((a,b)=>a+b)/v.length}
+const season=()=>floor(s.seconds/240)%4, cycle=()=>floor(s.seconds/60)%16
+const climates=['Zon','Regen','Zon','Regen','Zon','Hitte','Hitte','Zon','Wind','Regen','Wind','Regen','Sneeuw','Vorst','Sneeuw','Vorst']
+const weather=()=>climates[cycle()], seasons=['Lente','Zomer','Herfst','Winter']
+const era=()=>s.classic?'Oudheid':s.iron?'IJzertijd':s.bronze?'Bronstijd':'Steentijd'
+function calendar(){
+ $('epoch').textContent=era()+' ›'
+ $('day').textContent=seasons[season()]+' · '+weather()+' · Jaar '+(1+floor(s.seconds/960))
+ document.querySelector('#home .tag').textContent=s.classic?'300 v.Chr. ◆ Oudheid':s.iron?'800 v.Chr. ◆ IJzertijd':s.bronze?'2.500 v.Chr. ◆ Bronstijd':'10.000 v.Chr. ◆ Steentijd'
+}
+function sky(){
+ if(!playing)return
+ let w=weather(),snow=w==='Sneeuw'
+ g.fillStyle=({Regen:'#24486933',Hitte:'#ffae372a',Vorst:'#d4f5ff35',Sneeuw:'#cfe7ff36',Wind:'#ff971613'})[w]||'#fff3ab09'
+ g.fillRect(0,0,W,H)
+ if(!snow&&w!=='Regen'&&w!=='Wind')return
+ for(let i=0;i<(low?32:90);i++){
+ let x=(hash(i,8)*W+t*(w==='Wind'?90:18)+sin(i+t)*7+W)%W,y=(hash(i,5)*H+t*(snow?22+i%24:w==='Wind'?16:310))%H
+ if(snow)dot(g,x,y,1+i%3*.45,1.5,'#fffefaab')
+ else if(w==='Wind')poly(g,i%2?'#cf7028':'#e9b848',x,y,x+6,y-2,x+4,y+2)
+ else line(g,'#d7faff80',1,x,y,x-3,y+11)
+ }
+}
+function tickYear(){
+ let w=weather()
+ if(floor(s.life.age)%60===0&&!mode)tip(seasons[season()]+' · '+w,'Tik bovenaan voor het weer en je tijdperk.')
+ for(let id in s.pens){
+ let h=s.pens[id]
+ if(!h.n||s.stock[3]<=need()*2)continue
+ if(++h.time>=60){
+ h.time=0;s.stock[3]--
+ if(h.n>=2&&h.n<4)h.n++
+ if(h.n===4&&s.stock[0]<=space(0)-5){h.n--;s.stock[0]+=5;s.meat+=5}
+ stocks()
+ }
+ }
+}
+function deer(){return chars.find(p=>p.kind==='deer'&&!gone(p)&&!members().some(m=>m.job?.target===p))}
+function tame(id){
+ let a=deer(),h=s.pens[id]
+ if(!a||!h||h.n>=4||s.stock[0]<3)return
+ s.stock[0]-=3;h.n++;s.wild[a.n]=s.life.age+180
+ if(chars[follow]===a)follow=-1
+ stocks();save();dirty=true;pasture(id)
+}
+function releaseHerd(id){
+ let h=s.pens[id]
+ panel('Herten vrijlaten','<p>Alle '+h.n+' herten verlaten de weide. Daarna kun je de lege weide slopen. Je krijgt geen voedsel terug.</p><button class=wide onclick="pasture('+id+')">Terug</button><button class=wide onclick="s.pens['+id+']={n:0,time:0};save();dirty=true;pasture('+id+')">Alle herten vrijlaten</button>')
+}
+function pasture(id){
+ let h=s.pens[id]
+ panel('Hertenweide','<div class=tag>Veeteelt · '+h.n+' / 4</div><p>Lok twee wilde herten met voedsel. Daarna groeit de kudde vanzelf. Bij vier dieren levert één hert vijf voedsel op als er ruimte is.</p><div class=item><b>'+(h.n===0?'Nog geen dieren':s.stock[3]<=need()*2?'Wacht op extra water':'Volgende verzorging over '+(60-h.time)+' s')+'</b><div class=track><em style="width:'+h.time/60*100+'%"></em></div><small>Elke minuut kost 1 water. Twee maaltijden aan drinkwater blijven gereserveerd. Tot nu toe leverden alle weides samen '+s.meat+' voedsel.</small></div><button class="wide primary" '+(h.n>=4||!deer()||s.stock[0]<3?'disabled':'')+' onclick="tame('+id+')">'+(h.n>=4?'Weide vol':!deer()?'Wacht op wilde herten':'Tem een hert · 3 voedsel')+'</button><button class=wide onclick="agesPanel()">Tijdperken ›</button>'+(h.n?'<button class=wide onclick="releaseHerd('+id+')">Weide leegmaken…</button>':''))
+}
+function gates(){return [['Alle vier uitvindingen',s.tech.every(Boolean)],['Minstens zes stamleden',s.roles.length>=6],['Een kudde van twee of meer',Object.values(s.pens).some(h=>h.n>=2)],['Een smeltoven',count('forge')>0],['10 hout en 8 steen',s.stock[1]>=10&&s.stock[2]>=8]]}
+function advanceAge(){
+ if(s.bronze||!gates().every(x=>x[1]))return
+ s.stock[1]-=10;s.stock[2]-=8;s.bronze=true;s.raid=floor(s.life.age)+180;calendar();stocks();save();dirty=true;agesPanel()
+}
+function agesPanel(){
+ let w=weather()
+ panel('Door de eeuwen','<div class=tag>'+seasons[season()]+' · '+w+' · nog '+(60-floor(s.seconds)%60)+' s</div><p>'+['Regen bevloeit akkers gratis.','Hitte vraagt één extra water per maaltijd.','Bij wind verbruikt het vuur meer hout. Regen bevloeit de akkers.','De kou kost extra hout. Akkers groeien half zo snel.'][season()]+'</p><small>Elk seizoen duurt één speldag. Hierna volgt '+climates[(cycle()+1)%16].toLowerCase()+'.</small><h2>'+(s.classic?'Oudheid · 300 v.Chr.':s.iron?'IJzertijd · 800 v.Chr.':s.bronze?'Bronstijd · 2.500 v.Chr.':'Op naar de bronstijd')+'</h2>'+(s.bronze?'<button class="wide primary" onclick="village()">Stad · verdediging · tijdperk ›</button><p>Je stam kent brons! Bronnen van hout en steen leveren twee extra eenheden per tocht op. Bouw langhuizen voor zes mensen.</p><button class="wide primary" onclick="metal()">Metaal & ambacht ›</button>':gates().map(([n,b])=>'<div class=item>'+(b?'✓ ':'○ ')+n+'</div>').join('')+'<button class="wide primary" '+(gates().every(x=>x[1])?'':'disabled')+' onclick="advanceAge()">Smelt brons · 10 hout + 8 steen</button>')+Object.keys(s.pens).map((id,i)=>'<button class=wide onclick="pasture('+id+')">Hertenweide '+(i+1)+' · '+s.pens[id].n+' dieren ›</button>').join('')+'<div class=sub><button onclick="research()">Uitvindingen</button><button onclick="buildPanel()">Bouw</button></div>')
+}
+function farmArt(c,k,id){
+ dot(c,2,4,24,10,'#39291554')
+ if(k==='pen'){
+ poly(c,'#939941',0,-13,27,0,0,13,-27,0)
+ for(let side of [-1,1]){
+ for(let y of [-7,-3])line(c,'#814b25',2,-24,y,0,side*12+y,24,y)
+ for(let i=-2;i<=2;i++){let x=i*12,y=side*(12-abs(x)/2);line(c,'#53301d',2.8,x,y,x,y-10);dot(c,x,y-10,1.6,1,'#ffcf89')}
+ if(side===-1)for(let i=0;i<(id==null?2:s.pens[id]?.n||0);i++){
+ let x=i%2*13-7,y=floor(i/2)*7-3,q=sin(t*2+i)
+ for(let dx of [-3,3])line(c,'#452720',1.5,x+dx,y,x+dx,y-6)
+ dot(c,x,y-6,5,3.3,'#b7602c');dot(c,x-4,y-6,1.6,2,'#fff1c8')
+ line(c,'#ae5726',3,x+3,y-6,x+5,y-11+q);dot(c,x+6,y-11+q,3,2,'#ce8147');dot(c,x+7,y-12+q,.8,.8,'#25161a')
+ }}
+ }else if(k==='forge'){
+ for(let j=0;j<7;j++){let y=-j*4,r=17-j*1.6;dot(c,0,y,r,6,j%2?'#75432c':'#a6552c');dot(c,-3,y-1,r*.7,4,'#c6753f')}
+ dot(c,0,-25,7,3,'#692f22');dot(c,0,-25,5,2,'#ffba33');dot(c,0,0,7,7,'#482019');dot(c,0,1,5,4+sin(t*6),'#ff7017');dot(c,0,2,3,3,'#ffea6b')
+ for(let j=0;j<4;j++)dot(c,cos(t+j)*4,-27-(j*4+t*8)%16,1,1,'#ffce54')
+ }else{
+ poly(c,'#ffda91',-21,-16,10,-16,21,-10,21,3,8,9,-21,2)
+ poly(c,'#94522d',8,-15,21,-11,21,3,8,9)
+ for(let x=-20;x<=8;x+=7)line(c,'#713c22',2,x,2+(x+20)/4,x,-16)
+ poly(c,'#482519',-11,4,-11,-7,-4,-5,-4,6)
+ poly(c,'#87422a',-26,-11,-13,-33,17,-26,26,-9,8,-3)
+ poly(c,'#d87b3b',-26,-11,-13,-33,17,-26,8,-3)
+ for(let j=0;j<6;j++)line(c,'#ffb74e',1,-13+j*5,-33+j,-25+j*5.7,-11+j*1.3)
+ line(c,'#5e3624',3,-15,-34,19,-26)
+ }
+}
+
+const shops=['copper','tin','forge','shop','ore','smith'],batch=[4,2,2,2,4,2]
+const offers=[['Rietdam',6,1,0,12,35],['Dennendal',7,1,1,16,45],['Steenhorst',7,1,2,15,50],['Zoutbaai',0,8,5,4,30]]
+function space(i){
+ if(!s.trip)return limit()
+ let [,,,j,q]=offers[s.trip.n]
+ return limit()-(i===j?q:0)
+}
+function reserved(i){return members().reduce((n,p)=>n+(p.job?.i===i?p.job.amount||yields[i]:0),0)}
+function industry(p,role){
+ let choices=role===7?(s.stock[4]+reserved(4)>2*(s.stock[5]+reserved(5))?[1,0]:[0,1]):[role-7+1]
+ for(let n of choices){
+ let i=n+4
+ if(s.stock[i]+reserved(i)+batch[n]>space(i))continue
+ if(i===9&&(s.stock[8]<3||s.stock[1]<5))continue
+ if(i===6&&(s.stock[4]<2||!s.stock[5]||s.stock[1]<4))continue
+ if(i===7&&(!s.stock[6]||s.stock[1]<4))continue
+ let targets=new Map()
+ for(let id in s.build)if(s.build[id]===shops[n]&&!members().some(m=>m.job?.station===+id&&!m.job.back)){
+ let a=tiles[id]
+ for(let b of neighbors(a))if(reachable.has(b)&&!solid(b)&&!b.obj)targets.set(b,+id)
+ if(![...targets.values()].includes(+id))targets.set(a,+id)
+ }
+ if(!targets.size)continue
+ let path=way(p.to,targets)
+ if(!path)continue
+ let station=targets.get(path.at(-1)||p.to)
+ if(i===9){s.stock[8]-=3;s.stock[1]-=2}
+ if(i===6){s.stock[4]-=2;s.stock[5]--;s.stock[1]--}
+ if(i===7){s.stock[6]--;s.stock[1]--}
+ let order={station,i,amount:batch[n],back:false}
+ s.carry[p.n]=order;p.job={...order,path,source:tiles[station],harvest:0};p.rest=0
+ return
+ }
+}
+function warehouse(){
+ return '<div class=item style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:6px">'+resources.slice(4,s.iron?10:8).map((v,n)=>'<div><b style="color:'+tones[n+4]+'">'+s.stock[n+4]+'</b><small>'+v+'</small></div>').join('')+'</div>'
+}
+function equip(){
+ if(s.stock[7]<2||s.axes>=3)return
+ s.stock[7]-=2;s.axes++;stocks();save();metal()
+}
+function metal(){
+ if(!s.bronze)return agesPanel()
+ panel(s.iron?'IJzer & ambacht':'Brons & ambacht',(s.iron?'<button class=wide onclick="treasury()">Stadskas · '+s.coins+' munten ›</button>':'')+warehouse()+'<small>Voorraad per soort tot '+limit()+'. Kies beroepen via Stam. Sluit dit venster om door te spelen.</small><div class=sub><button onclick="tribe()">Stam</button><button onclick="buildPanel()">Bouw</button><button onclick="market()">Markt ›</button></div>'+shops.slice(0,s.iron?6:4).map((k,n)=>{
+ let role=n<2?7:n+6,num=s.roles.filter(r=>r===role).length
+ return '<div class=item><b>'+labels[k]+' · '+count(k)+'</b><small>'+['4 koper per tocht','2 tin per tocht','2 koper + 1 tin + 1 hout → 2 brons','1 brons + 1 hout → 2 werktuigen','4 erts per tocht','3 erts + 2 hout → 2 ijzer'][n]+'</small><small>'+jobs[role]+' · '+num+' toegewezen</small>'+(!count(k)?'<button class=wide onclick="choose(&quot;'+k+'&quot;)">Bouwen · '+costs[k][0]+' hout · '+costs[k][1]+' steen</button>':'')+'</div>'
+ }).join('')+'<small>Eén mijnwerker wisselt tussen de mijnen. De oven en werkplaats bewaren minstens 3 hout voor het vuur.</small><h2>Bronzen bijlen · '+s.axes+' / 3</h2><p>Elke verbetering levert 1 extra hout en steen per tocht op.</p><button class="wide primary" '+(s.axes>=3||s.stock[7]<2?'disabled':'')+' onclick="equip()">Verbeter · 2 werktuigen</button>')
+}
+function market(){
+ let trip=s.trip
+ panel('Dorpsmarkt',(trip?'<button class="wide primary" onclick="sheet.close();follow=-2;zoom=2;dirty=true;tip(&quot;Paardenwagen&quot;,&quot;Sleep om te stoppen met volgen.&quot;)">Volg de paardenwagen ›</button>':'')+warehouse()+'<div class=tag>'+s.deals+' voltooide reizen</div>'+(!count('market')?'<p>Bouw de markt om met buurdorpen te ruilen.</p><button class="wide primary" onclick="choose(&quot;market&quot;)">Bouw · 12 hout + 6 steen</button>':'<small>Je dorp heeft één paardenwagen. Een stal verkort de reis met circa 35%. Verzamelaars houden ruimte vrij voor de retourvracht. De lading vertrekt meteen. Bij een volle opslag wacht de kar met lossen. Sluit het venster om de tijd te laten lopen.</small>'+offers.map(([name,i,c,j,q,d],n)=>{
+ let active=trip?.n===n;d=active?trip.duration||d:count('stable')?Math.ceil(d*.65):d;let left=active?max(0,Math.ceil(trip.end-s.life.age)):0
+ return '<div class=item><b>'+name+' · '+d+' s</b><small>'+c+' '+resources[i].toLowerCase()+' → '+q+' '+resources[j].toLowerCase()+' · voorraad '+s.stock[j]+'/'+limit()+'</small>'+(active?'<div class=track><em style="width:'+100*(1-left/d)+'%"></em></div><small>'+(left?'Terug over '+left+' s':'Maak '+(s.stock[j]+q+(j>=4?reserved(j):0)-limit())+' plekken vrij')+'</small>'+(left?'':'<button class=wide onclick="unload()">Los wat past en geef de rest weg</button>'):'<button class="wide primary" '+(trip||s.stock[i]<c?'disabled':'')+' onclick="depart('+n+')">'+(trip?'Kar onderweg':s.stock[i]<c?'Te weinig '+resources[i].toLowerCase():'Stuur de kar')+'</button>')+'</div>'
+ }).join(''))+'<button class=wide onclick="metal()">Metaal & ambacht ›</button>')
+}
+function depart(n){
+ let [,i,c,,,d]=offers[n]
+ if(s.trip||!count('market')||s.stock[i]<c)return
+ let duration=count('stable')?Math.ceil(d*.65):d;s.stock[i]-=c;s.trip={n,end:s.life.age+duration,duration,path:route(n)};stocks();save();market()
+}
+function unload(partial=true){
+ if(!s.trip||s.life.age<s.trip.end)return
+ let [name,,,j,q]=offers[s.trip.n]
+ if(!partial&&s.stock[j]+q+(j>=4?reserved(j):0)>limit())return
+ let added=min(q,max(0,limit()-s.stock[j]-(j>=4?reserved(j):0)));s.stock[j]+=added;s.trip=null;if(added)s.deals++
+ if(!mode)tip('Kar uit '+name,'+'+added+' '+resources[j].toLowerCase())
+ stocks();save();if(partial)market()
+}
+function tradeArt(c,k){
+ dot(c,1,3,23,9,'#432a2444')
+ if(k==='tin'||k==='copper'){
+ let col=k==='tin'?'#abc7dc':'#e17b40'
+ poly(c,'#635a53',-23,3,-16,-15,-6,-22,9,-20,22,-4,18,4,0,10)
+ poly(c,'#827971',-23,3,-16,-15,-6,-22,2,-14,-9,4)
+ poly(c,'#251e22',-8,6,-6,-11,6,-11,8,6)
+ for(let x of [-9,9])line(c,'#ab6532',3,x,6,x*.8,-14)
+ line(c,'#dfa661',4,-12,-12,12,-12)
+ for(let i=0;i<6;i++){let x=i%2?14:-15,y=-9+floor(i/2)*6;dot(c,x,y,4,3,col);dot(c,x-1,y-1,2,.8,'#fff0c1')}
+ line(c,'#b19b7c',1,-4,1,-9,10);line(c,'#b19b7c',1,4,1,2,12)
+ }else{
+ let shop=k==='shop'
+ for(let x of [-16,16])line(c,'#66361e',3,x,4,x,-21)
+ poly(c,'#53301f',-18,0,18,0,14,8,-14,8)
+ for(let i=0;i<7;i++){
+ let x=-21+i*6
+ poly(c,shop?(i%2?'#467c78':'#35635c'):(i%2?'#ffde98':'#bd4432'),x,-12,x+6,-25,x+12,-25,x+6,-12)
+ dot(c,x+3,-12,3,2,shop?'#224942':i%2?'#edb75c':'#912e22')
+ }
+ for(let i=0;i<5;i++)dot(c,i*6-12,0,3.8,3,shop?'#df935b':['#88b84b','#ffb438','#de4932'][i%3])
+ if(shop){line(c,'#9b6337',2,3,-4,11,-17);line(c,'#c8dce2',4,6,-18,15,-14)}
+ else if(!s.trip){poly(c,'#b47a3c',0,3,19,3,17,9,2,9);for(let x of [4,15]){dot(c,x,9,3,3,'#39291e');dot(c,x,9,1,1,'#ecc279')}}
+ }
+}
+
+const road=k=>['path','pave','bridge','gate','avenue'].includes(k)
+function cutsOff(){
+ let blocked=new Set(plan),seen=new Set([tiles[idx(0,0)]])
+ for(let a of seen)for(let b of neighbors(a))if(!blocked.has(b)&&reachable.has(b)&&abs(a.z-b.z)<16)seen.add(b)
+ return Object.keys(s.build).some(id=>!blocked.has(tiles[id])&&!seen.has(tiles[id]))||members().some(p=>!seen.has(p.to)||p.job?.path.some(b=>!seen.has(b)))
+}
+function span(a){
+ if(!a.wet)return [a]
+ let x=a.x,arr=[]
+ while(x>-32&&tiles[idx(x-1,a.y)].wet)x--
+ while(x<32&&tiles[idx(x,a.y)].wet)arr.push(tiles[idx(x++,a.y)])
+ return arr
+}
+function villageBeds(){return Object.values(s.zones).reduce((v,z)=>v+z.lv*3,0)}
+function plotStatus(id){
+ let z=s.zones[id]
+ if(z.lv===4)return 'Woonblok · 12 bedden'
+ if(z.lv===3){
+ if(!s.classic)return 'Stenen wijk · 9 bedden'
+ if(!neighbors(tiles[id]).some(b=>building(b)==='avenue'))return 'Leg een laan naast de wijk'
+ let m=mood(id)
+ return m.health<80||m.joy<70?'Nodig · 80% gezondheid en 70% geluk':''
+ }
+ if(z.lv===2&&(!s.iron||!neighbors(tiles[id]).some(b=>['pave','avenue'].includes(building(b)))))return '6 bedden · niveau 3 vraagt ijzertijd en steenweg'
+ if(!neighbors(tiles[id]).some(b=>road(building(b))))return 'Leg een weg naast de wijk'
+ if(s.life.food<65||s.life.drink<65)return 'Voeding en water onder 65%'
+ if(z.lv&&(!count('market')||s.roles.length<8))return 'Niveau 2 vraagt een markt en 8 mensen'
+ return ''
+}
+function milestones(){return [['10 inwoners',s.roles.length>=10],['Woonwijk op niveau 2',Object.values(s.zones).some(z=>z.lv>=2)],['Een wachttoren',count('tower')>0],['Twee handelsreizen',s.deals>=2],['Een smeltoven en 4 werktuigen',count('forge')>0&&s.stock[7]>=4]]}
+function ironAge(){
+ if(s.iron||!s.bronze||!milestones().every(x=>x[1]))return
+ s.stock[7]-=4;s.iron=true;stocks();calendar();save();dirty=true;village()
+}
+function village(){
+ if(!s.bronze)return agesPanel()
+ if(s.classic)return council();if(s.iron)return treasury()
+ panel('Dorp & verdediging','<div class=tag>'+era()+' · '+s.roles.length+' inwoners</div><div class=item><b>Volgende inval over '+Math.ceil((s.raid??s.life.age+180)-s.life.age)+' s</b><small>Elke 180 seconden proberen rovers 6 voedsel en 6 hout te stelen. Elke toren beschermt 3 van beide. In de ijzertijd volstaat één toren.</small><small>'+s.news+'</small></div><p>Een groene woonwijk naast een weg groeit bij 65% voeding en drinkwater. Met een markt en acht mensen volgt niveau 2.</p>'+Object.keys(s.zones).map(id=>'<div class=item>Wijk · niveau '+s.zones[id].lv+'<small>'+(plotStatus(id)||'Groeit · nog '+(40-s.zones[id].time)+' s')+'</small></div>').join('')+'<h2>'+(s.classic?'Oudheid · 300 v.Chr.':s.iron?'IJzertijd · 800 v.Chr.':'Naar de ijzertijd')+'</h2>'+(s.iron?'<button class="wide primary" onclick="treasury()">Stadskas & stadswacht ›</button><p>Je smeden gebruiken ijzeren gereedschap. Mijnbouw en ambachten duren nu 4 in plaats van 6 seconden. De bevolkingsgrens stijgt naar 35.</p>':milestones().map(([n,b])=>'<div class=item>'+(b?'✓ ':'○ ')+n+'</div>').join('')+'<button class="wide primary" '+(milestones().every(x=>x[1])?'':'disabled')+' onclick="ironAge()">Start ijzertijd · 4 werktuigen</button>')+'<button class=wide onclick="buildPanel()">Bouw ›</button>')
+}
+function townTick(){
+ if(!s.bronze)return
+ for(let id in s.zones){
+ let z=s.zones[id]
+ if(!plotStatus(id)&&++z.time>=40){z.time=0;z.lv++;if(!mode)tip('Je wijk groeit','Niveau '+z.lv+' · 3 nieuwe bedden')}
+ }
+ s.raid??=floor(s.life.age)+180
+ let left=s.raid-floor(s.life.age)
+ if(left===30&&!mode)tip('Rovers in aantocht','Nog 30 seconden · bouw wachttorens')
+ if(left<=0){
+ if(s.iron)return invade()
+ let loss=max(0,6-count('tower')*(s.iron?6:3)),f=min(loss,s.stock[0]),w=min(loss,s.stock[1])
+ s.stock[0]-=f;s.stock[1]-=w;s.raid=floor(s.life.age)+180
+ s.news=loss?'Buit van de rovers · '+f+' voedsel en '+w+' hout':'De wachters hebben de aanval afgeslagen.'
+ if(!mode)tip('Dorpswacht',s.news)
+ stocks();save()
+ }
+}
+function route(n){
+ let a=tiles[Object.keys(s.build).find(id=>s.build[id]==='market')]
+ if(!a)return []
+ let [dx,dy]=[[0,-1],[-1,0],[1,0],[0,1]][n]
+ let dest=[...reachable].filter(b=>!solid(b)&&!b.obj&&!b.wet).sort((b,c)=>(c.x-b.x)*dx+(c.y-b.y)*dy)[0]
+ return [a,...(way(a,new Set([dest]))||[])].map(keyOf)
+}
+function wagon(){
+ let trip=s.trip
+ if(!trip)return
+ let path=trip.path??=route(trip.n)
+ if(path.length<2)return
+ let f=clamp(1-(trip.end-s.life.age)/(trip.duration||offers[trip.n][5]),0,1),p=(1-abs(f*2-1))*(path.length-1)
+ let i=min(floor(p),path.length-2),a=tiles[path[i]],b=tiles[path[i+1]],r=p-i
+ return {cart:true,u:a.u+r*(b.u-a.u),v:a.v+r*(b.v-a.v),face:Math.sign(b.u-a.u)*(f<.5?1:-1)}
+}
+function horse(c,step){
+ dot(c,1,1,11,3,'#211e2545')
+ for(let x of [-6,-4,4,6])line(c,'#47271d',1.8,x,-8,x+sin(step+x)*3,0)
+ line(c,'#47271d',2.4,-6,-10,-11,-7,-12,-3)
+ dot(c,0,-9,8,4.7,'#a6592e')
+ line(c,'#904024',5,5,-10,8,-17)
+ line(c,'#38241b',1.8,2,-13,6,-19,8,-20)
+ dot(c,10,-16,4.6,2.9,'#b76735');dot(c,10,-17,.8,.9,'#231d16')
+ line(c,'#ffde87',1.3,-4,-13,-3,-6,6,-8)
+}
+function wagonArt(a){
+ g.save();g.translate(a.u,a.v);g.scale(a.face,1)
+ line(g,'#6a371d',2,-8,-6,11,-7)
+ poly(g,'#b77935',-21,-11,-4,-11,-6,-3,-19,-3)
+ for(let x of [-17,-8]){dot(g,x,-3,4,4,'#452e25');dot(g,x,-3,2,2,'#dca85c')}
+ for(let x of [-17,-10])dot(g,x,-12,4,4,'#ffcf84')
+ if(s.classic){dot(g,-13,-13,10,8,'#fff0c8');line(g,'#ad4236',2,-20,-12,-17,-18,-12,-21,-7,-18,-5,-12);line(g,'#c48739',2,-22,-11,-4,-11)}
+ g.translate(8,0);horse(g,t*10);g.restore()
+}
+function townArt(c,k,id){
+ if(k==='bridge'){
+ for(let j=-15;j<15;j+=3)line(c,j%2?'#ad6939':'#da9751',3.6,j-9,j*.5+4,j+9,j*.5-5)
+ for(let x of [-9,9]){line(c,'#60391e',2,x-15,-x/2-13,x+15,-x/2+2);for(let y of [-12,12])line(c,'#754421',2,x+y,(y-x)/2,x+y,(y-x)/2-7)}
+ }else if(k==='pave'){line(c,'#7c7970',15,-20,-10,20,10);line(c,'#c7c4ac',11,-20,-10,20,10)}
+ else if(k==='zone'){
+ let z=s.zones[id]?.lv??(id==null?1:0)
+ poly(c,'#51b655b0',0,-14,28,0,0,14,-28,0)
+ if(z===4)return classicalArt(c,'insula',id);if(z===3)return masonry(c,'stone',id)
+ if(!z){line(c,'#d3ff96',1.4,-13,0,0,-7,13,0,0,7,-13,0);return}
+ for(let x of z===1?[0]:[-9,9]){
+ c.save();c.translate(x,x/3);c.scale(z===1?.83:.61,z===1?.83:.66);farmArt(c,'long');c.restore()
+ }
+ }else if(k==='stable'){
+ for(let x of [-17,17])line(c,'#70422b',3,x,-20,x,5)
+ horse(c,0);poly(c,'#84472c',-24,-18,-10,-31,10,-29,24,-18,0,-15)
+ line(c,'#e3ac65',2,-24,-18,0,-15,24,-18)
+ }else{
+ for(let x of [-9,9])line(c,'#69351e',3,x,4,x*.7,-31)
+ for(let d of [-1,1])line(c,'#b47a3a',2,d*8,0,-d*7,-20)
+ poly(c,'#a8652e',-13,-31,13,-31,11,-21,0,-18,-11,-21)
+ poly(c,s.iron?'#405669':'#853529',-16,-31,0,-45,16,-31,0,-27)
+ line(c,'#f1bb59',1,0,-45,0,-55);poly(c,'#ffc844',0,-55,11,-52,0,-49)
+ dot(c,0,-26,2,3,'#ffdb68')
+ }
+}
+
+const ironBuildings=['ore','smith','stone','wall','gate']
+function levy(){return floor(s.roles.length/5)*s.tax}
+function protection(){return count('tower')*3+s.guards*2+min(4,count('wall'))+(count('gate')&&count('wall')>=2?2:0)}
+function goals16(){return [['15 inwoners',s.roles.length>=15],['Twee stenen huizen of wijken op niveau 3',count('stone')+Object.values(s.zones).filter(z=>z.lv>=3).length>=2],['Een poort en vier muurdelen',count('gate')&&count('wall')>=4],['Twee krijgers',s.guards>=2],['30 munten in kas',s.coins>=30]]}
+function treasury(){
+ let ok=s.coins>=6&&s.stock[9]>=2&&s.guards<5
+ panel('Stadskas',(s.classic?'<button class=wide onclick="council()">Stad · +'+revenue()+' handelsmunten per minuut ›</button>':'<button class=wide onclick="document.getElementById(&quot;nextEra&quot;).scrollIntoView()">Naar de klassieke oudheid ↓</button>')+'<div class=tag>'+s.coins+' munten · '+s.stock[9]+' ijzer</div><div class=item><b>Belasting · +'+levy()+' over '+(60-floor(s.life.age)%60)+' s</b><div class=sub>'+['Geen','Normaal','Hoog'].map((v,i)=>'<button class="'+(s.tax===i?'primary':'')+'" onclick="s.tax='+i+';save();treasury()">'+v+'</button>').join('')+'</div><small>Per vijf inwoners krijg je elke minuut 0, 1 of 2 munten. Hoge belasting halveert de groei van de bevolking.</small></div><h2>Stadswacht · '+s.guards+' / 5</h2><p>Verdediging '+protection()+' / 12 · '+(s.battle?'Inval bezig':'Inval over '+Math.ceil((s.raid??s.life.age+180)-s.life.age)+' s')+'</p><small>Een toren geeft 3 punten, een krijger 2 en een muur 1 (maximaal 4). Een poort met twee muren geeft 2 extra. Elk ontbrekend punt kost bij een inval 1 hout en 1 voedsel. '+s.news+'</small><button class="wide primary" '+(ok?'':'disabled')+' onclick="hire()">Krijger · 6 munten + 2 ijzer</button><div class=sub><button onclick="metal()">Smeden</button><button onclick="buildPanel()">Bouw</button><button onclick="sheet.close();focusCamp()">Kamp</button></div>'+(s.classic?'':'<h2 id=nextEra>Op weg naar de oudheid</h2>'+goals16().map(([n,b])=>'<div class=item>'+(b?'✓ ':'○ ')+n+'</div>').join('')+'<button class="wide primary" '+(goals16().every(x=>x[1])?'':'disabled')+' onclick="antiquity()">Start klassieke oudheid</button>'))
+}
+function hire(){if(s.coins>=6&&s.stock[9]>=2&&s.guards<5){s.coins-=6;s.stock[9]-=2;s.guards++;save();stocks();treasury()}}
+function watchmen(){
+ if(!s.iron)return
+ if(floor(s.life.age)%60===0){s.coins+=levy()+revenue();stocks()}
+ if(s.battle&&s.life.age>=s.battle.end){
+ let loss=max(0,12-protection()),f=min(loss,s.stock[0]),w=min(loss,s.stock[1])
+ s.stock[0]-=f;s.stock[1]-=w;s.battle=null
+ s.news=loss?'Verloren · '+f+' voedsel en '+w+' hout':'De stadswacht hield stand.'
+ if(!mode)tip('Inval voorbij',s.news)
+ stocks();save()
+ }
+}
+function invade(){
+ let starts=[...reachable].filter(a=>!a.obj&&!solid(a)&&!a.wet&&hypot(a.x,a.y)>5&&hypot(a.x,a.y)<8)
+ let a=starts[floor(hash(floor(s.life.age),1)*starts.length)]||tiles[idx(-2,0)]
+ s.battle={end:s.life.age+18,path:[a,...(way(a,new Set([tiles[idx(0,0)]]))||[])].map(keyOf)}
+ s.raid=floor(s.life.age)+180
+ if(!mode){focusCamp();tip('Rovers bij het kamp','Rood valt aan · blauw verdedigt. Open de stadskas voor versterking.')}
+ save()
+}
+function squad(items){
+ if(!s.iron)return
+ let battle=s.battle
+ if(!battle){
+ for(let i=0;i<s.guards;i++)items.push({fighter:true,u:cos(i*2.4+t*.25)*39,v:sin(i*2.4+t*.25)*20,side:1})
+ return
+ }
+ let path=battle.path,elapsed=18+s.life.age-battle.end
+ for(let i=0;i<4;i++){
+ let f=clamp((elapsed-i*.65)/9,0,1),p=f*(path.length-1)*.86,j=floor(p),a=tiles[path[j]],b=tiles[path[min(path.length-1,j+1)]]
+ let u=a.u+(b.u-a.u)*(p-j)+(i-1.5)*12,v=a.v+(b.v-a.v)*(p-j)+i*4
+ let side=u<0?1:-1,du=sin(t*8+i)*3
+ items.push({fighter:true,u:u+du,v,side,enemy:true})
+ if(i<s.guards+count('tower'))items.push({fighter:true,u:(u+side*14-du)*f,v:v*f,side:-side,hit:f===1})
+ }
+}
+function fighter(a){
+ g.save();g.translate(a.u,a.v);g.scale(a.side,1)
+ let col=a.enemy?'#d44a34':'#2385c9',q=sin(t*10+a.u*.1)
+ dot(g,0,0,7,3,'#22242255')
+ for(let x of [-3,3])line(g,'#402922',2.8,x,-6,x+q,-1)
+ dot(g,0,-9,5,6,col);dot(g,1,-16,4.7,5,'#e5a56e')
+ dot(g,0,-19,5.6,3.8,a.enemy?'#622920':'#9dbcca')
+ line(g,col,2,-5,-18,6,-18);dot(g,3,-16,1,1,'#301d18')
+ line(g,'#60371f',2,3,-5,12,-20+4*q);dot(g,12,-20+4*q,1.3,2,'#fffada')
+ dot(g,-2,-9,5,5.5,'#f3c375');dot(g,-2,-9,4,4,col)
+ if(a.hit&&q>.45)for(let i=0;i<5;i++)line(g,'#ffec92',1.3,7,-11,7+cos(i*5)*7,-11+sin(i*5)*7)
+ g.restore()
+}
+function masonry(c,k,id){
+ if(k==='ore'){tradeArt(c,'tin');for(let x of [-14,14])for(let y of [-9,-3,3])dot(c,x,y,3.7,2.7,'#524853');line(c,'#dcd7cb',2,-4,-15,4,-21);return}
+ let gate=k==='gate',wall=k==='wall'
+ if(wall||gate){
+ let links=id==null?[]:neighbors(tiles[id]).filter(b=>['gate','wall'].includes(building(b)))
+ for(let b of links){let x=(b.u-tiles[id].u)/2,y=(b.v-tiles[id].v)/2;poly(c,'#797771',0,1,x,y+1,x,y-14,0,-14);line(c,'#ddd1b8',4,0,-15,x,y-15)}
+ for(let x of gate?[-12,12]:[0]){
+ for(let i=0;i<(gate?7:5);i++){c.fillStyle=i%2?'#9b9483':'#bcb29b';c.fillRect(x-6,-4*i-3,13,4);c.fillStyle='#645e56';c.fillRect(x+4,-4*i-3,3,4)}
+ for(let dx of [-5,3]){c.fillStyle='#d5cbb4';c.fillRect(x+dx,gate?-31:-23,4,5)}
+ }
+ if(gate){line(c,'#69371c',6,-11,-19,11,-19);line(c,'#e7b554',1,-10,-20,10,-20)}
+ return
+ }
+ poly(c,'#d6c6a9',-19,-17,9,-14,19,-18,19,1,8,7,-19,2)
+ poly(c,'#92846f',8,-16,19,-18,19,1,8,7)
+ for(let y of [-10,-5,0])line(c,'#b3a78e',1,-19,y,8,y+5)
+ poly(c,'#873a29',-23,-13,-10,-32,15,-26,24,-14,7,-8)
+ poly(c,'#c15d39',-23,-13,-10,-32,15,-26,7,-8)
+ for(let x=0;x<5;x++)line(c,'#ef9660',1,-10+x*5,-32+x,-22+x*6,-13+x)
+ c.fillStyle='#573523';c.fillRect(-10,-8,7,12);c.fillRect(0,-6,5,5)
+ if(k==='smith'){c.fillStyle='#635950';c.fillRect(-13,-37,8,19);dot(c,-7,0,7,5,'#6c3220');dot(c,-7,0,5,3,'#ffad38');dot(c,-8,-39-(t*6)%7,2,2,'#ff9833')}
+}
+
+const classical=['avenue','aqua','bath','forum','temple','trade']
+let flowing=new Set()
+function network(){
+ flowing=new Set(Object.keys(s.aqua).map(Number).filter(i=>neighbors(tiles[i]).some(b=>b.wet)))
+ for(let i of flowing)for(let b of neighbors(tiles[i]))if(s.aqua[keyOf(b)])flowing.add(keyOf(b))
+}
+const dist18=(a,b)=>abs(a.x-b.x)+abs(a.y-b.y)
+function supplied(id){for(let i of flowing)if(dist18(tiles[i],tiles[id])<=2)return true;return false}
+function nearby(id,k,r,active=false){
+ for(let j in s.build)if(s.build[j]===k&&dist18(tiles[id],tiles[j])<=r&&(!active||supplied(j)))return true
+ return false
+}
+function mood(id){
+ let water=supplied(id),bath=nearby(id,'bath',4,true),temple=nearby(id,'temple',5),forum=nearby(id,'forum',4)
+ let health=round(min(100,s.life.health*.55+(water?20:0)+(bath?25:0)))
+ let joy=round(clamp(health*.45+15+(temple?20:0)+(forum?20:0)+(1-s.tax)*10,0,100))
+ return {health,joy,water,bath,temple,forum}
+}
+function retail(id){
+ let z=s.retail[id]
+ if(!neighbors(tiles[id]).some(b=>road(building(b))))return 'Leg een weg naast het district'
+ if(!Object.keys(s.zones).some(j=>s.zones[j].lv&&dist18(tiles[j],tiles[id])<=5))return 'Woonwijk nodig binnen 5 vakken'
+ if(!z.lv)return ''
+ if(!nearby(id,'forum',4)||!supplied(id))return 'Niveau 2 vraagt water en een forum binnen 4 vakken'
+ return ''
+}
+function revenue(){
+ let total=0
+ for(let id in s.retail){let z=s.retail[id]
+ if(z.lv&&neighbors(tiles[id]).some(b=>road(building(b)))&&Object.keys(s.zones).some(j=>s.zones[j].lv&&dist18(tiles[j],tiles[id])<=5))total+=z.lv===2&&!retail(id)?5:2}
+ return total
+}
+function civicTick(){
+ if(!s.classic)return
+ let sec=floor(s.life.age)
+ if(sec%15===0&&flowing.size){
+ s.stock[3]+=max(0,min(4,flowing.size,space(3)-s.stock[3]));stocks()
+ }
+ for(let id in s.retail){let z=s.retail[id]
+ if(z.lv<2&&!retail(id)&&++z.time>=35){z.time=0;z.lv++;if(!mode)tip('Handelswijk',z.lv===1?'De eerste winkels zijn open.':'De winkelgalerij is klaar.')}
+ }
+}
+function antiquity(){
+ if(!s.iron||s.classic||!goals16().every(x=>x[1]))return
+ s.classic=true;calendar();dirty=true;save();council()
+}
+function council(){
+ if(!s.classic)return treasury()
+ panel('Klassieke oudheid','<div class=tag>300 v.Chr. · '+s.roles.length+' / 60 inwoners</div><div class=sub><button onclick="buildPanel()">Bouwen</button><button onclick="treasury()">Stadskas</button></div><div class=item><b>Aquaduct · '+flowing.size+' / '+Object.keys(s.aqua).length+' actief</b><small>Sleep vanaf een oever over land of wegen. Blauwe kanalen leveren elke 15 s tot '+min(4,flowing.size)+' water. Gebouwen binnen 2 vakken krijgen water. Een aangesloten badhuis bedient 4 vakken.</small></div><div class=item><b>Handel · +'+revenue()+' munten per minuut</b><small>Blauwe wijken groeien naast een weg binnen 5 vakken van een bewoonde wijk. Winkels leveren 2 munten. Met water en een forum binnen 4 vakken wordt dat 5.</small></div><p>Een tempel binnen 5 vakken en een forum binnen 4 vakken verhogen geluk. Een gezonde, gelukkige stenen wijk groeit langs een laan uit tot een woonblok met 12 bedden.</p><small>Afstand telt horizontale en verticale stappen. Tik op een wijk om te zien wat er ontbreekt.</small>'+Object.keys(s.zones).map((id,i)=>'<button class=wide onclick="district('+id+')">Wijk '+(i+1)+' · geluk '+mood(id).joy+'% · gezondheid '+mood(id).health+'%</button>').join(''))
+}
+function district(id){
+ let m=mood(id),z=s.zones[id]
+ panel('Woonwijk · niveau '+z.lv,'<div class=tag>'+z.lv*3+' bedden</div><h2>Geluk '+m.joy+'% · gezondheid '+m.health+'%</h2><p>'+(plotStatus(id)||'Groeit over '+(40-z.time)+' s')+'</p>'+['water','bath','temple','forum'].map((k,i)=>'<div class=item>'+(m[k]?'✓ ':'○ ')+['Water · 2 vakken','Badhuis met water · 4 vakken','Tempel · 5 vakken','Forum · 4 vakken'][i]+'</div>').join('')+'<button class=wide onclick="council()">Stadsoverzicht ›</button>')
+}
+function classicalArt(c,k,id){
+ let ivory='#fff0c8',shade='#bc9671',red='#b54a30',blue='#397399'
+ if(k==='avenue'){line(c,shade,17,-20,-10,20,10);line(c,ivory,13,-20,-10,20,10);return}
+ if(k==='aqua'){
+ let wet=id==null||flowing.has(id),links=id==null?[]:neighbors(tiles[id]).filter(b=>s.aqua[keyOf(b)]||b.wet)
+ let ends=links.map(b=>[(b.u-tiles[id].u)/2,(b.v-tiles[id].v)/2])
+ if(!ends.length)ends=[[-11,-5],[11,5]]
+ for(let [x,y] of ends){line(c,shade,5,0,-13,x,y-13);line(c,ivory,4,0,-16,x,y-16)}
+ line(c,shade,6,0,0,0,-15);line(c,ivory,3,-2,0,-2,-15)
+ for(let [x,y] of ends)line(c,wet?'#29d4ee':'#836a59',2,0,-17,x,y-17)
+ return
+ }
+ poly(c,k==='trade'?'#429ae9':shade,0,-14,28,0,0,14,-28,0)
+ if(k==='trade'){
+ let z=s.retail[id]?.lv??1
+ if(z===1){tradeArt(c,'market');return}
+ if(!z){line(c,'#b9edff',2,-14,0,0,-7,14,0,0,7,-14,0);return}
+ }
+ poly(c,ivory,0,-14,25,-1,0,11,-25,-1)
+ if(k==='forum'){
+ dot(c,0,0,13,6,shade);dot(c,0,-2,12,5,'#38aaba');line(c,ivory,4,0,-2,0,-14)
+ for(let j=-1;j<=1;j++)line(c,'#8bdff4',1.6,0,-13,6*j,-16+sin(t*3),9*j,-3)
+ return
+ }
+ if(k==='bath'){
+ poly(c,red,-19,-4,-19,-17,13,-17,18,0)
+ dot(c,-3,-17,16,12,'#50a89c');dot(c,-7,-20,9,7,'#8aceb8')
+ line(c,ivory,3,-21,-16,15,-16)
+ dot(c,2,2,17,7,shade);dot(c,2,0,15,5,id==null||supplied(id)?'#44bed0':'#896749')
+ return
+ }
+ let h=k==='insula'?3:k==='trade'?2:1
+ c.save();c.transform(.86,.14,0,1,-5,0)
+ poly(c,'#986349',18,4,30,-5,30,-5-h*13,18,4-h*13)
+ for(let j=0;j<h;j++){line(c,'#d7b490',2,18,3-j*13,30,-6-j*13);line(c,'#553c38',4,24,-4-j*13,24,-9-j*13)}
+ poly(c,'#823829',22,0-h*13,34,-9-h*13,12,-24-h*13,0,-16-h*13)
+ for(let j=0;j<h;j++){
+ let y=-j*13
+ poly(c,'#a46b4b',-17,y+2,-17,y-15,17,y-15,17,y+2)
+ for(let x=-16;x<=16;x+=8){line(c,ivory,4,x,y+3,x,y-15);line(c,shade,1,x+2,y+3,x+2,y-15)}
+ line(c,ivory,3,-20,y+4,20,y+4)
+ }
+ let y=-(h-1)*13
+ poly(c,k==='trade'?blue:red,-23,y-13,0,y-29,23,y-13)
+ line(c,ivory,2,-23,y-13,0,y-28,23,y-13,-23,y-13)
+ dot(c,0,y-19,3,3,'#ffcb59')
+ if(k==='trade')for(let j=0;j<7;j++)dot(c,-18+j*6,-9,3.3,4,j%2?ivory:blue)
+ c.restore()
+}
+
 function generate(){
- s.carry??={};s.tech??=[false,false,false,false];s.haul??=[0,0,0];s.wild??={};s.crops??={};s.stock??=[15,10,5,0];s.build??={};s.got??=[0,0,0,0];s.tasks??={};s.goals??=[];s.roles??=Array(5).fill(-1);s.life??={food:100,drink:100,warm:100,health:100,fuel:65,growth:0,age:0,autoFire:true};
+ s.classic??=false;s.aqua??={};s.retail??={}
+ s.coins??=0;s.tax??=1;s.guards??=0;s.battle??=null
+ s.zones??={};s.iron??=false;s.news??='Nog geen invallen.'
+ s.axes??=0;s.trip??=null;s.deals??=0;s.made??=[0,0,0,0]
+ s.stock??=[15,10,5,0];while(s.made.length<6)s.made.push(0);while(s.stock.length<10)s.stock.push(0)
+ s.pens??={};s.meat??=0;s.bronze??=false;calendar()
+ s.carry??={};s.tech??=[false,false,false,false];s.haul??=[0,0,0];s.wild??={};s.crops??={};s.build??={};s.got??=[0,0,0,0];s.tasks??={};s.goals??=[];s.roles??=Array(5).fill(-1);s.life??={food:100,drink:100,warm:100,health:100,fuel:65,growth:0,age:0,autoFire:true};
  seed=s.seed;chars=[];tiles=[];features=[];waterTiles=[];points=[];focus=[];sprites=[]
  for(let y=-R;y<R;y++)for(let x=-R;x<R;x++)tiles.push(land(x,y))
  bg.setTransform(1,0,0,1,1940,1220);bg.clearRect(-1940,-1220,3880,2310)
@@ -110,7 +603,7 @@ function generate(){
  let d=hypot(x,y),f=type==='Bos'?'pine':type==='Berg'||type==='Rotsen'?'rock':d>3&&!wet&&type!=='Oever'&&b<.105?'oak':''
  if(f){a.obj=f;features.push(a)}
  }
- makeSprites();spawn();makeMap();initCamp();dirty=true
+ makeSprites();spawn();makeMap();initCamp();network();dirty=true
 }
 function makeSprites(){
  for(let kind of ['pine','oak','rock'])for(let i=0;i<6;i++){
@@ -142,7 +635,7 @@ function makeSprites(){
  sprites.push(el)
  }
 }
-const people=['Ari','Nura','Taro','Sena','Orin','Mira','Koa','Lumi','Eran','Yara','Bram','Ila','Aven','Nima','Vigo','Runa','Enna','Nilo','Asha','Tavi','Oda','Milo','Nora','Ravi','Zora'],clothes=['#b94627','#269480','#e2a235','#8c5174','#3877a0']
+const people=['Ari','Nura','Taro','Sena','Orin','Mira','Koa','Lumi','Eran','Yara','Bram','Ila','Aven','Nima','Vigo','Runa','Enna','Nilo','Asha','Tavi','Oda','Milo','Nora','Ravi','Zora','Ula','Suri','Timo','Garo','Lana','Kian','Elo','Indra','Joar','Dara','Liv','Janus','Amara','Nero','Titus','Mae','Galo','Pia','Nico','Juno','Vera','Leo','Cora','Dana','Alba','Tia','Miloš','Remo','Una','Lucia','Livia','Felix','Auro','Iris','Sara'],clothes=['#b94627','#269480','#e2a235','#8c5174','#3877a0']
 function spawn(){
  let home=tiles[idx(0,0)]
  function add(a,kind,n){
@@ -165,7 +658,7 @@ function move(p,dt){
  for(let [i,j] of [[0,1],[1,0],[0,-1],[-1,0]]){
  if(!inside(a.x+i,a.y+j))continue
  let b=tiles[idx(a.x+i,a.y+j)]
- if(b.wet||b.obj||solid(b)||abs(a.z-b.z)>9||(!b.x&&!b.y))continue
+ if((b.wet&&building(b)!=='bridge')||b.obj||solid(b)||abs(a.z-b.z)>9||(!b.x&&!b.y))continue
  if(p.kind==='person'?hypot(b.x,b.y)>3.7:hypot(b.x-p.base.x,b.y-p.base.y)>5)continue
  if(chars.some(o=>o!==p&&o.to===b))continue
  opts.push(b)
@@ -176,7 +669,7 @@ function move(p,dt){
  }
  p.to=opts[floor(Math.random()*opts.length)];p.dir=Math.sign(p.to.u-p.from.u)
  }
- p.phase=min(1,p.phase+dt*(p.kind==='person'?(building(p.to)==='path'?.95:.55):p.kind==='rabbit'?1.5:.85))
+ p.phase=min(1,p.phase+dt*(p.kind==='person'?(road(building(p.to))?.95:.55):p.kind==='rabbit'?1.5:.85))
  let q=p.phase*p.phase*(3-2*p.phase)
  p.u=p.from.u+(p.to.u-p.from.u)*q;p.v=p.from.v+(p.to.v-p.from.v)*q
  if(q>=1){p.from=p.to;p.phase=0;p.rest=.6+Math.random()*3}
@@ -189,10 +682,10 @@ function actor(p){
  let skin=['#d18b53','#af633c','#e9a365','#94532f','#c37c4a'][q],cloth=clothes[q],hair=['#493121','#252321','#6d3e2d','#38211c','#342924'][q]
  g.translate(0,-abs(step)*1.3)
  for(let j of [-1,1]){let dx=j*(2+step*1.6);line(g,'#623d2c',2.4,j*1.6,-7,dx,-1);dot(g,dx+.5,-1,1.9,1.2,'#352a21')}
- poly(g,'#704427',-4,-13,4,-13,5,-5,-5,-5)
- poly(g,'#c79250',-4,-13,3,-13,4,-6,-3,-7)
+ poly(g,s.classic?'#ead6ae':'#704427',-4,-13,4,-13,5,-5,-5,-5)
+ poly(g,s.classic?'#fff5d8':'#c79250',-4,-13,3,-13,4,-6,-3,-7)
  line(g,cloth,2.7,-4,-12,4,-8);line(g,'#563824',1.2,-4,-7,4,-7)
- if(q===0||q===2){line(g,'#47331f',1.1,6,-1,8,-20);poly(g,'#dfe0c6',6,-19,8,-24,9,-18)}
+ if(s.classic)line(g,'#ffb742',1.4,-5,-5,5,-5);else if(q===0||q===2){line(g,'#47331f',1.1,6,-1,8,-20);poly(g,'#dfe0c6',6,-19,8,-24,9,-18)}
  line(g,skin,2.5,-4,-12,-5,-8,step*2-3,-6)
  dot(g,0,-17,5.3,5.6,hair);dot(g,1.6,-16.3,4.4,4.3,skin)
  dot(g,-.7,-19.5,4.9,3.1,hair);dot(g,-3.6,-16,1.7,3.8,hair)
@@ -200,6 +693,7 @@ function actor(p){
  dot(g,3,-16.5,.75,.9,'#271d1a');line(g,cloth,1.3,-4,-18,5,-18.7)
  if(p.job){
  let j=p.job
+ if(!j.back&&j.i>=4){line(g,'#ae713a',2,3,-4,10,-20);line(g,'#d7e3df',3,5,-22,15,-18)}
  if(!j.back&&j.role===4){line(g,'#966035',1.8,4,0,9,-26);poly(g,'#dad9c5',7,-25,10,-32,11,-24)}
  if(!j.back&&j.role===5){line(g,'#e1ac68',1.4,4,-7,15,-23);line(g,'#fffada',.55,15,-23,18,3);dot(g,18,3,1.5,1.2,'#ff6642')}
  if(j.back){g.fillStyle='#68421f';g.fillRect(-8,-14,6,9);dot(g,-5,-14,3.8,2.4,tones[j.i]);line(g,'#d0a460',1,-8,-10,-2,-10)}
@@ -242,19 +736,23 @@ function resize(){W=innerWidth;H=innerHeight;D=min(low?1.35:2,devicePixelRatio||
 function camera(){return [W/2-camX*zoom,H*(playing?.465:.5)-camY*zoom]}
 let picked=null
 function draw(){
+ if(follow===-2){let v=wagon();if(v){camX=v.u;camY=v.v}else center()}
  if(follow>=0){camX=chars[follow].u;camY=chars[follow].v}
  let [ox,oy]=camera(),hours=(s.seconds/10+6)%24,daylight=playing?clamp(sin((hours-6)*PI/12)*1.8+.35,0,1):.94,warm=playing?max(0,1-abs(sin((hours-6)*PI/12))*3):.45
  g.setTransform(D,0,0,D,0,0);g.fillStyle='#336e71';g.fillRect(0,0,W,H)
  g.translate(ox,oy);g.scale(zoom,zoom)
  let x0=-ox/zoom,y0=-oy/zoom,x1=x0+W/zoom,y1=y0+H/zoom
  g.drawImage(ground,-1940,-1220)
+ if(playing){g.fillStyle=['#a5e02b09','#f9ef3a1c','#f67f183d','#e4faff80'][season()];g.fillRect(x0,y0,W/zoom,H/zoom)}
  let visible=a=>a.u>x0-40&&a.u<x1+40&&a.v>y0-22&&a.v<y1+95
  let items=features.filter(visible)
+ for(let id in s.aqua)if(visible(tiles[id]))items.push({...tiles[id],built:'aqua'})
  for(let id in s.build){let a=tiles[id];if(!visible(a))continue
- if(building(a)==='path')drawPath(g,a);else items.push({...a,built:building(a)})
+ if(building(a)==='bridge'){g.save();g.translate(a.u,a.v);townArt(g,'bridge');g.restore()}else if(road(building(a))&&building(a)!=='gate')drawPath(g,a);else items.push({...a,built:building(a)})
  }
  if(mode){
- for(let a of tiles)if(visible(a)&&!a.wet&&!a.obj)diamond(a,'#fff5b911','#fffac15c')
+ for(let a of tiles)if(visible(a)&&(mode==='bridge'?a.wet:!a.wet&&!a.obj))diamond(a,'#fff5b911','#fffac15c')
+ if(mode==='aqua')for(let a of sources[3])if(visible(a)&&!a.obj&&(!building(a)||road(building(a))))diamond(a,'#49efff88','#b4fdff')
  for(let a of plan){diamond(a,issue?'#ff433e77':'#f9df8177',issue?'#ffaca2':'#fff4af')
  if(!issue&&mode!=='remove'&&mode!=='path')items.push({...a,built:mode,ghost:true})}
  }
@@ -263,7 +761,7 @@ function draw(){
  }
  for(let a of deposits)if(visible(a)&&!a.obj&&a.type==='Rotsen'){dot(g,a.u,a.v,9,5,'#8c826d')}
  
- for(let a of waterTiles)if(visible(a)){
+ for(let a of waterTiles)if(visible(a)&&building(a)!=='bridge'){
  let f=(a.b*22+t*.34)%1,x=a.u+12-24*f,y=a.v-6+12*f
  dot(g,x,y,2+a.b*6,.68,'rgba(201,255,242,'+sin(PI*f)*.7+')')
  if(a.b<.09){dot(g,x,y+3,4,1.4,'#146974aa');poly(g,'#146974aa',x+3,y+3,x+6,y+sin(t*7)+1,x+6,y+sin(t*7)+5)}
@@ -274,11 +772,12 @@ function draw(){
  let l=a.obj==='rock'?9:20
  g.save();g.translate(a.u,a.v);g.transform(1,0,sx/12,1,0,0);dot(g,0,3,l,7,'#172a2838');g.restore()
  }
+ squad(items);let cart=wagon();if(cart)items.push(cart)
  for(let p of chars)if(!gone(p)&&visible(p))items.push(p)
  let camp=tiles[idx(0,0)];items.push(camp);items.sort((a,b)=>a.v-b.v)
  for(let a of items){
  if(a.built){g.save();g.translate(a.u,a.v);g.globalAlpha=a.ghost?.83:mode?.52:1;structure(g,a.built,a.b,a.ghost?null:keyOf(a));g.restore()}
- else if(a.kind)actor(a)
+ else if(a.fighter)fighter(a);else if(a.cart)wagonArt(a);else if(a.kind)actor(a)
  else if(a===camp){g.save();g.translate(0,camp.v);fire();g.restore()}
  else{
  if(a.type==='Berg'){
@@ -309,7 +808,7 @@ function draw(){
  if(playing)for(let p of members())if(p.job){
  let j=p.job
  dot(g,p.u,p.v-30,5,5,'#14342d');dot(g,p.u,p.v-30,3.3,3.3,tones[j.i])
- if(j.harvest>0)line(g,'#ffdc80',2,p.u-6,p.v-37,p.u-6+12*(1-j.harvest/2),p.v-37)
+ if(j.harvest>0)line(g,'#ffdc80',2,p.u-6,p.v-37,p.u-6+12*(1-j.harvest/(j.i>=4?(s.iron?4:6):j.role===5?6:j.role?4:2)),p.v-37)
  }
  if(mode)for(let a of plan)diamond(a,'#ffffff08',issue?'#ff8777':'#fff5a8')
  if(picked){
@@ -322,7 +821,7 @@ function draw(){
  let v=sin(t*5+i)*4;line(g,'#243830',1.3,x-6,y-v,x,y,x+6,y-v)
  }
  g.setTransform(D,0,0,D,0,0)
- let haze=g.createLinearGradient(0,0,0,H);haze.addColorStop(0,'#e8e9be40');haze.addColorStop(.32,'#ffffff00');haze.addColorStop(1,'#032a2530');g.fillStyle=haze;g.fillRect(0,0,W,H)
+ sky();let haze=g.createLinearGradient(0,0,0,H);haze.addColorStop(0,'#e8e9be40');haze.addColorStop(.32,'#ffffff00');haze.addColorStop(1,'#032a2530');g.fillStyle=haze;g.fillRect(0,0,W,H)
 }
 const checklist=['Water','Bos','Rotsen','Vruchtbare grond','Hert','Konijn','Berg'],lore=['Hier kan de stam straks water halen.','Een bron van hout en beschutting.','Hier ligt steen voor werktuigen.','Geschikt voor de eerste akkers.','Een hert zoekt een rustige plek.','Een konijn tussen het gras.','Vanaf deze hoogte overzie je de vallei.']
 function tip(a,b){$('tip').innerHTML='<strong>'+a+'</strong><small>'+b+'</small>'}
@@ -335,7 +834,21 @@ function discover(type){
 }
 function inspect(x,y){
  let at=tileAt(x,y)
- if(at&&building(at)){picked=at;let k=building(at);tip(labels[k],k==='hut'?'3 slaapplaatsen · '+beds()+' in totaal':k==='store'?'Inleverpunt · +40 ruimte per grondstof':'Stamleden lopen hier sneller.');return}
+ if(at&&s.classic){
+ let i=keyOf(at),k=building(at)
+ if(k==='zone')return district(i)
+ if(k==='trade'){let z=s.retail[i];return tip('Handelswijk · niveau '+z.lv,retail(i)||(z.lv===2?'Galerij · 5 munten per minuut':'Groeit over '+(35-z.time)+' s'))}
+ if(k==='bath')return tip('Badhuis',supplied(i)?'Actief · bereik 4 vakken':'Breng water tot binnen 2 vakken')
+ if(s.aqua[i])return tip('Aquaduct',flowing.has(i)?'Actief · bereik 2 vakken':'Verbind met een oever')
+ if(['temple','forum'].includes(k))return council()
+ }
+ if(at&&building(at)){picked=at;let k=building(at);if(k==='zone'){let id=keyOf(at),z=s.zones[id];return tip('Woonwijk · niveau '+z.lv,plotStatus(id)||'Volgende niveau over '+(40-z.time)+' s')}
+ if(k==='stone')return tip('Stenen huis','8 bedden · '+beds()+' in totaal')
+ if(['tower','gate','wall'].includes(k))return s.iron?treasury():village();if(k==='stable')return market()
+ if(k==='pen')return pasture(keyOf(at));if(k==='market')return market();if(shops.includes(k))return metal()
+ if(k==='long')return tip('Langhuis','6 slaapplaatsen · '+beds()+' in totaal')
+ if(k==='field'){let e=s.crops[keyOf(at)];return tip('Akker',e==null?'Wacht op regen of extra water':e>s.life.age?'Groei · '+round(clamp(1-(e-s.life.age)/40,0,1)*100)+'%':'Rijp · kies een boer via Stam')}
+ tip(labels[k],k==='hut'?'3 slaapplaatsen · '+beds()+' in totaal':k==='store'?'Inleverpunt · +40 ruimte per grondstof':'Stamleden lopen hier sneller.');return}
  let target=picked;let [ox,oy]=camera(),u=(x-ox)/zoom,v=(y-oy)/zoom
  if(target&&hypot(target.u-u,target.v-v)<10){discover(target.type);return}
  let hit=chars.filter(p=>!gone(p)).map(p=>[p,hypot(u-p.u,v-p.v+(p.kind==='rabbit'?4:9))]).sort((a,b)=>a[1]-b[1])[0]
@@ -406,7 +919,7 @@ function findPlace(i){
  tip('Zoek '+checklist[i].toLowerCase(),'Tik in het midden om de ontdekking vast te leggen.')
 }
 const members=()=>chars.slice(0,s.roles.length)
-const jobs=['Verzamelaar','Houthakker','Steenhouwer','Waterdrager','Jager','Visser','Boer'],vitals=['food','drink','warm','health'],captions=['Voeding','Water','Warmte','Gezond']
+const jobs=['Verzamelaar','Houthakker','Steenhouwer','Waterdrager','Jager','Visser','Boer','Mijnwerker','Smelter','Ambachtsman','Ertsdelver','IJzersmid'],vitals=['food','drink','warm','health'],captions=['Voeding','Water','Warmte','Gezond']
 const ideas=[
  ['Vuurstenen speer',3,2,'Jagers volgen herten en konijnen. Na de vangst blijft het gebied 90 seconden rustig.'],
  ['Visfuik',5,1,'Vissers halen 7 voedsel per tocht bij de oever.'],
@@ -419,7 +932,7 @@ function invent(i){
  s.stock[1]-=w;s.stock[2]-=r;s.tech[i]=true;stocks();save();research()
 }
 function research(){
- panel('Uitvindingen','<div class=tag>Steentijd · '+s.tech.filter(Boolean).length+' / 4</div><p>'+s.stock[1]+' hout · '+s.stock[2]+' steen</p><small>Kies na een uitvinding bij Stam het nieuwe beroep. Bij voldoende voorraad rusten specialisten uit.</small>'+ideas.map(([name,w,r,desc],i)=>{
+ panel('Uitvindingen','<div class=tag>'+era()+' · '+s.tech.filter(Boolean).length+' / 4</div><p>'+s.stock[1]+' hout · '+s.stock[2]+' steen</p><small>Kies na een uitvinding bij Stam het nieuwe beroep. Bij voldoende voorraad rusten specialisten uit.</small>'+ideas.map(([name,w,r,desc],i)=>{
  let locked=i===3&&s.haul.some(n=>!n)
  return '<div class=item><b>'+(s.tech[i]?'✓ ':'')+name+'</b><small>'+desc+'</small>'+(s.tech[i]?(i<3?'<small>'+jobs[i+4]+' · '+s.haul[i]+' voedsel geleverd</small>':''): '<button class="wide primary" '+(locked||s.stock[1]<w||s.stock[2]<r?'disabled':'')+' onclick="invent('+i+')">'+(locked?'Eerst jagen, vissen en oogsten':'Ontwikkel · '+w+' hout · '+r+' steen')+'</button>')+'</div>'
  }).join('')+'<button class="wide primary" onclick="tribe()">Beroepen verdelen ›</button><button class=wide onclick="buildPanel()">Naar Bouw ›</button>')
@@ -470,7 +983,7 @@ function need(){return Math.ceil(s.roles.length/3)}
 function night(){let h=(s.seconds/10+6)%24;return h<6||h>=20}
 function barrier(){
  let l=s.life,n=s.roles.length
- if(n>=25)return 'Je stam heeft de grens van 25 mensen bereikt.'
+ if(n>=(s.classic?60:s.iron?35:25))return 'Je stam heeft de bevolkingsgrens bereikt.'
  if(beds()<=n)return 'Bouw een hut voor een vrije slaapplaats.'
  if(l.health<75||l.warm<60||l.food<65||l.drink<65)return 'Herstel de gezondheid en houd de stam warm, gevoed en gehydrateerd.'
  if(s.stock[0]<need()*2||s.stock[3]<need()*2)return 'Zorg voor '+(need()*2)+' voedsel en evenveel water.'
@@ -484,50 +997,53 @@ function feedFire(){
 function distribute(){
  let expected=s.stock.slice()
  for(let m of members())if(m.job)expected[m.job.i]+=m.job.amount??yields[m.job.i]
- let priority=m=>{let i=s.roles[m.n];return i===-1?1e8:i>=4?s.haul[i-4]:1e7}
+ let priority=m=>{let i=s.roles[m.n];return i===-1?1e8:i>=7?0:i>=4?s.haul[i-4]:1e7}
  let wants=[min(limit(),max(15,need()*4)),min(limit(),22),min(limit(),14),min(limit(),max(12,need()*4))]
  let available=members().filter(p=>!p.job&&s.roles[p.n]!==-2).sort((a,b)=>priority(a)-priority(b))
  let changed=false
  for(let p of available){
  let i=s.roles[p.n]
+ if(i>=7){industry(p,i);if(p.job)changed=true;continue}
  if(i>=4){
- if(expected[0]<limit()&&s.tech[i-4]){
+ if(expected[0]<space(0)&&s.tech[i-4]){
  expedition(p,i)
  if(p.job){expected[0]+=p.job.amount;changed=true}
  }
  continue
  }
  if(i===-1){
- let ranked=[3,0,1,2].filter(j=>expected[j]<wants[j]).sort((a,b)=>expected[a]/wants[a]-expected[b]/wants[b])
+ let ranked=[3,0,1,2].filter(j=>expected[j]<min(space(j),wants[j])).sort((a,b)=>expected[a]/wants[a]-expected[b]/wants[b])
  if(!ranked.length)break
  i=ranked[0]
  }
- if(expected[i]>=limit())continue
+ if(expected[i]>=space(i))continue
  send(i,p.n)
  if(p.job){expected[i]+=yields[i];changed=true}
  }
  if(changed)stocks()
 }
 function survival(){
- for(let id in s.crops)if(s.crops[id]===null&&s.stock[3]>need()*2){s.stock[3]--;s.crops[id]=floor(s.life.age)+40;stocks()}
+ tickYear();civicTick();watchmen();townTick();unload(false)
+ for(let id in s.crops)if(s.crops[id]===null&&(weather()==='Regen'||s.stock[3]>need()*2)){if(weather()!=='Regen')s.stock[3]--;s.crops[id]=floor(s.life.age)+40;stocks()}
+ if(season()===3)for(let id in s.crops)if(s.crops[id]>s.life.age)s.crops[id]+=.5
  let l=s.life,sec=floor(l.age),n=s.roles.length
- l.fuel=max(0,l.fuel-(night()?1.15:.65))
+ l.fuel=max(0,l.fuel-(night()?1.15:.65)*(season()===3?1.6:weather()==='Wind'?1.3:1))
  if(l.autoFire&&l.fuel<=25&&s.stock[1]){s.stock[1]--;l.fuel+=40;stocks()}
  if(sec%30===0){
  for(let [i,k] of [[0,'food'],[3,'drink']]){
- let amount=min(need(),s.stock[i]);s.stock[i]-=amount
- l[k]=clamp(l[k]+(amount/need()*45-28),0,100)
+ let demand=need()+(i===3&&weather()==='Hitte'?1:0),amount=min(demand,s.stock[i]);s.stock[i]-=amount
+ l[k]=clamp(l[k]+(amount/demand*45-28),0,100)
  }
  stocks()
  }
  let roof=min(1,beds()/n)
- let warmth=(night()?10:49)+(l.fuel>0?45:0)+roof*45
+ let warmth=(night()?10:49)+(l.fuel>0?45:0)+roof*45-(season()===3?25:0)
  l.warm=clamp(l.warm+clamp(warmth-l.warm,-.85,.85),0,100)
  let deficit=min(l.food,l.drink,l.warm)
  l.health=clamp(l.health+(deficit<30?-.65:deficit<50?-.2:.32),0,100)
  if(sec%2===0)distribute()
  if(!barrier()){
- l.growth++
+ l.growth+=s.iron&&s.tax===2?.5:1
  if(l.growth>=75){
  l.growth=0;s.roles.push(-1);join(n)
  if(!mode)tip(people[n]+' sluit zich aan!',s.roles.length+' stamleden · '+beds()+' slaapplaatsen')
@@ -542,12 +1058,12 @@ function assign(n,v){s.roles[n]=Number(v);save();tribe()}
 function allRoles(v){s.roles.fill(v);save();tribe()}
 function tribe(){
  let top=sheet.open?sheet.scrollTop:0
- panel('Stam · '+s.roles.length,'<button class="wide primary" onclick="research()">Uitvindingen · '+s.tech.filter(Boolean).length+' / 4 ›</button><div class=item><b>'+beds()+' slaapplaatsen · '+s.roles.length+' mensen</b><div class=track><em style="width:'+100*s.life.growth/75+'%"></em></div><small>'+(barrier()||'Nieuwe bewoner over '+(75-s.life.growth)+' spelseconden.')+'</small></div><div class=sub><button onclick="allRoles(-1)">Iedereen auto</button><button onclick="allRoles(-2)">Handmatig</button><button onclick="wellbeing()">Welzijn</button></div><small>Auto vult tekorten aan. Specialisten verzamelen sneller en werken tot de opslag vol is. Handmatig werkt alleen op jouw verzoek. Lopende klussen worden afgemaakt.</small>'+members().map(p=>'<div class=mate><button onclick="watch('+p.n+')"><b>'+people[p.n]+' ›</b><small>'+(p.job?(p.job.back?'Brengt ':'Haalt ')+resources[p.job.i].toLowerCase():'In het kamp')+'</small></button><select aria-label="Beroep '+people[p.n]+'" onchange="assign('+p.n+',this.value)">'+['Handmatig','Auto',...jobs].map((j,i)=>'<option value="'+(i-2)+'" '+(i>=6&&!s.tech[i-6]?'disabled ':'')+(s.roles[p.n]===i-2?'selected':'')+'>'+j+'</option>').join('')+'</select></div>').join('')+'<button class=wide onclick="missions()">Kampdoelen ›</button>')
+ panel('Stam · '+s.roles.length,'<button class="wide primary" onclick="research()">Uitvindingen · '+s.tech.filter(Boolean).length+' / 4 ›</button><div class=item><b>'+beds()+' slaapplaatsen · '+s.roles.length+' mensen</b><div class=track><em style="width:'+100*s.life.growth/75+'%"></em></div><small>'+(barrier()||'Nieuwe bewoner over '+(75-s.life.growth)+' spelseconden.')+'</small></div><div class=sub><button onclick="allRoles(-1)">Iedereen auto</button><button onclick="allRoles(-2)">Handmatig</button><button onclick="wellbeing()">Welzijn</button></div><small>Auto vult tekorten aan. Specialisten verzamelen sneller en werken tot de opslag vol is. Handmatig werkt alleen op jouw verzoek. Lopende klussen worden afgemaakt.</small>'+members().map(p=>'<div class=mate><button onclick="watch('+p.n+')"><b>'+people[p.n]+' ›</b><small>'+(p.job?(p.job.back?'Brengt ':'Haalt ')+resources[p.job.i].toLowerCase():'In het kamp')+'</small></button><select aria-label="Beroep '+people[p.n]+'" onchange="assign('+p.n+',this.value)">'+['Handmatig','Auto',...jobs].map((j,i)=>'<option value="'+(i-2)+'" '+((i>=12?!s.iron:i>=9?!s.bronze:i>=6&&!s.tech[i-6])?'disabled ':'')+(s.roles[p.n]===i-2?'selected':'')+'>'+j+'</option>').join('')+'</select></div>').join('')+'<button class=wide onclick="missions()">Kampdoelen ›</button>')
  sheet.scrollTop=top
 }
 function wellbeing(){
  let l=s.life,n=s.roles.length
- panel('Welzijn','<div class=item><b>'+n+' mensen · '+beds()+' slaapplaatsen</b><small>Over '+(30-floor(l.age)%30)+' spelseconden verbruikt de stam '+need()+' voedsel en '+need()+' water.</small></div>'+vitals.map((k,i)=>'<div class=condition><b>'+round(l[k])+'%</b>'+['Voeding','Drinkwater','Warmte','Gezondheid'][i]+'<div class=track><em style="width:'+l[k]+'%;background:'+tint(l[k])+'"></em></div></div>').join('')+'<div class=item><b>Kampvuur · '+Math.ceil(l.fuel)+'%</b><small>De nacht is kouder. Hutten geven beschutting. Automatisch stoken gebruikt 1 hout bij 25% of minder.</small><div class=sub><button onclick="s.life.autoFire=!s.life.autoFire;save();wellbeing()">Auto · '+(l.autoFire?'aan':'uit')+'</button><button '+(!s.stock[1]||l.fuel>=100?'disabled':'')+' onclick="feedFire()">+1 hout</button></div></div><h2>Groei</h2><p>'+(barrier()||'Nog '+(75-l.growth)+' spelseconden tot de volgende aankomst.')+'</p><small>Groei vraagt een vrij bed, twee maaltijden op voorraad, 75% gezondheid, 60% warmte en 65% voeding en drinkwater. Bij tekorten pauzeert de groei. Onder 50% gezondheid verloopt verzamelen trager.</small><button class="wide primary" onclick="tribe()">Beroepen verdelen</button>')
+ panel('Welzijn','<div class=item><b>'+n+' mensen · '+beds()+' slaapplaatsen</b><small>Over '+(30-floor(l.age)%30)+' spelseconden verbruikt de stam '+need()+' voedsel en '+(need()+(weather()==='Hitte'?1:0))+' water.</small></div>'+vitals.map((k,i)=>'<div class=condition><b>'+round(l[k])+'%</b>'+['Voeding','Drinkwater','Warmte','Gezondheid'][i]+'<div class=track><em style="width:'+l[k]+'%;background:'+tint(l[k])+'"></em></div></div>').join('')+'<div class=item><b>Kampvuur · '+Math.ceil(l.fuel)+'%</b><small>De nacht is kouder. Hutten geven beschutting. Automatisch stoken gebruikt 1 hout bij 25% of minder.</small><div class=sub><button onclick="s.life.autoFire=!s.life.autoFire;save();wellbeing()">Auto · '+(l.autoFire?'aan':'uit')+'</button><button '+(!s.stock[1]||l.fuel>=100?'disabled':'')+' onclick="feedFire()">+1 hout</button></div></div><h2>Groei</h2><p>'+(barrier()||'Nog '+(75-l.growth)+' spelseconden tot de volgende aankomst.')+'</p><small>Groei vraagt een vrij bed, twee maaltijden op voorraad, 75% gezondheid, 60% warmte en 65% voeding en drinkwater. Bij tekorten pauzeert de groei. Onder 50% gezondheid verloopt verzamelen trager.</small><button class="wide primary" onclick="tribe()">Beroepen verdelen</button>')
 }
 function watch(i){sheet.close();dirty=true;picked=null;follow=i;zoom=2.45;tip(people[i],'Je volgt dit stamlid. Sleep om los te laten.')}
 function makeMap(){
@@ -562,7 +1078,7 @@ function mapPanel(){
  el.onpointerup=e=>{let b=el.getBoundingClientRect(),a=tiles[idx(clamp(floor(64*(e.clientX-b.left)/b.width)-32,-32,31),clamp(floor(64*(e.clientY-b.top)/b.height)-32,-32,31))];if(!a)return;sheet.close();center(a.u,a.v);picked=a;tip('Vallei · '+s.seed,'Tik op de kaart om de omgeving te onderzoeken.')}
 }
 function menu(){
- panel('Oeverdam Ages','<div class=tag>De oorsprong · v0.08</div><p>Verken het landschap rond het kamp. Open Stam → Uitvindingen en verdeel de nieuwe beroepen. Tik op de vier balkjes voor gezondheid en groei. Gebruik twee vingers om te zoomen en het ontdekboek om dieren en plekken te vinden.</p><div class=item><b>Wereld '+s.seed+'</b><small>'+(canSave?'Automatisch lokaal opgeslagen':'Lokale opslag niet beschikbaar')+'</small></div><button class=wide onclick="low=!low;resize();save();menu()">Batterijbesparing · '+(low?'aan':'uit')+'</button><button class=wide onclick="sheet.close();homeScreen()">Beginscherm</button><button class="primary wide" onclick="sheet.close()">Verder verkennen</button>')
+ panel('Oeverdam Ages','<div class=tag>De oorsprong · v0.18</div><p>Verken het landschap rond het kamp. Tik op het tijdperk bovenaan voor de seizoenen en de bronstijd. Open Stam → Uitvindingen en verdeel de nieuwe beroepen. Tik op de vier balkjes voor gezondheid en groei. Gebruik twee vingers om te zoomen en het ontdekboek om dieren en plekken te vinden.</p><div class=item><b>Wereld '+s.seed+'</b><small>'+(canSave?'Automatisch lokaal opgeslagen':'Lokale opslag niet beschikbaar')+'</small></div><button class=wide onclick="low=!low;resize();save();menu()">Batterijbesparing · '+(low?'aan':'uit')+'</button><button class=wide onclick="sheet.close();homeScreen()">Beginscherm</button><button class="primary wide" onclick="sheet.close()">Verder verkennen</button>')
 }
 function homeScreen(){cancelBuild();rate=1;previous=1;controls();stamp=-1;save();playing=false;center();zoom=1.7;picked=null;$('play').textContent=s.started?'Verder verkennen':'Ontdek de vallei';$('home').hidden=false;$('hud').hidden=true}
 function reroll(){
@@ -589,27 +1105,30 @@ function loop(now){
  for(let p of chars)if(playing||!p.job)move(p,dt)
  if(floor(s.seconds)!==stamp){
  stamp=floor(s.seconds);let h=(s.seconds/10+6)%24
- $('day').textContent='Dag '+(floor((s.seconds+60)/240)+1)
+ calendar()
  $('clock').innerHTML=String(floor(h)).padStart(2,'0')+':'+String(floor(h%1*60)).padStart(2,'0')+'<small>'+(h<6||h>=20?'Nacht':h<10?'Ochtend':h<17?'Middag':'Avond')+'</small>'
  if(stamp%10===0&&playing)save()
  }
  draw()
 }
-const resources=['Voedsel','Hout','Steen','Water'],tones=['#fa8061','#d4a467','#bdc8ca','#5cdff3'],yields=[5,5,4,6],labels={hut:'Huiden hut',path:'Zandpad',store:'Opslagplaats',field:'Akker',remove:'Slopen'},costs={hut:[8,3],path:[1,0],store:[12,6],field:[4,1],remove:[0,0]}
+const resources=['Voedsel','Hout','Steen','Water','Koper','Tin','Brons','Werktuigen','Erts','IJzer'],tones=['#fa8061','#d4a467','#bdc8ca','#5cdff3','#ff9f69','#c2e6ff','#ffbf62','#95efce','#d7aea0','#bcdaf7'],yields=[5,5,4,6,4,2,2,2,4,2],labels={hut:'Huiden hut',path:'Zandpad',store:'Opslagplaats',field:'Akker',pen:'Hertenweide',forge:'Smeltoven',long:'Langhuis',copper:'Kopermijn',tin:'Tinmijn',shop:'Werkplaats',market:'Dorpsmarkt',pave:'Steenweg',bridge:'Houten brug',stable:'Paardenstal',zone:'Woonwijk',tower:'Wachttoren',ore:'IJzermijn',smith:'Smederij',stone:'Stenen huis',wall:'Stadsmuur',gate:'Stadspoort',avenue:'Geplaveide laan',aqua:'Aquaduct',bath:'Badhuis',forum:'Forum',temple:'Tempel',trade:'Handelswijk',remove:'Slopen'},costs={hut:[8,3],path:[1,0],store:[12,6],field:[4,1],pen:[8,2],forge:[10,10],long:[12,5],copper:[8,5],tin:[8,5],shop:[10,5],market:[12,6],pave:[0,2],bridge:[3,1],stable:[10,4],zone:[6,2],tower:[10,6],ore:[10,8],smith:[12,10],stone:[6,12],wall:[1,3],gate:[6,6],avenue:[0,3],aqua:[0,2],bath:[6,12],forum:[4,10],temple:[8,16],trade:[4,3],remove:[0,0]}
 labels.hut='Hut van huiden'
 let mode='',plan=[],prior=[],startTile,issue='',berryTiles=[],deposits=[],sources=[],reachable
-const keyOf=a=>idx(a.x,a.y),building=a=>s.build[keyOf(a)],solid=a=>building(a)&&building(a)!=='path',count=k=>Object.values(s.build).filter(x=>x===k).length,beds=()=>count('hut')*3,limit=()=>25+count('store')*40
+const keyOf=a=>idx(a.x,a.y),building=a=>s.build[keyOf(a)],solid=a=>building(a)&&!road(building(a)),count=k=>Object.values(s.build).filter(x=>x===k).length,beds=()=>count('stone')*8+villageBeds()+count('hut')*3+count('long')*6,limit=()=>25+count('store')*40
 const steps=[[1,0],[0,1],[-1,0],[0,-1]]
 function neighbors(a){return steps.map(([dx,dy])=>inside(a.x+dx,a.y+dy)?tiles[idx(a.x+dx,a.y+dy)]:null).filter(Boolean)}
-function initCamp(){
+function connect(){
  let camp=tiles[idx(0,0)]
  reachable=new Set([camp]);let todo=[camp]
- for(let a of todo)for(let b of neighbors(a))if(!reachable.has(b)&&!b.wet&&b.type!=='Berg'&&abs(a.z-b.z)<16){reachable.add(b);todo.push(b)}
+ for(let a of todo)for(let b of neighbors(a))if(!reachable.has(b)&&(!b.wet||building(b)==='bridge')&&b.type!=='Berg'&&abs(a.z-b.z)<16){reachable.add(b);todo.push(b)}
  berryTiles=todo.filter(a=>a.type==='Vruchtbare grond'&&a.b<.4&&!a.obj)
  let bush=todo.find(a=>!a.obj&&hypot(a.x,a.y)>=2&&a.type==='Grasland')
  if(bush)berryTiles.unshift(bush)
  deposits=todo.filter(a=>a.type==='Rotsen')
- sources=[berryTiles,todo.filter(a=>a.obj==='pine'||a.obj==='oak'),deposits,todo.filter(a=>neighbors(a).some(b=>b.wet))]
+ sources=[berryTiles,todo.filter(a=>a.obj==='pine'||a.obj==='oak'),deposits,todo.filter(a=>!a.wet&&neighbors(a).some(b=>b.wet))]
+ return todo
+}
+function initCamp(){let todo=connect(),camp=todo[0]
  let occupied=new Set()
  for(let p of chars){
  if(solid(p.from)||occupied.has(p.from)){
@@ -621,14 +1140,17 @@ function initCamp(){
  let queued=s.tasks;s.tasks={}
  for(let id in s.carry){
  let p=chars[id],j=s.carry[id]
+ if(j.i>=4){let a=tiles[j.station];p.job={...j,source:a,path:way(p.to,new Set([j.back?camp:a]))||[],harvest:0};continue}
  p.job={...j,i:0,back:true,path:way(p.to,new Set([camp]))||[]};s.tasks[id]=0;delete queued[id]
  }
  for(let id in queued)if(s.roles[id]<4)send(queued[id],+id)
  stocks()
 }
 function stocks(){
+ $('cash').hidden=!s.iron;$('cash').textContent='● '+s.coins
+ $('bronzeBtn').hidden=!s.bronze;$('bronzeBtn').textContent=s.trip?'Kar ›':'◆ '+s.stock[6]
  meters()
- $('supply').innerHTML=resources.map((r,i)=>'<button class="'+(s.stock[i]>=limit()?'full':'')+'" onclick="send('+i+')"><span style="color:'+tones[i]+'">◆</span> <b>'+s.stock[i]+'</b><small>'+r+(Object.values(s.tasks).includes(i)?' •':'')+'</small></button>').join('')
+ $('supply').innerHTML=resources.slice(0,4).map((r,i)=>'<button class="'+(s.stock[i]>=limit()?'full':'')+'" onclick="send('+i+')"><span style="color:'+tones[i]+'">◆</span> <b>'+s.stock[i]+'</b><small>'+r+(Object.values(s.tasks).includes(i)?' •':'')+'</small></button>').join('')
 }
 function way(a,goals){
  let open=[a],dist=new Map([[a,0]]),via=new Map(),done=new Set()
@@ -645,7 +1167,7 @@ function way(a,goals){
  }
  for(let c of neighbors(b)){
  if(!reachable.has(c)||done.has(c)||abs(c.z-b.z)>=16)continue
- let nd=dist.get(b)+(building(c)==='path'?.52:solid(c)?5:c.obj?2.8:1)
+ let nd=dist.get(b)+(building(c)==='wall'?100:building(c)==='avenue'?.24:building(c)==='pave'?.32:road(building(c))?.52:solid(c)?5:c.obj?2.8:1)
  if(nd<(dist.get(c)??Infinity)){dist.set(c,nd);via.set(c,b);open.push(c)}
  }
  }
@@ -655,7 +1177,7 @@ function send(i,id){
  if(mode&&id===undefined)cancelBuild()
  let p=id===undefined?members().find(a=>!a.job):chars[id]
  if(!p){tip('Iedereen is op pad','Wacht tot een stamlid terug is of versnel de tijd.');return}
- let room=limit()-s.stock[i]-Object.values(s.tasks).filter(r=>r===i).length*yields[i]
+ let room=space(i)-s.stock[i]-Object.values(s.tasks).filter(r=>r===i).length*yields[i]
  if(room<=0){if(id!==undefined)return;tip('Voorraad gereserveerd of vol','Bouw een opslagplaats voor 40 extra plekken per grondstof.');return}
  let goals=new Map()
  for(let a of sources[i]){
@@ -676,16 +1198,18 @@ function workStep(p,dt){
  let j=p.job
  if(!p.phase&&!j.path.length){
  if(j.back){
- let add=max(0,min(limit()-s.stock[j.i],j.amount??yields[j.i]))
- if(j.role)s.haul[j.role-4]+=add;s.stock[j.i]+=add;s.got[j.i]+=add
+ let add=max(0,min(space(j.i)-s.stock[j.i],j.amount??(yields[j.i]+(s.bronze&&[1,2].includes(j.i)?2+s.axes:0))))
+ if(j.role)s.haul[j.role-4]+=add;s.stock[j.i]+=add
+ if(j.i>=4)s.made[j.i-4]+=add;else s.got[j.i]+=add
  delete s.carry[p.n];delete s.tasks[p.n];p.job=null;p.rest=1;stocks()
  if(!mode&&j.manual)tip(people[p.n]+' is terug · +'+add+' '+resources[j.i].toLowerCase(),advice())
  if(picked===j.source)picked=null
  save();return
  }
- if(!j.harvest)j.harvest=j.role===5?6:j.role?4:2
+ if(!j.harvest)j.harvest=j.i>=4?(s.iron?4:6):j.role===5?6:j.role?4:2
  j.harvest-=dt*(s.life.health<50?.65:1)*(s.roles[p.n]===j.i?1.5:1)
  if(j.harvest>0)return
+ if(j.i>=4)s.carry[p.n].back=true
  if(j.role)s.carry[p.n]={role:j.role,amount:j.amount}
  if(j.role===4)s.wild[j.target.n]=s.life.age+90
  if(j.role===6)s.crops[keyOf(j.source)]=null
@@ -696,26 +1220,26 @@ function workStep(p,dt){
  return
  }
  if(!p.phase){p.to=j.path.shift();p.dir=Math.sign(p.to.u-p.from.u)}
- p.phase=min(1,p.phase+dt*(building(p.to)==='path'?2.3:1.2))
+ p.phase=min(1,p.phase+dt*(building(p.to)==='avenue'?4.2:building(p.to)==='pave'?3.4:road(building(p.to))?2.3:1.2))
  let q=p.phase;p.u=p.from.u+(p.to.u-p.from.u)*q;p.v=p.from.v+(p.to.v-p.from.v)*q
  if(q>=1){p.phase=0;p.from=p.to}
 }
-function objectives(){return [['Verzamel alle vier de grondstoffen',s.got.every(v=>v>0)],['Bouw twee hutten voor de stam',beds()>=5],['Leg drie vakken zandpad aan',count('path')>=3],['Bouw een opslagplaats',count('store')>0],['Verwelkom een zesde stamlid',s.roles.length>=6],['Jaag, vis en oogst met drie beroepen',s.haul.every(n=>n>0)],['Ontwikkel het droogrek',s.tech[3]]]}
+function objectives(){return [['Verzamel alle vier de grondstoffen',s.got.every(v=>v>0)],['Bouw twee hutten voor de stam',beds()>=5],['Leg drie vakken zandpad aan',count('path')+count('pave')>=3],['Bouw een opslagplaats',count('store')>0],['Verwelkom een zesde stamlid',s.roles.length>=6],['Jaag, vis en oogst met drie beroepen',s.haul.every(n=>n>0)],['Ontwikkel het droogrek',s.tech[3]],['Tem twee herten in één weide',gates()[2][1]],['Bouw een smeltoven en smelt brons',s.bronze],['Bouw een langhuis',count('long')>0],['Bouw de koper- en tinmijn',count('tin')>0&&count('copper')>0],['Laat de smelter brons gieten',s.made[2]>0],['Maak bronzen werktuigen',s.made[3]>0],['Voltooi een handelsreis',s.deals>0],['Bouw een wachttoren',count('tower')>0],['Ontwikkel een woonwijk tot niveau 2',milestones()[1][1]],['Start de ijzertijd via het tijdperk',s.iron],['Smeed ijzer',s.made[5]>0],['Bereid de oudheid voor',s.classic||goals16().every(x=>x[1])],['Sluit een badhuis aan',Object.keys(s.build).some(i=>s.build[i]==='bath'&&supplied(i))],['Ontwikkel een winkelgalerij',Object.values(s.retail).some(z=>z.lv===2)],['Laat een woonblok ontstaan',Object.values(s.zones).some(z=>z.lv===4)]]}
 function advice(){return objectives().find(v=>!v[1])?.[0]||'Alle kampdoelen behaald!'}
 function missions(){
  panel('Kampdoelen',objectives().map(([n,b])=>'<div class=item>'+(b?'✓ ':'○ ')+n+'</div>').join('')+'<p>Tik op de voorraadbalk om iemand één keer te laten verzamelen. Halverwege het werk zie je een grondstof boven het stamlid. Zandpaden versnellen het lopen.</p><small>De stam eet en drinkt elke 30 spelseconden. Bronnen raken niet uitgeput. Tik op Stam voor beroepen.</small><button class="wide primary" onclick="buildPanel()">Bouwen</button>')
 }
 function buildPanel(){
- panel('Nederzetting','<button class="wide primary" onclick="research()">Uitvindingen ›</button><small>'+beds()+' slaapplaatsen · opslag tot '+limit()+' per soort</small>'+Object.keys(labels).map((k,i)=>'<button class="wide recipe" id="r'+k+'" onclick="choose(&quot;'+k+'&quot;)"><canvas width="126" height="106"></canvas><span><b>'+labels[k]+'</b><small>'+['3 slaapplaatsen','Sneller lopen · per vak','+40 per soort en inleverpunt',s.tech[2]?'1 water · groeit in 40 s · vereist boer':'Ontwikkel de graafstok','De helft van het materiaal terug'][i]+'</small>'+(i<4?costs[k][0]+' hout'+(costs[k][1]?' · '+costs[k][1]+' steen':''):'')+'</span><em>›</em></button>').join('')+'<button class=wide onclick="missions()">Kampdoelen · '+objectives().filter(v=>v[1]).length+' / 7</button>')
+ panel('Nederzetting',(s.classic?'<div class=sub><button onclick="council()">Stad</button><button onclick="document.getElementById(&quot;ravenue&quot;).scrollIntoView()">Oudheid ↓</button><button onclick="choose(&quot;remove&quot;)">Slopen</button></div>':'')+(s.bronze?'<div class=sub><button onclick="metal()">Ambacht</button><button onclick="market()">Markt</button></div>':'')+'<button class=wide onclick="agesPanel()">Seizoenen · verdediging · tijdperken ›</button><button class="wide primary" onclick="research()">Uitvindingen ›</button><small>'+beds()+' slaapplaatsen · opslag tot '+limit()+' per soort</small>'+Object.keys(labels).map((k,i)=>'<button class="wide recipe" id="r'+k+'" onclick="choose(&quot;'+k+'&quot;)"><canvas width="126" height="106"></canvas><span><b>'+labels[k]+'</b><small>'+['3 slaapplaatsen','Sneller lopen · per vak','+40 per soort en inleverpunt',s.tech[2]?'40 s · winter 80 s · vereist boer':'Ontwikkel de graafstok','Tik na de bouw om herten te temmen','Nodig voor de bronstijd',s.bronze?'6 slaapplaatsen':'Vanaf de bronstijd','Mijnwerker · 4 koper','Mijnwerker · 2 tin','Ambachtsman · werktuigen','Ruil met vier buurdorpen','Sneller · ook over zandpad','Tik op rivier · prijs per vak','Handel circa 35% sneller','Groeit naast wegen · 3–12 bedden','Beschermt hout en voedsel','Ertsdelver · 4 erts','IJzersmid · 2 ijzer','8 bedden','Sleep om een muur te bouwen','Doorgang · ook over een weg','Sneller lopen · niveau 4','Sleep vanaf de oever','Water nodig · gezondheid','Plein · geluk en handel','Geluk · bereik 5 vakken','Blauw · winkels groeien vanzelf','De helft van het materiaal terug'][i]+'</small>'+(i<27?costs[k][0]+' hout'+(costs[k][1]?' · '+costs[k][1]+' steen':''):'')+'</span><em>›</em></button>').join('')+'<button class=wide onclick="missions()">Kampdoelen · '+objectives().filter(v=>v[1]).length+' / 22</button>')
  for(let k in labels){let c=$('r'+k).querySelector('canvas').getContext('2d');c.translate(63,73);c.scale(2,2)
  if(k==='path'){line(c,'#986d3c',14,-25,2,-4,-10,22,3);line(c,'#e3bd78',11,-25,2,-4,-10,22,3)}
  else if(k==='remove'){line(c,'#bb8254',5,-11,8,7,-24);poly(c,'#b8cbca',-7,-27,13,-24,18,-15,-9,-18)}
  else structure(c,k,.8)}
 }
-function choose(k){if(k==='field'&&!s.tech[2])return research()
+function choose(k){if(classical.includes(k)&&!s.classic)return s.iron?treasury():agesPanel();if(ironBuildings.includes(k)&&!s.iron)return village();if(['pave','bridge','zone','tower','stable','long','copper','tin','shop','market'].includes(k)&&!s.bronze)return agesPanel();if(k==='field'&&!s.tech[2])return research()
  sheet.close();mode=k;follow=-1;picked=null;plan=[];prior=[]
  $('construction').hidden=false;document.querySelector('footer').hidden=true;document.querySelector('aside').hidden=true
- tip(labels[k],k==='path'?'Sleep je pad. Twee vingers om te schuiven.':'Tik op een vak. Wijzig de plek of bevestig.')
+ tip(labels[k],k==='aqua'?'Sleep vanaf een turkoois vak. Wegen mogen eronder.':k==='bridge'?'Tik op de rivier voor een complete brug.':road(k)?'Sleep je pad. Twee vingers om te schuiven.':'Tik op een vak. Wijzig de plek of bevestig.')
  review()
 }
 function cancelBuild(){
@@ -731,9 +1255,10 @@ function tileAt(x,y){
 function preview(x,y){
  let a=tileAt(x,y);plan=[]
  if(a&&startTile){
- let {x:i,y:j}=mode==='path'?startTile:a
+ if(mode==='bridge'||mode==='remove'&&building(a)==='bridge'){plan=span(a);review();return}
+ let {x:i,y:j}=((road(mode)&&mode!=="gate")||mode==='wall'||mode==='aqua')?startTile:a
  for(;;){
- let b=tiles[idx(i,j)];if(mode!=='path'||building(b)!=='path')plan.push(b)
+ let b=tiles[idx(i,j)];if(mode==='aqua'?!s.aqua[keyOf(b)]:(!road(mode)&&mode!=='wall')||building(b)!==mode)plan.push(b)
  if(i===a.x&&j===a.y)break
  if(i!==a.x)i+=Math.sign(a.x-i);else j+=Math.sign(a.y-j)
  }
@@ -745,21 +1270,33 @@ function review(){
  issue=''
  let text='Kies een plek',n=plan.length,w=costs[mode][0]*n,r=costs[mode][1]*n
  if(mode==='remove'&&n){
- let k=building(plan[0])
+ let k=s.aqua[keyOf(plan[0])]?'aqua':building(plan[0])
  if(!k)issue='Hier staat niets'
+ else if(k==='bridge'&&(s.trip||members().some(p=>plan.includes(p.to)||plan.includes(p.from)||p.job?.path.some(b=>plan.includes(b)))))issue='Brug in gebruik'
+ else if(k==='bridge'&&cutsOff())issue='Houd de overkant bereikbaar'
+ else if(k==='market'&&s.trip)issue='Wacht tot de kar terug is'
+ else if(members().some(p=>p.job?.station===keyOf(plan[0])&&!p.job.back))issue='Werk in uitvoering'
+ else if(k==='pen'&&s.pens[keyOf(plan[0])].n)issue='Tik eerst op de weide en laat de herten vrij'
  else if(k==='field'&&members().some(p=>p.job?.target===plan[0]&&!p.job.back))issue='Oogst bezig'
- else if(k==='store'&&s.stock.some(q=>q>limit()-40))issue='Gebruik eerst de extra voorraad'
+ else if(k==='store'&&s.stock.some((q,i)=>q+(i>=4?reserved(i):0)>limit()-40))issue='Gebruik eerst de extra voorraad'
  else text=labels[k]+' slopen?'
  }else if(n){
  for(let a of plan){
+ if(mode==='bridge'){
+ if(!a.wet||n>3||a.x<0||building(a)){issue='Tik op een vrij stuk rivier';break}
+ if(!plan.some(b=>neighbors(b).some(c=>!c.wet&&reachable.has(c)))){issue='Geen bereikbare oever';break}
+ continue}
  if(a.wet){issue='Hier is water';break}
  if(!a.x&&!a.y){issue='Houd het vuur vrij';break}
- if(building(a)){issue='Vak bezet';break}
+ if(mode==='aqua'&&road(building(a))&&!a.wet)continue
+ if(mode==='avenue'&&['path','pave'].includes(building(a)))continue
+ if(s.aqua[keyOf(a)]&&!road(mode)){issue='Hier loopt een aquaduct';break}
+ if(building(a)&&!(mode==='gate'&&['wall','pave','path'].includes(building(a)))&&!(mode==='pave'&&building(a)==='path')){issue='Vak bezet';break}
  if(a.obj||a.type==='Berg'||!reachable.has(a)){issue='Kies vlakke, bereikbare grond';break}
- if(berryTiles.includes(a)&&mode!=='path'){issue='Hier groeien bessen';break}
+ if(berryTiles.includes(a)&&!road(mode)){issue='Hier groeien bessen';break}
  }
  if(!issue&&(w>s.stock[1]||r>s.stock[2]))issue='Nodig: '+w+' hout · '+r+' steen'
- text=w+' hout'+(r?' · '+r+' steen':'')+(mode==='path'?' · '+n+' vakken':'')
+ text=w+' hout'+(r?' · '+r+' steen':'')+(road(mode)?' · '+n+' vakken':'')
  }
  $('proposal').textContent=issue||text;$('accept').hidden=!n||!!issue;dirty=true
 }
@@ -770,31 +1307,35 @@ function construct(){
  for(let a of plan){
  let id=keyOf(a)
  if(mode==='remove'){
- let k=building(a);delete s.build[id];delete s.crops[id]
+ if(s.aqua[id]){title=labels.aqua;delete s.aqua[id];s.stock[2]=min(limit(),s.stock[2]+1);continue}
+ let k=building(a);delete s.retail[id];delete s.build[id];delete s.zones[id];delete s.crops[id];delete s.pens[id]
  for(let i=0;i<2;i++)s.stock[i+1]=min(limit(),s.stock[i+1]+floor(costs[k][i]/2))
  }else{
- s.build[id]=mode;if(mode==='field')s.crops[id]=null
- if(mode!=='path')for(let p of chars)if(p.to===a&&!p.job){
+ if(mode==='aqua'){s.aqua[id]=true;s.stock[2]-=2;continue}
+ if(mode==='trade')s.retail[id]={lv:0,time:0}
+ s.build[id]=mode;if(mode==='zone')s.zones[id]={lv:0,time:0};if(mode==='pen')s.pens[id]={n:0,time:0};if(mode==='field')s.crops[id]=null
+ if(!road(mode))for(let p of chars)if(p.to===a&&!p.job){
  let q=neighbors(a).find(b=>!b.wet&&!b.obj&&!solid(b)&&(b.x||b.y)&&!chars.some(o=>o.to===b))
  if(q){p.from=p.to=q;p.u=q.u;p.v=q.v;p.phase=0}
  }
  s.stock[1]-=costs[mode][0];s.stock[2]-=costs[mode][1]
  }
  }
- let end=mode==='remove'?' · verwijderd':' · klaar'
- cancelBuild();tip(title+end,advice());stocks();save()
+ if(mode==='bridge'||mode==='remove'&&plan[0].wet)connect()
+ network();let end=mode==='remove'?' · verwijderd':' · klaar'
+ let hint=mode==='aqua'?(plan.some(a=>flowing.has(keyOf(a)))?'Water stroomt · bereik 2 vakken':'Nog droog · verbind met een turkoois oevervak'):mode==='zone'?'Leg een weg naast de wijk. Tik op groen voor de groei.':mode==='tower'?'Tik op de toren voor de volgende inval.':mode==='pen'?'Tik op de weide om twee herten te temmen.':mode==='forge'?'Tik op de oven voor de bronstijd.':advice();cancelBuild();tip(title+end,hint);stocks();save()
 }
 function diamond(a,col,edge){poly(g,col,a.u,a.v-15,a.u+30,a.v,a.u,a.v+15,a.u-30,a.v);g.lineWidth=1;g.strokeStyle=edge;g.stroke()}
 function drawPath(c,a){
  let links=neighbors(a).filter(b=>building(b)||(!b.x&&!b.y))
  c.lineCap='round'
- for(let [w,color] of [[13,'#ad824b'],[10,'#e3bb75']]){
+ for(let [w,color] of (building(a)==='avenue'?[[19,'#9b7955'],[15,'#f9e3b2']]:building(a)==='pave'?[[17,'#655f57'],[13,'#ccc6b5']]:[[13,'#ad824b'],[10,'#e3bb75']])){
  dot(c,a.u,a.v,w*.76,w*.45,color)
  for(let b of links)line(c,color,w,a.u,a.v,(a.u+b.u)/2,(a.v+b.v)/2)
  }
  for(let j=0;j<4;j++)dot(c,a.u+sin(j*4)*6,a.v+cos(j*3)*2,1,.6,'#a97a4e')
 }
-function structure(c,k,b,id){if(k==='field')return field(c,id)
+function structure(c,k,b,id){if(classical.includes(k))return classicalArt(c,k,id);if(ironBuildings.includes(k))return masonry(c,k,id);if(['tower','stable','zone','bridge','pave'].includes(k))return townArt(c,k,id);if(['copper','tin','shop','market'].includes(k))return tradeArt(c,k);if(['forge','pen','long'].includes(k))return farmArt(c,k,id);if(k==='field')return field(c,id)
  dot(c,4,3,23,9,'#29282250')
  if(k==='hut'){
  dot(c,0,1,20,9,'#593e2c')
