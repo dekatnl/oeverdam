@@ -2,22 +2,23 @@
 <style>
 *{box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}body{margin:0;background:#58b9ce;font:14px system-ui;color:#12383b}html,body{overflow:hidden;overscroll-behavior:none;height:100%}canvas{position:fixed;inset:0;touch-action:none;-webkit-touch-callout:none}button:disabled{opacity:.42}#bubble{position:fixed;pointer-events:none;transform:translate(-50%,-100%);background:#103638;color:white;border:2px solid #ffda79;padding:7px 12px;border-radius:12px;font-weight:700;white-space:nowrap}header,footer,aside,dialog{background:#12373bee;color:white;border:1px solid #ffffff40;border-radius:22px;padding:10px;box-shadow:0 6px 20px #163c4444}header,footer{position:fixed;left:50%;transform:translateX(-50%);width:min(96%,480px)}header{top:calc(env(safe-area-inset-top) + 8px)}footer{bottom:calc(env(safe-area-inset-bottom) + 8px)}div,nav{display:flex;align-items:center;justify-content:space-between;gap:4px}button{border:none;background:#ffffff16;color:inherit;border-radius:13px;font:bold 14px system-ui;min-height:44px;min-width:44px}button:active{transform:scale(.94)}b{font-size:18px}small{display:block;color:#a6e2d5;font-size:12px}section{padding:5px}nav button{flex:1;font-size:11px;padding:6px 0}i{display:block;font:23px system-ui}.on,#yes,dialog button{background:#ffda79;color:#183d39}.on small{color:inherit}aside{position:fixed;right:9px;bottom:calc(168px + env(safe-area-inset-bottom));display:grid;padding:4px;gap:3px}#msg{padding:4px;font-size:13px;flex:1}dialog{width:min(90%,375px);line-height:1.55;background:#12373b;padding:22px}dialog::backdrop{background:#12373b77}dialog button{width:100%;margin-top:8px}#reset{background:#ffffff18;color:white}#bar{margin-bottom:7px}#yes{padding:0 12px}
 [hidden]{display:none!important}header,footer,aside{background:linear-gradient(145deg,#153f43fa,#092f37fa)}#yes{background:#83f0bd;font-size:15px;min-width:120px}#bar{min-height:48px}#msg{line-height:1.28}#abort{font-size:20px}nav button{border:1px solid #ffffff17;font-size:12px}nav button.on{box-shadow:inset 0 -3px #d39138}#stats{border-top:1px solid #ffffff25;margin-top:3px}#stats strong{font-size:16px}aside button{font-size:19px}#bubble{font-size:13px}body{background:linear-gradient(#57baca,#2e99b9)}@media(max-width:365px){nav{gap:2px}footer{padding:7px}nav button{font-size:11px}#msg{font-size:12px}#yes{min-width:105px;padding:0 6px}}
-dialog{max-height:80dvh;overflow:auto;touch-action:pan-y}dialog *{touch-action:pan-y}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}nav button{padding:3px 1px;line-height:18px}nav i{display:inline;font-size:16px;margin-right:3px}nav small{display:inline;margin-left:3px;font-size:11px}nav .zone{background:var(--tone);color:#082e33;font-weight:800;position:relative;padding:4px 1px 9px}nav .zone small{display:block;color:inherit;line-height:14px}nav .zone.on{outline:2px solid white;outline-offset:-2px;box-shadow:inset 0 0 0 4px #143f42}nav .zone em{position:absolute;height:4px;bottom:5px;left:12%;width:76%;border-radius:8px;background:#082e3338}nav .zone em.active{background:#12373b}aside{bottom:calc(196px + env(safe-area-inset-bottom))}#bar{margin-bottom:4px}#msg{font-size:12px}#layers{font-size:12px}#tools button[data-t="7"]{color:#fff;background:#a06039}#tools button[data-t="7"] em.active{background:white}@media(max-width:370px){nav i{display:none}nav button{font-size:11px}#stats strong{font-size:14px}}#nets{font-size:12px;background:#a5edd4;color:#12383b}#nets.warn{background:#ff9979}#nets.on{background:#ffdb78}#panel{padding:16px;max-height:85dvh;font-size:13px}#panel p{margin:9px 0}#rows{padding:0}#rows button{padding:9px 11px;text-align:left;background:#ffffff0e;color:white;border:1px solid #ffffff1a}#rows button.active{border-color:#7fe4c3;background:#255655}#rows strong{font-size:15px}#rows small{font-weight:500;line-height:1.55}#rows span{float:right}#rows progress{width:100%;height:7px;display:block;margin:6px 0}#rows .add{margin:5px 0 0;background:#ffda79;color:#12383b;font-size:13px;text-align:center;padding:5px}#rows article{display:grid;grid-template-columns:1fr 94px;gap:6px}#rows article button{margin:4px 0}#summary button{margin:0;width:44px;min-height:44px}#panel #heat{background:#8dedc7}#panel small{line-height:1.4}#panel::backdrop{background:#0b2836a8}aside{gap:4px}aside button{min-height:44px}#panel{overscroll-behavior:contain}@media(max-height:710px){aside{grid-template-columns:44px 44px}#layers{grid-column:span 2}}#cityBtn{background:#ffdb78;color:#143d40;font-size:13px}#city{font-size:13px;padding:15px}#cityBody{padding:0}#cityBody button{margin:0;width:44px}#cityBody div{margin-top:7px}#cityBody .offer{background:#ffffff10;border-radius:12px;padding:8px 10px}#cityBody .offer button{width:93px;font-size:13px}#cityBody strong{font-size:15px}#city p{line-height:1.35}#cityBody small{font-weight:500}#cityBody .summary{background:#92edce;color:#103c43;padding:9px;border-radius:12px;margin:10px 0;font-weight:650} @media(max-height:745px){aside{grid-template-columns:44px 44px}#layers{grid-column:auto}}</style>
-<canvas id=c></canvas><canvas id=traffic style="pointer-events:none"></canvas><output id=bubble hidden></output><header><div><button onclick="help()">☰</button><section style="flex:1"><b>Oeverdam</b><small id=stage></small></section><button id=speed onclick="rate=(rate+1)%3;speed.textContent=['Ⅱ','1×','3×'][rate]">1×</button></div><div id=stats></div></header>
-<dialog id=panel><div><b>Voorzieningen</b><button style="width:44px;margin:0" onclick="panel.close()">×</button></div><p id=summary></p><section id=rows></section>
+dialog{max-height:80dvh;overflow:auto;touch-action:pan-y}dialog *{touch-action:pan-y}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}nav button{padding:3px 1px;line-height:18px}nav i{display:inline;font-size:16px;margin-right:3px}nav small{display:inline;margin-left:3px;font-size:11px}nav .zone{background:var(--tone);color:#082e33;font-weight:800;position:relative;padding:4px 1px 9px}nav .zone small{display:block;color:inherit;line-height:14px}nav .zone.on{outline:2px solid white;outline-offset:-2px;box-shadow:inset 0 0 0 4px #143f42}nav .zone em{position:absolute;height:4px;bottom:5px;left:12%;width:76%;border-radius:8px;background:#082e3338}nav .zone em.active{background:#12373b}aside{bottom:calc(196px + env(safe-area-inset-bottom))}#bar{margin-bottom:4px}#msg{font-size:12px}#layers{font-size:12px}#tools button[data-t="7"]{color:#fff;background:#a06039}#tools button[data-t="7"] em.active{background:white}@media(max-width:370px){nav i{display:none}nav button{font-size:11px}#stats strong{font-size:14px}}#nets{font-size:12px;background:#a5edd4;color:#12383b}#nets.warn{background:#ff9979}#nets.on{background:#ffdb78}#panel{padding:16px;max-height:85dvh;font-size:13px}#panel p{margin:9px 0}#rows{padding:0}#rows button{padding:9px 11px;text-align:left;background:#ffffff0e;color:white;border:1px solid #ffffff1a}#rows button.active{border-color:#7fe4c3;background:#255655}#rows strong{font-size:15px}#rows small{font-weight:500;line-height:1.55}#rows span{float:right}#rows progress{width:100%;height:7px;display:block;margin:6px 0}#rows .add{margin:5px 0 0;background:#ffda79;color:#12383b;font-size:13px;text-align:center;padding:5px}#rows article{display:grid;grid-template-columns:1fr 94px;gap:6px}#rows article button{margin:4px 0}#summary button{margin:0;width:44px;min-height:44px}#panel #heat{background:#8dedc7}#panel small{line-height:1.4}#panel::backdrop{background:#0b2836a8}aside{gap:4px}aside button{min-height:44px}#panel{overscroll-behavior:contain}@media(max-height:710px){aside{grid-template-columns:44px 44px}#layers{grid-column:span 2}}#cityBtn{background:#ffdb78;color:#143d40;font-size:13px}#city{font-size:13px;padding:15px}#cityBody{padding:0}#cityBody button{margin:0;width:44px}#cityBody div{margin-top:7px}#cityBody .offer{background:#ffffff10;border-radius:12px;padding:8px 10px}#cityBody .offer button{width:93px;font-size:13px}#cityBody strong{font-size:15px}#city p{line-height:1.35}#cityBody small{font-weight:500}#cityBody .summary{background:#92edce;color:#103c43;padding:9px;border-radius:12px;margin:10px 0;font-weight:650} @media(max-height:745px){aside{grid-template-columns:44px 44px}#layers{grid-column:auto}}#stats{display:flex;width:100%;justify-content:space-between;text-align:left;background:#ffffff0b;padding:0 6px}#stats small{font-weight:500}#weatherBtn{color:#ffdc91;min-width:84px;font-size:12px;margin-right:3px}#weatherBtn small{font-size:11px}#bank,#climate{width:min(94%,410px);padding:16px;background:linear-gradient(150deg,#1d4b51,#092831)}.close{width:44px;margin:0}#bank nav{grid-template-columns:repeat(3,1fr);margin:12px 0}#bank nav button{margin:0;font-size:13px;background:#ffffff17;color:white}#bank nav .sel{background:#96e8cc;color:#163334}.entry{padding:7px 0;border-bottom:1px solid #ffffff20;font-size:13px}.entry strong{white-space:nowrap}#statement .entry button{margin:0;width:44px}#statement p,#climate p{font-size:13px}#statement .total{background:#ffffff12;padding:10px;border-radius:12px;font-weight:bold}#statement .trade{padding:10px;border-radius:14px;background:#ffffff0d;margin:9px 0}#statement button.alt,#climate button.alt{background:#ffffff15;color:white}#statement small{line-height:1.55}#bank h3,#climate h3{margin:10px 0 3px}#bank .minus{color:#ffb19a}.plus{color:#9ef2c0}@media(max-width:365px){#weatherBtn{min-width:65px;font-size:11px}header b{font-size:15px}#stage{font-size:10px}header{padding:6px}}#metro{padding:15px;width:min(94%,415px);font-size:13px}#visit{background:linear-gradient(125deg,#215a63,#18454e);margin:10px 0;padding:12px;border-radius:14px}#visit strong{font-size:18px;color:#ffdc81}#choices{grid-template-columns:1fr 1fr}#choices button{margin:0;background:#ffffff16;color:white}#choices .sel{background:#96e8cc;color:#133436}#plans{padding:0}#plans article{border-bottom:1px solid #ffffff22;padding:10px 0;display:flex;align-items:center;gap:8px}#plans article section{flex:1;padding:0}#plans button{width:88px;margin:0}#plans strong{font-size:14px}#plans small{line-height:1.45}#plans canvas{position:static;width:51px;height:68px;pointer-events:none}#plans p{margin:8px 0}#plans i{font:inherit;color:#ffde85}#plans .district{border-left:4px solid;padding-left:9px;margin:12px 0}</style>
+<canvas id=c></canvas><canvas id=traffic style="pointer-events:none"></canvas><output id=bubble hidden></output><header><div><button onclick="help()">☰</button><section style="flex:1"><b>Oeverdam</b><small id=stage></small></section><button id=weatherBtn onclick="climate.showModal();forecast()"></button><button id=speed onclick="rate=(rate+1)%3;speed.textContent=['Ⅱ','1×','3×'][rate]">1×</button></div><button id=stats onclick="treasury()"></button></header>
+<dialog id=bank><div><b>Gemeentekas</b><button class=close onclick="bank.close()">×</button></div><nav id=tabs></nav><section id=statement></section></dialog>
+<dialog id=climate><div><b>Weer & veiligheid</b><button class=close onclick="climate.close()">×</button></div><section id=conditions></section></dialog><dialog id=panel><div><b>Voorzieningen</b><button style="width:44px;margin:0" onclick="panel.close()">×</button></div><p id=summary></p><section id=rows></section>
 <button id=heat onclick="panel.close();selectTool(5);view=chosen;draw()">Toon op kaart</button>
 <p>Elke dienst start met 6 eenheden per wegennet. Bouw naast een weg. Bij een tekort stopt nieuwbouw op dat net en daalt het aantal woonplekken en banen naar verhouding, tot minimaal de helft.</p><small>Geel op de kaart betekent bijna vol. Rood betekent tekort. Tik met Hand op een weg of gebouw voor het bijbehorende net.</small></dialog>
-<dialog id=city><div><b>Stad & vervoer</b><button style="width:44px;margin:0" onclick="city.close()">×</button></div><section id=cityBody></section><p>Leg twee haltes naast verschillende wegvakken van één net. Bussen volgen de kortste route tussen opeenvolgende haltes. Elke lijn verlaagt de drukte met 25 procentpunten.</p><small>Drukte boven 65% remt de groei. Criminaliteit en brandschade kosten geld. Zorg versnelt de groei en onderwijs verhoogt de opbrengst van banen. Elke dienst bedient het hele aangesloten net.</small></dialog><aside><button id=cityBtn onclick="cityMenu()">Stad</button><button id=nets onclick="openNet()">Netten</button><button id=layers onclick="overlay=view<0&&!overlay;view=-1;draw()">Lagen</button><button onclick="zoom(1.25)">＋</button><button onclick="zoom(.8)">−</button><button onclick="X=Y=0;draw()">◎</button></aside>
+<dialog id=metro><div><b>Metropool</b><button class=close onclick="metro.close()">×</button></div><section id=visit></section><nav id=choices><button onclick="projects(0)">Projecten</button><button onclick="projects(1)">Districten</button></nav><section id=plans></section></dialog><dialog id=city><div><b>Stad & vervoer</b><button style="width:44px;margin:0" onclick="city.close()">×</button></div><button onclick="city.close();projects()">Metropool & toerisme ›</button><section id=cityBody></section><p>Leg twee haltes naast verschillende wegvakken van één net. Bussen volgen de kortste route tussen opeenvolgende haltes. Elke lijn verlaagt de drukte met 25 procentpunten.</p><small>Drukte boven 65% remt de groei. Criminaliteit en brandschade kosten geld. Zorg versnelt de groei en onderwijs verhoogt de opbrengst van banen. Elke dienst bedient het hele aangesloten net.</small></dialog><aside><button id=cityBtn onclick="cityMenu()">Stad</button><button id=nets onclick="openNet()">Netten</button><button id=layers onclick="overlay=view<0&&!overlay;view=-1;draw()">Lagen</button><button onclick="zoom(1.25)">＋</button><button onclick="zoom(.8)">−</button><button onclick="X=Y=0;draw()">◎</button></aside>
 <footer><div id=bar><span id=msg></span><button id=undoBtn onclick="reverseBuild()">↶ Herstel</button><button id=abort aria-label="Annuleren" onclick="selectTool(5)">×</button><button id=yes onclick="build()">Sloop</button></div><nav id=tools></nav></footer>
-<dialog id=info><b>Oeverdam · 0.6</b><p>Leg een weg aan. Kies een kleur en sleep een rechthoek naast de weg. Tik op Akkoord. Water en bezette vakken worden overgeslagen.</p>
+<dialog id=info><b>Oeverdam · 0.9</b><p>Ga naar Stad → Metropool voor projecten, toerisme en de voorwaarden voor hogere gebouwen.</p><p>Tik op de geldbalk voor de begroting, belastingen, handel en leningen. Tik op het weer voor de voorspelling, rampen en herstel. Tijdens het bouwen wordt de kaart automatisch lichter.</p><p>Leg een weg aan. Kies een kleur en sleep een rechthoek naast de weg. Tik op Akkoord. Water en bezette vakken worden overgeslagen.</p>
 <p>Open <strong>Netten</strong> om voorzieningen naast de weg te bouwen. Elke losse groep wegen start met 6 eenheden per dienst. Leidingen en kabels lopen automatisch onder de straat. Verbind wegen om installaties te delen. De basis blijft 6 per dienst na samenvoegen.</p><p>Per maand kan per kleur één gebouw ontstaan. Een vol balkje betekent vraag. Een weg bedient maximaal drie vakken diep via dezelfde kleur. Een uitroepteken betekent dat de weg ontbreekt.</p>
 <p>🟩 Wonen · 8 plekken. Vanaf 100 inwoners kunnen huizen bij een park bij voldoende vraag flats worden met 24 plekken. Een park binnen twee vakken geeft nog 4 extra plekken.</p>
 <p>🟦 Winkels · 8 banen, vanaf 4 inwoners.<br>🟨 Industrie · 16 banen, vanaf 2 inwoners bij behoefte aan werk.<br>🟫 Landbouw · 5 banen en €3 per maand.</p>
 <p>Zonder werk komen maximaal 4 pioniers. Tik met Hand op een vak voor details. Met de lagenknop zie je alle kleuren. Sloop verwijdert ook de zone.</p><small id=report></small><button onclick="info.close()">Verder bouwen</button><button id=reset onclick="if(confirm('Oeverdam wissen en opnieuw beginnen?')){s=fresh();view=-1;overlay=false;focused=null;historyOps=[];clearMark();X=Y=0;info.close();save();selectTool(5)}">Opnieuw beginnen</button></dialog>
 <script>
-const g=c.getContext('2d'),names=['Sloop','Weg','Wonen','Winkels','Park','Hand','Industrie','Landbouw','Windmolen','Watertoren','Zuivering','Milieustraat','Bushalte','Politie','Brandweer','Ziekenhuis','School'],cost=[0,20,12,16,65,0,20,8,180,145,135,110,60,220,240,330,190],key='oeverdam01',fresh=()=>({a:{},dev:{},cash:1300,p:0,m:0,level:0})
+const g=c.getContext('2d'),names=['Sloop','Weg','Wonen','Winkels','Park','Hand','Industrie','Landbouw','Windmolen','Watertoren','Zuivering','Milieustraat','Bushalte','Politie','Brandweer','Ziekenhuis','School','Haven','Vliegveld','Klokkentoren','Stadsmuseum','Grand Hotel'],cost=[0,20,12,16,65,0,20,8,180,145,135,110,60,220,240,330,190,650,1800,300,800,550],key='oeverdam01',fresh=()=>({a:{},dev:{},cash:1300,p:0,m:0,level:0,tax:10,biz:10,loan:0,stock:[0,0],auto:[true,true],weather:0,next:1,damage:{},risky:true,light:true,log:[],reserve:false})
 let s=fresh(),X=0,Y=0,z=1.28,tool=5,path=[],rate=1,W,H,cap,jobs,net,warning=''
-try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
+try{s={...fresh(),...JSON.parse(localStorage.getItem(key))}}catch{}
 const colors={2:'#4bdd87',3:'#56baff',6:'#ffcf45',7:'#bf8050'},zones=[2,3,6,7],zone=t=>zones.includes(t)
 if(!s.dev){s.dev={};for(let k in s.a)if(zone(s.a[k]))s.dev[k]=s.a[k]==2&&s.level>=2?2:1}
 let access=new Set(),demand={},counts={},overlay=false
@@ -27,7 +28,7 @@ function adj(k){return [1,-1,100,-100].filter(d=>s.a[k+d]==1)}
 function bridge(k){let y=Math.round(k/100);return water(k-100*y,y)}
 function price(k,t){return t===1&&bridge(k)?80:cost[t]||0}
 function total(){return path.reduce((v,k)=>v+price(k,tool),0)}
-const service=['Stroom','Drinkwater','Riolering','Afval'],size=[28,26,24,20],fee=[5,4,4,3,2,7,8,11,6],loads={2:[2,2,2,1],3:[3,1,1,2],6:[5,3,3,4],7:[1,4,1,1]},steps=[1,-1,100,-100]
+const service=['Stroom','Drinkwater','Riolering','Afval'],size=[28,26,24,20],fee=[5,4,4,3,2,7,8,11,6,14,35,5,12,10],loads={2:[2,2,2,1],3:[3,1,1,2],6:[5,3,3,4],7:[1,4,1,1]},steps=[1,-1,100,-100]
 let grids=[],gridAt=new Map(),view=-1,chosen=0,focused=null,selected=0
 function connected(){
  grids=[];gridAt=new Map()
@@ -55,8 +56,8 @@ function connected(){
  for(let k of pending)for(let d of steps)if(s.a[k+d]===s.a[k]&&!seen.has(k+d)){seen.add(k+d);gridAt.set(k+d,gridAt.get(k));next.push(k+d)}
  pending=next
  }
- for(let k of seen)if(s.dev[k]){
- let r=gridAt.get(k);loads[s.a[k]].forEach((n,i)=>r.used[i]+=n*(s.dev[k]===2?3:1))
+ for(let k of seen)if(s.dev[k]&&!s.damage[k]){
+ let r=gridAt.get(k);loads[s.a[k]].forEach((n,i)=>r.used[i]+=n*(tier(k)))
  }
  for(let r of grids){
  r.lack=service.map((_,i)=>i).filter(i=>r.used[i]>r.max[i])
@@ -82,13 +83,35 @@ function nearNet(k){return gridAt.get(k+adj(k)[0])}
 function nearPark(k){for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(s.a[k+i+j*100]==4)return true;return false}
 let townIndex=0,flows=[],time=0,last=0,trafficKey=''
 const tint=['#12aa96','#347ab6','#cf463e','#efefeb','#e4a449']
+const unlock=[60,200,24,100,100],density=[0,1,3,5,8],tiers={2:['Huis','Flat','Woontoren','Wolkenkrabber'],3:['Winkel','Winkelcentrum','Kantoor','Zakentoren'],6:['Fabriek','Fabriekscomplex','Technologiepark','Innovatiecampus'],7:['Akkers','Hoeve','Kassen','Agrocentrum']}
+const thresholds=[0,0,100,200,350],details=['Aan de waterkant · +45 aankomsten en exportbonus','+120 aankomsten per maand','Trekt 25 bezoekers aan','Trekt 65 bezoekers aan','60 extra slaapplaatsen']
+let facades=[],tourists=0,revenue=0,cargo=0,peak=0
+function projects(mode=0){
+ calc()
+ visit.innerHTML='<div><strong>'+tourists+' bezoekers</strong><strong>€'+revenue+'</strong></div><small>Deze maand · exportbonus €'+cargo+' · record '+peak+' inwoners</small>'
+ Array.from(choices.children).forEach((el,i)=>el.classList.toggle('sel',mode===i))
+ plans.innerHTML=mode?'<p>Bij vraag groeit per kleur één vak per maand. Nieuwe niveaus vragen vrije netcapaciteit. Hogere gebouwen gebruiken 3, 5 of 8 keer de basisvoorzieningen.</p>'+zones.map(t=>'<section class="district" style="border-color:'+colors[t]+'"><strong>'+names[t]+'</strong>'+tiers[t].map((n,i)=>'<div>'+n+'<i>'+thresholds[i+1]+' inw. · '+Object.keys(s.a).filter(k=>s.a[k]===t&&s.dev[k]===i+1).length+'×</i></div>').join('')+'</section>').join('')+'<small>Wonen vereist vanaf niveau 2 een park binnen twee vakken. Vanaf niveau 3 is een school op hetzelfde net nodig voor wonen, winkels en industrie. Voor de hoogste woontoren is ook een ziekenhuis nodig.</small>':
+ names.slice(17).map((n,i)=>'<article><canvas width="102" height="136"></canvas><section><strong>'+n+' × '+Object.values(s.a).filter(t=>t===17+i).length+'</strong><small>'+details[i]+'<br>€'+fee[i+9]+' per maand</small></section><button '+(peak<unlock[i]?'disabled':'')+' onclick="metro.close();selectTool('+(i+17)+')">'+(peak<unlock[i]?unlock[i]+' inw.':'€'+cost[i+17])+'</button></article>').join('')+'<p>Leg projecten aan langs dezelfde wegen als je winkels en attracties. Het drukste knelpunt bepaalt het aantal bezoekers per net.</p>'+grids.map(r=>'<small>Net '+(r.id+1)+' · '+r.guests+' gasten · '+r.limit+'</small>').join('')
+ plans.querySelectorAll('canvas').forEach((el,i)=>{let b=el.getContext('2d');b.translate(51,105);b.scale(1.47,1.47);landmark(i+17,b)})
+ if(!metro.open)metro.showModal();metro.scrollTop=0
+}
+function tier(k){return density[s.dev[k]]||1}
+function canRise(k,t){
+ let r=gridAt.get(k),next=s.dev[k]+1
+ if(!s.dev[k]||s.damage[k]||next>4||s.p<thresholds[next])return false
+ if(t===2&&(!nearPark(k)||next===4&&!r.builds[3]))return false
+ if(t!==7&&next>=3&&!r.builds[4])return false
+ return loads[t].every((v,i)=>r.used[i]+v*(density[next]-tier(k))<=r.max[i])
+}
 function urban(){
- for(let r of grids)Object.assign(r,{builds:[0,0,0,0,0],stops:[],lines:[],homes:0,work:0,plants:0,streets:[]})
+ tourists=revenue=cargo=0;peak=Math.max(s.p,s.peak||0)
+
+ for(let r of grids)Object.assign(r,{builds:[0,0,0,0,0],stops:[],lines:[],homes:0,work:0,plants:0,streets:[],sites:[0,0,0,0,0],shops:0})
  for(let [k,r] of gridAt){
  let t=s.a[k]
  if(t===1)r.streets.push(k)
- else if(t>=12){r.builds[t-12]++;if(t===12){let stop=k+adj(k)[0];if(!r.stops.includes(stop))r.stops.push(stop)}}
- else if(s.dev[k]){if(t===2)r.homes+=s.dev[k]===2?3:1;else r.work++;if(t===6)r.plants++}
+ else if(t>=17)r.sites[t-17]++;else if(t>=12){r.builds[t-12]++;if(t===12){let stop=k+adj(k)[0];if(!r.stops.includes(stop))r.stops.push(stop)}}
+ else if(s.dev[k]&&!s.damage[k]){if(t===2)r.homes+=tier(k);else r.work+=tier(k);if(t===3)r.shops+=tier(k);if(t===6)r.plants+=tier(k)}
  }
  for(let r of grids){
  let [bus,pol,fire,care,school]=r.builds,h=r.homes,w=r.work
@@ -99,6 +122,11 @@ function urban(){
  r.health=h?Math.min(100,Math.round(1000*care/h)):0
  r.edu=h?Math.min(100,Math.round(800*school/h)):0
  r.loss=Math.floor(r.crime*(h+w)/80)
+ let [port,air,clock,museum,hotel]=r.sites
+ let limits=[(r.homes?10:0)+port*45+air*120+r.lines.length*10,r.shops*5+clock*25+museum*65,15+r.shops*3+hotel*60]
+ r.limit=['Vervoer','Attracties','Verblijf'][limits.indexOf(Math.min(...limits))]
+ r.guests=Math.floor(Math.min(...limits)*(s.weather===3?.5:season()===1?1.2:1)*(r.busy>65?.8:1)*(r.lack.length?.5:1))
+ tourists+=r.guests;revenue+=r.guests*2;cargo+=Math.min(port*25,r.plants*4)
  r.gain=Math.floor(Math.min(h*8,w*10)*r.edu/250)
  }
 }
@@ -109,7 +137,61 @@ function cityMenu(){
 function cityPage(){
  let r=grids[townIndex],m=r?metrics(r):[]
  cityBody.innerHTML=(r?'<div><button onclick="townIndex=(townIndex+grids.length-1)%grids.length;cityPage()">‹</button>Net '+(townIndex+1)+' van '+grids.length+' · '+r.roads+' wegvakken<button onclick="townIndex=(townIndex+1)%grids.length;cityPage()">›</button></div><section class="summary">Diefstal −€'+r.loss+' · Onderwijs +€'+r.gain+' / maand</section>':'<p>Leg eerst een weg aan.</p>')+
- names.slice(12).map((n,i)=>'<div class="offer"><section><strong>'+n+' × '+(r?.builds[i]||0)+'</strong><small>'+(m[i]||'Nog geen netwerk')+'</small></section><button onclick="city.close();selectTool('+(i+12)+')">€'+cost[i+12]+'<br>€'+fee[i+4]+'/mnd</button></div>').join('')+'<small>'+(s.incident||'Nog geen brand gemeld.')+'</small>'
+ names.slice(12,17).map((n,i)=>'<div class="offer"><section><strong>'+n+' × '+(r?.builds[i]||0)+'</strong><small>'+(m[i]||'Nog geen netwerk')+'</small></section><button onclick="city.close();selectTool('+(i+12)+')">€'+cost[i+12]+'<br>€'+fee[i+4]+'/mnd</button></div>').join('')+'<small>'+(s.incident||'Nog geen brand gemeld.')+'</small>'
+}
+const seasons=['Lente','Zomer','Herfst','Winter'],weatherNames=['Helder','Bewolkt','Regen','Storm','Sneeuw','Hittegolf'],symbols=['☀','☁','☂','ϟ','❄','☀'],goods=['Oogst','Goederen']
+const season=()=>Math.floor(s.m/3)%4
+let book={},output=[],prices=[],tab=0,lights=[]
+function future(m){
+ let pool=[[0,0,1,1,2,2,3],[0,0,0,1,2,5,5],[1,1,2,2,2,3,0],[4,4,4,1,0,3]][Math.floor(m/3)%4]
+ return pool[Math.floor(Math.random()*pool.length)]
+}
+function account(expense){
+ output=[counts[7]*(s.weather===5?1:[2,3,4,1][season()]),counts[6]*2]
+ prices=[2+(s.m*7+1)%5,4+(s.m*3)%7]
+ let exports=output.reduce((v,n,i)=>v+(s.auto[i]?n*prices[i]:0),0)
+ book={'Toerisme':revenue,'Havenvracht':cargo,'Subsidie':12,'Bewoners':Math.floor(s.p*s.tax/5),'Bedrijven':Math.floor((Math.min(s.p,jobs)+counts[7]*3+counts[6]*4)*s.biz/10),'Export':exports,'Onderwijs':grids.reduce((v,r)=>v+r.gain,0),'Diefstal':-grids.reduce((v,r)=>v+r.loss,0),'Onderhoud':-expense,'Winterdienst':season()===3?-Math.ceil(grids.reduce((v,r)=>v+r.roads,0)/5):0,'Rampenfonds':s.reserve?-5:0,'Lening':-Math.min(s.loan,55)}
+ net=Object.values(book).reduce((a,b)=>a+b,0)
+}
+function euros(v){return (v<0?'−':'')+'€'+Math.abs(v)}
+function refresh(){save();draw();if(bank.open)treasury(tab);if(climate.open)forecast()}
+function taxChange(k,d){s[k]=Math.max(5,Math.min(20,s[k]+d));refresh()}
+function borrow(){if(!s.loan){s.cash+=600;s.loan=660;refresh()}}
+function repay(){if(s.loan&&s.cash>=s.loan){s.cash-=s.loan;s.loan=0;refresh()}}
+function sell(i){s.cash+=prices[i]*s.stock[i];s.stock[i]=0;refresh()}
+function treasury(i=0){
+ tab=i;calc()
+ tabs.innerHTML=['Begroting','Beleid','Handel'].map((t,j)=>'<button class="'+(i===j?'sel':'')+'" onclick="treasury('+j+')">'+t+'</button>').join('')
+ let html='<div class="total">Kas '+euros(s.cash)+'<span class="'+(net<0?'minus':'plus')+'">'+(net>0?'+':'')+euros(net)+' / mnd</span></div>'
+ if(!i)html+=Object.entries(book).map(([k,v])=>'<div class="entry">'+k+'<strong class="'+(v<0?'minus':'plus')+'">'+euros(v)+'</strong></div>').join('')+'<p>Raming voor maand '+(s.m+1)+'. Groei, brand en rampen kunnen het saldo veranderen.</p><small>'+s.log.slice(0,5).join('<br>')+'</small>'
+ if(i===1)html+=['tax','biz'].map((k,j)=>'<div class="entry">'+(j?'Bedrijven':'Bewoners')+'<div><button onclick="taxChange(&quot;'+k+'&quot;,-1)">−</button><strong>'+s[k]+'%</strong><button onclick="taxChange(&quot;'+k+'&quot;,1)">+</button></div></div>').join('')+'<p>5–8% woonbelasting versnelt groei. Vanaf 13% groeit de stad trager. Vanaf 16% bedrijfsbelasting bouwen bedrijven om de maand.</p><h3>Stadslening</h3>'+(s.loan?'<p>Nog '+euros(s.loan)+' te betalen. Automatisch maximaal €55 per maand. Bij een tekort schuift het restant door.</p><button onclick="repay()" '+(s.cash<s.loan?'disabled':'')+'>Restschuld betalen</button>':'<p>Je ontvangt €600 en betaalt 12 × €55 terug. Totale kosten €60.</p><button onclick="borrow()">Leen €600</button>')
+ if(i===2)html+=goods.map((n,j)=>'<section class="trade"><div><b>'+n+'</b>€'+prices[j]+' per stuk</div><small>Productie '+output[j]+' / mnd · voorraad '+s.stock[j]+'</small><button class="alt" onclick="s.auto['+j+']=!s.auto['+j+'];refresh()">Productie '+(s.auto[j]?'automatisch verkopen ✓':'opslaan')+'</button><button onclick="sell('+j+')" '+(s.stock[j]?'':'disabled')+'>Verkoop voorraad · €'+s.stock[j]*prices[j]+'</button></section>').join('')+'<small>De prijzen wisselen elke maand. Boerderijen leveren de meeste oogst in de herfst. Fabrieken maken goederen.</small>'
+ statement.innerHTML=html;if(!bank.open)bank.showModal()
+}
+function forecast(){
+ let n=Object.keys(s.damage).length
+ conditions.innerHTML='<h3>'+seasons[season()]+' · '+weatherNames[s.weather]+'</h3>Volgende maand · '+weatherNames[s.next]+'<p>Storm kan gebouwen beschadigen. Langdurige regen kan de rivier laten overstromen. Een hittegolf vermindert de oogst. In de winter betaal je voor gladheidsbestrijding.</p><small>'+(s.news||'Geen rampen gemeld.')+'</small><p>'+n+' gebouwen buiten gebruik. Gratis herstel na drie maanden.</p>'+(n?'<button onclick="repair()" '+(s.cash<n*35?'disabled':'')+'>Nu herstellen · €'+n*35+'</button>':'')+['light','risky','reserve'].map((k,i)=>'<button class="alt" onclick="s[&quot;'+k+'&quot;]=!s[&quot;'+k+'&quot;];refresh()">'+['Dag en nacht','Natuurrampen','Rampenfonds · €5/mnd'][i]+' · '+(s[k]?'aan':'uit')+'</button>').join('')+'<p>Het fonds beperkt schade tot één gebouw en verkort herstel tot één maand.</p>'
+}
+function repair(){let n=Object.keys(s.damage).length*35;if(n<=s.cash){s.cash-=n;s.damage={};refresh()}}
+function disaster(flood){
+ let keys=Object.keys(s.dev).filter(k=>!s.damage[k]&&(!flood||steps.some(d=>bridge(+k+d))))
+ if(!keys.length)return
+ let n=Math.min(keys.length,s.reserve?1:Math.ceil(keys.length/8),5)
+ for(let i=0;i<n;i++){let k=keys.splice(Math.floor(Math.random()*keys.length),1)[0];s.damage[k]=s.reserve?1:3}
+ s.news='Maand '+(s.m+1)+' · '+(flood?'Overstroming':'Stormschade')+' · '+n+' getroffen'
+ if(tool===5&&!points.size){note=s.news;fade()}
+}
+function settle(){
+ let due=Math.min(s.loan,55),funds=s.cash+net+due,paid=Math.min(due,Math.max(0,funds))
+ s.loan-=paid;s.cash=Math.max(0,funds-paid)
+ output.forEach((v,i)=>{if(!s.auto[i])s.stock[i]+=v})
+ s.log.unshift('Maand '+(s.m+1)+' · kas '+euros(s.cash)+' · afgelost '+euros(paid));s.log.length=Math.min(6,s.log.length)
+ for(let k in s.damage)if(--s.damage[k]<=0)delete s.damage[k]
+ let prev=s.weather;s.m++;s.weather=s.next;s.next=future(s.m+1)
+ if(s.risky&&s.m>=6){
+ if(s.weather===3&&Math.random()<.42)disaster(false)
+ else if(s.weather===2&&[2,3].includes(prev)&&Math.random()<.75)disaster(true)
+ }
 }
 function calc(){
  access=connected();urban();cap=jobs=0;counts={2:0,3:0,6:0,7:0}
@@ -117,24 +199,22 @@ function calc(){
  for(let id in s.a){
  let k=+id,t=s.a[k]
  if(!zone(t)){expense+=t>=8?fee[t-8]:t===4?2:1;continue}
- if(!s.dev[k]||!access.has(k))continue
- counts[t]++
- let ratio=gridAt.get(k).ratio; if(t===2)cap+=Math.floor(((s.dev[k]===2?24:8)+(nearPark(k)?4:0))*ratio)
- else jobs+=Math.floor(({3:8,6:16,7:5})[t]*ratio)
+ if(s.damage[k]||!s.dev[k]||!access.has(k))continue
+ counts[t]+=tier(k)
+ let ratio=gridAt.get(k).ratio; if(t===2)cap+=Math.floor(((8*tier(k))+(nearPark(k)?4:0))*ratio)
+ else jobs+=Math.floor(({3:8,6:16,7:5})[t]*tier(k)*ratio)
  }
  demand={2:cap===0||cap<=Math.min(s.p+5,jobs+4),3:s.p>=4+counts[3]*12,6:s.p>=2&&jobs<s.p+10,7:counts[7]===0||s.p>=counts[7]*14}
- net=grids.reduce((v,r)=>v+r.gain-r.loss,0)+12+s.p*2+Math.min(s.p,jobs)+counts[7]*3+counts[6]*4-expense
+ account(expense)
 }
 function tick(){
  calc()
  for(let t of zones){
- if(!demand[t])continue
+ if(!demand[t]||(t!==2&&s.biz>=16&&s.m%2))continue
  let land=[...access].filter(k=>s.a[k]===t&&!gridAt.get(k).lack.length)
  let k=land.find(k=>!s.dev[k])
- if(t===2&&s.p>=100){
- let flat=land.find(k=>s.dev[k]===1&&nearPark(k))
- if(flat!==undefined&&(k===undefined||s.m%2===0)){s.dev[flat]=2;calc();continue}
- }
+ let best=land.filter(q=>canRise(q,t)).sort((a,b)=>s.dev[b]-s.dev[a])[0]
+ if(best!==undefined&&(k===undefined||s.m%2===0)){s.dev[best]++;calc();continue}
  if(k!==undefined){s.dev[k]=1;calc()}
  }
  calc()
@@ -144,9 +224,9 @@ function tick(){
  let damage=Math.min(s.cash,20+2*r.plants);s.cash-=damage;s.incident='Maand '+(s.m+1)+' · brand in net '+(r.id+1)+' · €'+damage+' schade'
  if(tool===5&&!points.size){note=s.incident;fade()}
  }
- s.p+=Math.max(-3,Math.min(2+Math.round(mod)+Math.floor(s.p/25),Math.min(cap,jobs+4)-s.p))
- s.level=Math.max(s.level,+!!Object.keys(s.a).length,s.p>=24?1.5:0,s.p>=100?2:0,s.p>=500?3:0)
- calc();s.cash=Math.max(0,s.cash+net);s.m++;save();draw()
+ s.p+=Math.max(-3,Math.min(2+(s.tax<=8?1:s.tax>=13?-Math.floor((s.tax-9)/4):0)+Math.round(mod)+Math.floor(s.p/25),Math.min(cap,jobs+4)-s.p))
+ s.peak=Math.max(s.peak||0,s.p);s.level=Math.max(s.level,+!!Object.keys(s.a).length,s.p>=24?1.5:0,s.p>=100?2:0,s.p>=500?3:0)
+ calc();settle();save();draw()
 }
 function help(){calc();report.textContent=warning+'Maand '+(s.m+1)+' · '+cap+' woonplaatsen · '+jobs+' banen. Maandsaldo inclusief €12 subsidie en onderhoud. Slopen levert de helft terug.';info.showModal()}
 function hud(){
@@ -156,7 +236,8 @@ nets.textContent=bad?'Net !':'Netten'
 layers.textContent=view>=0?'Sluit':'Lagen'
 layers.classList.toggle('on',overlay||view>=0)
 stage.textContent=(s.level==3?'Metropool':s.level==2?'Stad':s.level==1.5?'Dorp':s.level?'Straat':'Leeg land')+' · maand '+(s.m+1)
-stats.innerHTML=['€ '+s.cash,(net>=0?'+':'')+net,s.p+'/'+cap,jobs].map((v,i)=>'<section><strong>'+v+'</strong><small>'+['Kas','Per maand','Bewoners','Banen'][i]+'</small></section>').join('')
+weatherBtn.innerHTML=symbols[s.weather]+' '+seasons[season()]+'<small>'+weatherNames[s.weather]+'</small>'
+stats.innerHTML=['€ '+s.cash,(net>=0?'+':'')+net,s.p+'/'+cap,jobs].map((v,i)=>'<section><strong>'+v+'</strong><small>'+['Kas ›','Per maand','Bewoners','Banen'][i]+'</small></section>').join('')
 undoBtn.hidden=tool!==5
 undoBtn.disabled=!historyOps.length
 abort.hidden=tool===5
@@ -165,7 +246,7 @@ yes.textContent=tool?'✓ Akkoord  €'+total():'Sloop  +€'+Math.floor(price(p
 for(let t of zones){let el=document.getElementById('d'+t);if(el)el.classList.toggle('active',!!demand[t])}
 const tips=['Tik om een vak te verwijderen.','Sleep een weg. Brug €80 per vak.','','','Kies een plek bij huizen.',!Object.values(s.a).includes(1)?'Begin met Weg. Sleep je eerste straat.':!Object.values(s.a).includes(2)?'Sleep een groene woonzone naast de weg.':jobs<=s.p?'Maak ruimte voor banen met een werkzone.':'Tik op een vak voor details. Balkjes tonen vraag.']
 if(tool>=8)tips[tool]=names[tool]+' · tik naast een weg. +'+size[tool-8]+' voor €'+fee[tool-8]+'/mnd.'
-if(tool>=12)tips[tool]=names[tool]+' naast een weg · €'+fee[tool-8]+'/mnd'
+if(tool===17)tips[tool]='Kies een + aan de oever naast een weg.';else if(tool>=12)tips[tool]=names[tool]+' naast een weg · €'+fee[tool-8]+'/mnd'
 if(view>=0&&tool===5)tips[5]=service[view]+' · groen is goed, geel bijna vol, rood tekort.'
 else if(bad&&tool===5)tips[5]=netHint(bad,bad.lack[0])+' · tik op Net !'
 msg.textContent=warning+(note||(zone(tool)?'Sleep een vlak bij de weg. '+(demand[tool]?'Er is vraag.':'Nog geen vraag.'):tips[tool]))
@@ -183,6 +264,8 @@ function error(){
  if(!path.length)return 'Kies een vrije plek'
  if(tool===0)return s.a[path[0]]?'':'Hier staat niets'
  if(path.some(k=>s.a[k]))return 'Plek bezet'
+ if(tool>=17&&peak<unlock[tool-17])return 'Nog niet vrijgespeeld'
+ if(tool===17&&!steps.some(d=>bridge(path[0]+d)))return 'Kies grond langs water'
  if(tool>=8&&!adj(path[0]).length)return 'Kies een plek naast een weg'
  return total()>s.cash?'Te weinig geld':''
 }
@@ -195,8 +278,8 @@ function selectTool(t){
 }
 function build(){
  if(tool===5||points.size||error())return
- let before=s.cash,old=path.map(k=>[k,s.a[k],s.dev[k]])
- for(let k of path)if(tool){s.a[k]=tool;s.cash-=price(k,tool)}else{s.cash+=Math.floor(price(k,s.a[k])/2);delete s.a[k];delete s.dev[k]}
+ let before=s.cash,old=path.map(k=>[k,s.a[k],s.dev[k],s.damage[k]])
+ for(let k of path)if(tool){s.a[k]=tool;s.cash-=price(k,tool)}else{s.cash+=Math.floor(price(k,s.a[k])/2);delete s.a[k];delete s.damage[k];delete s.dev[k]}
  historyOps.push({old,delta:s.cash-before});if(historyOps.length>historyLimit)historyOps.shift()
  if(Object.keys(s.a).length)s.level=Math.max(1,s.level)
  let committed=path;mark=path;path=[]
@@ -206,13 +289,13 @@ function build(){
 function reverseBuild(){
  if(tool!==5)return;let op=historyOps.pop();if(!op)return
  clearMark()
- for(let [k,v,d] of op.old){if(v)s.a[k]=v;else delete s.a[k];if(d)s.dev[k]=d;else delete s.dev[k]}
+ for(let [k,v,d,hurt] of op.old){if(hurt)s.damage[k]=hurt;else delete s.damage[k];if(v)s.a[k]=v;else delete s.a[k];if(d)s.dev[k]=d;else delete s.dev[k]}
  s.cash=Math.max(0,s.cash-op.delta);if(!Object.keys(s.a).length)s.level=0
  note='Bouwactie teruggedraaid';save();draw();fade()
 }
 function poly(col,...p){g.fillStyle=col;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill()}
 function oval(x,y,w,h,col){g.fillStyle=col;g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fill()}
-function tree(x,y,r){oval(x+3,y,r*1.25,r*.54,'#22593555');g.fillStyle='#77553e';g.fillRect(x-1,y-r,3,r);oval(x,y-r*1.3,r,r*1.25,'#227458');oval(x-1,y-r*1.65,r*.87,r,'#44a459');oval(x-2,y-r*2,r*.59,r*.6,'#89cb59')}
+function tree(x,y,r){oval(x+3,y,r*1.25,r*.54,'#22593555');g.fillStyle='#77553e';g.fillRect(x-1,y-r,3,r);oval(x,y-r*1.3,r,r*1.25,'#227458');oval(x-1,y-r*1.65,r*.87,r,['#44a459','#33905b','#c76a31','#739999'][season()]);oval(x-2,y-r*2,r*.59,r*.6,['#89cb59','#7cba48','#ffb43e','#f7ffff'][season()])}
 function facility(t){
  oval(4,2,24,10,'#22384044')
  function box(x,y,w,h,a,b,c){
@@ -279,19 +362,49 @@ function plan(){
 }
 function xy(k){let j=Math.round(k/100),i=k-j*100;return [(i-j)*36,(i+j)*18]}
 const ctx=traffic.getContext('2d')
+function atmosphere(){
+ const dark=s.light?Math.max(0,Math.min(1,-Math.cos(time*Math.PI/24)*1.5+.2)):0
+ const dusk=s.light?Math.max(0,1-Math.abs(Math.cos(time*Math.PI/24))*4):0
+ ctx.save();ctx.fillStyle='rgba(245,126,60,'+(dusk*.25)+')';ctx.fillRect(0,0,W,H)
+ ctx.fillStyle='rgba(7,18,65,'+(dark*.59+(s.weather===3?.15:s.weather===2?.09:0))+')';ctx.fillRect(0,0,W,H)
+ if(dark>.03){
+ ctx.translate(W/2+X,H*.46+Y);ctx.scale(z,z);ctx.globalAlpha=dark
+ for(let [x,y,t,lv,n] of lights){
+ if(t===1){x+=23;y-=12}
+ else y-=7
+ let glow=ctx.createRadialGradient(x,y,0,x,y,23);glow.addColorStop(0,'#ffb74799');glow.addColorStop(1,'#ffbd4000');ctx.fillStyle=glow;ctx.fillRect(x-23,y-23,46,46)
+ ctx.fillStyle='#ffea94'
+ if(t===1)ctx.fillRect(x-2,y-1,4,2)
+ else for(let j=0;j<(lv===4?8:lv===3?5:lv===2?3:1);j++)for(let i of [-15,6,14])ctx.fillRect(x+i-1.6,y+7-Math.abs(i)/2-j*11,3.2,4)
+ }
+ }
+ ctx.restore()
+ if([2,3,4].includes(s.weather)){
+ let snow=s.weather===4;ctx.fillStyle=snow?'#ffffffce':'#c7e9ffc0'
+ for(let i=0;i<(s.weather===3?130:72);i++){
+ let y=(i*117.2+time*(snow?32+i%24:280+i%120))%(H+20)
+ let x=(i*79.17+W*3+(snow?Math.sin(i+time)*14:-y*.25))%W
+ if(snow)ctx.fillRect(x,y,2+i%2,2+i%2)
+ else {ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-3,y+11);ctx.lineTo(x-2,y+11);ctx.fill()}
+ }
+ }
+}
 function animate(now){
  requestAnimationFrame(animate)
  if(now-last<40)return
- if(rate&&!info.open&&!panel.open&&!city.open)time+=Math.min(100,now-last)*(rate===2?3:1)/1000
+ if(rate&&!info.open&&!panel.open&&!city.open&&!bank.open&&!climate.open&&!metro.open)time+=Math.min(100,now-last)*(rate===2?3:1)/1000
  last=now
  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,W,H)
  if(overlay||view>=0||tool!==5)return
+ atmosphere()
  ctx.translate(W/2+X,H*.46+Y);ctx.scale(z,z)
  flows.forEach(({p,kind,busy},i)=>{
  let walk=kind==='walk',bus=kind==='bus',n=p.length-1,f=(time*(walk?.48:bus?1.15:1.9-busy*.012)+i*.613)%(2*n),d=f<n?1:-1
  if(f>=n)f=2*n-f
  let j=Math.min(n-1,Math.floor(f)),[x,y]=xy(p[j]),[u,v]=xy(p[j+1]),a=(u-x)*d/36,b=(v-y)*d/18,o=walk?13:5
- ctx.save();ctx.translate(x+(u-x)*(f-j)-b*o,y+(v-y)*(f-j)+a*o*.5)
+ let px=x+(u-x)*(f-j)-b*o,py=y+(v-y)*(f-j)+a*o*.5
+ if(facades.some(([bx,by,h])=>Math.abs(px-bx)<19&&py<by+4&&py>by-h))return
+ ctx.save();ctx.translate(px,py)
  if(walk){ctx.fillStyle='#283948';ctx.fillRect(-1, -3,2,4);ctx.fillStyle=i%2?'#de5367':'#3267a9';ctx.fillRect(-2,-6,4,4);ctx.fillStyle='#ffd39d';ctx.fillRect(-1.5,-8,3,3)}
  else{
  ctx.transform(a,b*.5,-b,a*.5,0,0)
@@ -304,14 +417,65 @@ function animate(now){
  })
 }
 requestAnimationFrame(animate)
+function landmark(t,b){
+ const face=(c,...p)=>{b.beginPath();for(let i=0;i<p.length;i+=2)b.lineTo(p[i],p[i+1]);b.closePath();b.fillStyle=c;b.fill()}
+ const rect=(x,y,w,h,c)=>{b.fillStyle=c;b.fillRect(x,y,w,h)}
+ function block(x,y,w,h,a,c,d){
+ face(a,x-w,y,x-w,y-h,x,y-h+w/2,x,y+w/2)
+ face(c,x,y+w/2,x,y-h+w/2,x+w,y-h,x+w,y)
+ face(d,x-w,y-h,x,y-h-w/2,x+w,y-h,x,y-h+w/2)
+ }
+ b.save();block(0,0,30,3,'#9b8981','#706e73','#bec4bb')
+ if(t===17){
+ for(let j=0;j<3;j++)block(-11+j*11,4,7,7,['#e96848','#35a9ad','#efbb47'][j],'#a54e2e','#fff2c0')
+ rect(-10,-40,4,37,'#d58a26');rect(-17,-41,40,4,'#ffc347');rect(14,-38,1,19,'#384a55');block(15,-13,6,6,'#3687a3','#22607a','#6ac9d3');face('#f6b42f',-9,-40,-7,-49,14,-40)
+ }else if(t===18){
+ face('#394858',-30,-2,-18,-8,26,13,14,18)
+ block(6,-6,16,10,'#4185a2','#245972','#e4f8ff');rect(9,-30,4,17,'#7193a0');block(11,-27,7,6,'#2b536e','#266684','#d3eaf5')
+ face('#ffffff',-19,-7,-5,-2,7,-8,4,1,19,10,5,7,-9,12,-5,2,-18,-3)
+ }else if(t===19){
+ block(0,0,11,41,'#bd6744','#90422f','#f6d69d')
+ face('#326e71',-14,-41,0,-66,14,-41,0,-34);face('#214558',0,-66,14,-41,0,-34)
+ b.beginPath();b.arc(-5,-28,4,0,7);b.fillStyle='#ffedaf';b.fill();rect(-5,-31,1,4,'#584235');rect(-5,-28,3,1,'#584235')
+ }else if(t===20){
+ block(0,-2,21,17,'#a9967b','#766457','#fff3d4')
+ for(let j=-18;j<0;j+=5)rect(j,-18+(j+18)/2,3,16,'#fff6d5')
+ face('#f4d8ac',-24,-20,-12,-31,0,-8);face('#508981',-12,-31,11,-42,24,-20,0,-8)
+ }else{
+ block(0,0,20,38,'#ffdea8','#c88558','#376f79')
+ for(let u of [-1,1])for(let i of [5,13])for(let j=0;j<4;j++)rect(u*i-2,-i/2-j*8,4,5,'#34616e')
+ rect(-6,-53,12,13,'#b63c47');b.fillStyle='white';b.font='bold 10px system-ui';b.fillText('H',-4,-43)
+ }
+ b.restore()
+}
+function skyline(t,l){
+ if(t===7){
+ for(let i=-1;i<=1;i++){let x=i*10;poly('#4b9682',x-11,6+x/2,x+10,-5+x/2,x+18,-1+x/2,x-3,10+x/2);poly('#c2f4dc',x-11,2+x/2,x+10,-9+x/2,x+17,-5+x/2,x-4,6+x/2)}
+ for(let i=1;i<l;i++){g.fillStyle='#d5b369';g.fillRect(-18+6*i,-13,5,15);oval(-16+6*i,-13,3,2,'#fff1c1')}return
+ }
+ let h=t===6?l*10:l===4?90:l===3?60:32
+ oval(8,3,25,10,'#18374266')
+ let color=t===6?'#bc8748':t===3?'#388eb8':'#3aa5a3'
+ poly(color,-18,0,-18,-h,0,9-h,0,9)
+ poly('#234866',0,9,0,9-h,18,-h,18,0)
+ for(let j=4;j<h;j+=7)for(let u of [-1,1])poly(u<0?'#b0e9ec':'#5f9eb8',u*2,7-j,u*16,-j,u*16,-j-3,u*2,4-j)
+ poly('#edf8fc',-19,-h,0,-h-10,19,-h,0,-h+10)
+ if(l===4){poly('#5397ac',-10,-h,0,-h-19,10,-h,0,-h+5);g.fillStyle='#304655';g.fillRect(0,-h-28,1,15);oval(0,-h-28,1.5,1.5,'#ff6632')}
+ if(t===6){for(let j=0;j<l;j++){g.fillStyle='#234d68';g.fillRect(-11+j*6,-h-3,5,6)}}
+}
 function tile(x,y){
 let k=x+y*100,t=s.a[k],n=Math.abs(Math.sin(x*12.9898+y*78.233)*43758.5453)%1,wet=water(x,y)
+if(!overlay){
+let height=t===2||t===3?s.dev[k]===4?94:s.dev[k]===3?63:s.dev[k]===2?38:s.dev[k]?20:0:t>=17?[29,23,49,26,38][t-17]:t>=13?19:t===6&&s.dev[k]?17:0
+if(height)facades.push([(x-y)*36,(x+y)*18,height])
+}
 if(wet&&t!==1){if(n<.22)oval(0,0,4+n*30,1,'#b3f3f982');return}
 poly(wet?'#80593d':'#528e60',-36,0,36,0,36,5,0,23,-36,5)
-poly(wet?'#dca76e':zone(t)&&(!s.dev[k]||overlay)?colors[t]:t==4?'#84cd65':t?'#e1d6b3':['#a7d776','#a2d374','#add97b'][Math.floor(n*3)],-36,0,0,-18,36,0,0,18)
+poly(wet?'#dca76e':zone(t)&&(!s.dev[k]||overlay)?colors[t]:t==4?'#84cd65':t?'#e1d6b3':[['#a7d776','#a2d374','#add97b'],['#91c961','#95c85e','#9bcd6b'],['#dabe73','#d4b56d','#ddc579'],['#deeff5','#d5e7ee','#dce9ef']][season()][Math.floor(n*3)],-36,0,0,-18,36,0,0,18)
 g.strokeStyle=tool===5?'#619d5615':'#48774677';g.stroke()
 if(!t){if(n>.74){tree(-8,2,7+n*3);tree(9,5,6)}else{oval(9,4,3,1,'#83ba59');oval(-11,-3,2,1,'#d7eb8f')}}
 if(t==4){tree(-13,2,9);tree(3,-6,8);tree(12,5,7);oval(-3,8,7,3,'#58bdcb')}
+if(!s.damage[k]&&((s.dev[k]&&t<=3)||t>=13||t===1&&n>.63&&adj(k).length<=2))lights.push([36*(x-y),18*(x+y),t,s.dev[k],n])
 if(t==1){let a=adj(k);
 if(wet){for(let u of [-1,1]){g.fillStyle='#885039';g.fillRect(u*23-2,-7,4,12);oval(u*23,-7,3,2,'#ffe7b0')}}
 if(!a.length)a=[1,-1];for(let d of a){let u=d>0?1:-1,v=Math.abs(d)==1?u:-u;poly('#526172',-10*v,5*u,10*v,-5*u,18*u+10*v,9*v-5*u,18*u-10*v,9*v+5*u);oval(14*u,7*v,2,1,'#ffe7aa')}
@@ -323,7 +487,8 @@ if(zone(t)&&!s.dev[k]){
  poly('#ffffff52',-27,0,0,-13,27,0,0,13);g.strokeStyle='#ffffffaa';g.stroke()
  g.fillStyle='#153739';g.font='bold 11px system-ui';g.textAlign='center';g.fillText(({2:'W',3:'€',6:'I',7:'L'})[t],0,4)
 }
-if(t===7&&s.dev[k]&&!overlay){
+if(s.dev[k]>1&&!overlay&&!(t===2&&s.dev[k]===2))skyline(t,s.dev[k])
+else if(t===7&&s.dev[k]&&!overlay){
  poly('#966137',-34,0,0,-17,34,0,0,17)
  for(let j=-12;j<=12;j+=5){poly(n>.45?'#f9c74a':'#84bd42',j-15,j/2+7,j+15,j/2-8,j+17,j/2-7,j-13,j/2+8)}
  poly('#bd4931',-18,2,-18,-9,-9,-14,0,-1,0,11)
@@ -331,7 +496,7 @@ if(t===7&&s.dev[k]&&!overlay){
  poly('#f7e6be',-10,-14,2,-20,13,-7,0,0)
  g.fillStyle='#633727';g.fillRect(-13,-3,6,8);oval(13,3,4,3,'#f8ce68')
 }
-if(t===6&&s.dev[k]&&!overlay){
+if(t===6&&s.dev[k]===1&&!overlay){
  poly('#69798a',-23,0,-23,-14,0,-3,0,11)
  poly('#485868',0,11,0,-3,23,-14,23,0)
  poly('#a3b2b6',-23,-14,0,-25,23,-14,0,-3)
@@ -339,7 +504,7 @@ if(t===6&&s.dev[k]&&!overlay){
  for(let j of [4,10,16]){g.fillStyle='#ffcc59';g.fillRect(-j,-6-j*.45,4,4)}
  poly('#e7a249',4,8,4,0,16,-6,16,2)
 }
-if((t==2||t==3)&&s.dev[k]&&!overlay){
+if((t===2&&s.dev[k]<=2||t===3&&s.dev[k]===1)&&s.dev[k]&&!overlay){
 let shop=t==3,h=shop?16:s.dev[k]===2?38+11*Math.floor(n*2):14+(n>.73?11:0)
 let variant=Math.floor(n*4)
 poly('#48634255',-20,0,4,-13,32,-3,9,13)
@@ -350,15 +515,19 @@ poly('#bca790',0,10,0,10-h,20,-h,20,0)
 for(let j=0;j<h-6;j+=11)for(let u of [-1,1])for(let i of [4,12])poly('#30576a',u*i,6-i/2-j,u*(i+5),3.5-i/2-j,u*(i+5),-3-i/2-j,u*i,-.5-i/2-j)
 poly('#6a4230',-12,4,-12,-5,-6,-2,-6,7)
 oval(-8,2,0.65,0.65,'#ffdb85')
+g.fillStyle='#fff4ce';g.fillRect(-18,-h+2,2,h-2)
+if(!shop){g.fillStyle='#53734a';g.fillRect(5,5,8,2);oval(8,4,2,1.4,'#ff7662')}
 g.save();g.translate(0,-h)
 poly(shop?'#39a7ac':'#df6540',-23,0,0,-12,23,0,0,12)
 if(!shop){poly(['#a24031','#3c5564','#944635','#276f6b'][variant],0,12,-10,-6,12,-17,23,0);poly('#fff0cb',-23,0,-10,-6,0,12);poly(['#ff8750','#7093a4','#ea6a40','#46aa96'][variant],-23,0,0,-12,12,-17,-10,-6)
 if(n>.33){g.fillStyle='#ad604b';g.fillRect(5,-21,4,8);g.fillStyle='#f9ebcd';g.fillRect(4,-22,6,2)}
+if(season()===3)poly('#f7ffff',-23,0,0,-12,12,-17,7,-12,-12,-3)
 oval(-11,1,2,2,'#35566b')}
 else for(let i=0;i<20;i+=4)poly(i%8?'#fff':'#fa9642',-i,10-i/2,-i-4,8-i/2,-i-7,13-i/2,-i-3,15-i/2)
 g.restore()}
+if(s.damage[k]){oval(0,-17,10,10,'#b52e28');g.fillStyle='white';g.font='bold 14px system-ui';g.textAlign='center';g.fillText('!',0,-12)}
 if(zone(t)&&s.dev[k]&&!overlay){poly(colors[t],-18,8,0,17,18,8,0,13)}
-if(t>=12)civic(t);else if(t>=8)facility(t)
+if(t>=17)landmark(t,g);else if(t>=12)civic(t);else if(t>=8)facility(t)
 let r=gridAt.get(k)
 if(view>=0&&r){
  let val=r.used[view]/r.max[view],col=val>1?'#ff543d':val>=.8?'#ffd140':'#1ada98'
@@ -366,13 +535,14 @@ if(view>=0&&r){
  if(t===1){oval(0,0,5,3,col)}
 }
 if(((zone(t)&&!access.has(k))||(t>=8&&!r)||(zone(t)&&s.dev[k]&&r?.lack.length&&view<0))&&!path.includes(k)){oval(12,-24,8,8,'#ffb84c');g.fillStyle='#522';g.font='bold 14px system-ui';g.fillText('!',10,-19)}
+if(tool===17&&!t&&adj(k).length&&steps.some(d=>bridge(k+d))){poly("#1fa68fbb",-35,0,0,-17,35,0,0,17);g.strokeStyle="white";g.lineWidth=2;g.stroke();g.fillStyle="white";g.textAlign="center";g.font="bold 14px system-ui";g.fillText("+",0,5)}
 if(path.includes(k)||mark.includes(k)){poly(invalid||tool===0?'#ff534877':'#fff17833',-36,0,0,-18,36,0,0,18);g.strokeStyle=invalid||tool===0?'#ff4030':'#fff889';g.lineWidth=3;g.stroke()}
 }
-function draw(){calc();plan();
+function draw(){calc();plan();lights=[];facades=[];
  let previews=tool&&!error()?path.filter(k=>!s.a[k]):[]
  for(let k of previews)s.a[k]=tool
  g.setTransform(c.width/W,0,0,c.height/H,0,0);g.clearRect(0,0,W,H);g.translate(W/2+X,H*.46+Y);g.scale(z,z)
-for(let l=-30;l<=30;l++)for(let x=-21;x<=21;x++){let y=l-x,u=(x-y)*36,v=l*18;if(Math.abs(u*z+X)>W/2+38*z||Math.abs(v*z+Y)>H*.55+80*z)continue;g.save();g.translate(u,v);if(previews.includes(x+y*100))g.globalAlpha=.83;tile(x,y);g.restore()}for(let k of previews)delete s.a[k];hud()}
+for(let l=-30;l<=30;l++)for(let x=-21;x<=21;x++){let y=l-x,u=(x-y)*36,v=l*18;if(Math.abs(u*z+X)>W/2+38*z||Math.abs(v*z+Y)>H*.55+125*z)continue;g.save();g.translate(u,v);if(previews.includes(x+y*100))g.globalAlpha=.83;tile(x,y);g.restore()}for(let k of previews)delete s.a[k];hud()}
 function resize(){W=innerWidth;H=innerHeight;traffic.width=W*2;traffic.height=H*2;traffic.style.width=W+"px";traffic.style.height=H+"px";c.style.width=W+'px';c.style.height=H+'px';c.width=W*2;c.height=H*2;draw()}
 function zoom(f,x=W/2,y=H*.46,dx=0,dy=0){
  let a=z;z=Math.min(3,Math.max(.4,z*f))
@@ -435,12 +605,14 @@ c.onpointerup=e=>{
  if(tool===5){
  if(!drag){
  let [x,y]=initial,k=x+y*100,t=s.a[k]
- note=zone(t)?names[t]+' · '+(!access.has(k)?'geen weg binnen bereik':!s.dev[k]?demand[t]?'wacht op bouw':'wacht op vraag':t===2?(s.dev[k]===2?'Flat · niveau 2':'Huis · niveau 1')+' · '+((s.dev[k]===2?24:8)+(nearPark(k)?4:0))+' plekken':({3:'8 banen',6:'16 banen',7:'5 banen'})[t]):t===1&&bridge(k)?'Brug':names[t]||(water(x,y)?'Water':'Vrije grond')
+ note=zone(t)?names[t]+' · '+(!access.has(k)?'geen weg binnen bereik':!s.dev[k]?demand[t]?'wacht op bouw':'wacht op vraag':t===2?(s.dev[k]===2?'Flat · niveau 2':'Huis · niveau 1')+' · '+((8*tier(k))+(nearPark(k)?4:0))+' plekken':({3:'8 banen',6:'16 banen',7:'5 banen'})[t]):t===1&&bridge(k)?'Brug':names[t]||(water(x,y)?'Water':'Vrije grond')
  focused=k
  let r=gridAt.get(k)
  if(r&&(view>=0||r.lack.length||t>=8||t===1))note=netHint(r,view>=0?view:t>=8?t-8:r.lack[0]??0)
- if(t>=12&&r)note=names[t]+' · net '+(r.id+1)+' · '+metrics(r)[t-12]
+ if(t>=17&&r)note=names[t]+' · net '+(r.id+1)+' · '+r.guests+' bezoekers';else if(t>=12&&r)note=names[t]+' · net '+(r.id+1)+' · '+metrics(r)[t-12]
  if(t===1&&r&&view<0&&!r.lack.length)note='Net '+(r.id+1)+' · drukte '+r.busy+'% · '+r.lines.length+' buslijnen'
+ if(zone(t)&&s.dev[k]&&access.has(k))note=tiers[t][s.dev[k]-1]+' · niveau '+s.dev[k]+' · '+(t===2?8*tier(k)+(nearPark(k)?4:0)+' plekken':({3:8,6:16,7:5})[t]*tier(k)+' banen')
+ if(s.damage[k])note="Schade · herstel over "+s.damage[k]+" mnd"
  if(t>=8&&!r)note=names[t]+' · geen weg'
  mark=[k];draw();clearTimeout(timer);timer=setTimeout(()=>{clearMark();draw()},3500)
  }
@@ -455,5 +627,5 @@ let lastTouch=-1000;document.addEventListener('pointerup',e=>{if(e.pointerType==
  b.click()
 },true)
 document.addEventListener('click',e=>{if(e.detail!==0&&(performance.now()-lastTouch<500||e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents))e.stopImmediatePropagation()},true)
-onresize=resize;resize();selectTool(5);setInterval(()=>{if(rate&&!info.open&&!panel.open&&!city.open&&!document.hidden)tick()},6000);setInterval(()=>{if(rate==2&&!info.open&&!panel.open&&!city.open&&!document.hidden)tick()},3000)
+onresize=resize;resize();selectTool(5);let elapsed=0;setInterval(()=>{if(rate&&!document.querySelector("dialog[open]")&&!document.hidden){elapsed+=rate===2?3:1;if(elapsed>=60){elapsed-=60;tick()}}},100)
 </script></html>
