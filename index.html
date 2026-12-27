@@ -2,20 +2,20 @@
 <style>
 *{box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}body{margin:0;background:#58b9ce;font:14px system-ui;color:#12383b}html,body{overflow:hidden;overscroll-behavior:none;height:100%}canvas{position:fixed;inset:0;touch-action:none;-webkit-touch-callout:none}button:disabled{opacity:.42}#bubble{position:fixed;pointer-events:none;transform:translate(-50%,-100%);background:#103638;color:white;border:2px solid #ffda79;padding:7px 12px;border-radius:12px;font-weight:700;white-space:nowrap}header,footer,aside,dialog{background:#12373bee;color:white;border:1px solid #ffffff40;border-radius:22px;padding:10px;box-shadow:0 6px 20px #163c4444}header,footer{position:fixed;left:50%;transform:translateX(-50%);width:min(96%,480px)}header{top:calc(env(safe-area-inset-top) + 8px)}footer{bottom:calc(env(safe-area-inset-bottom) + 8px)}div,nav{display:flex;align-items:center;justify-content:space-between;gap:4px}button{border:none;background:#ffffff16;color:inherit;border-radius:13px;font:bold 14px system-ui;min-height:44px;min-width:44px}button:active{transform:scale(.94)}b{font-size:18px}small{display:block;color:#a6e2d5;font-size:12px}section{padding:5px}nav button{flex:1;font-size:11px;padding:6px 0}i{display:block;font:23px system-ui}.on,#yes,dialog button{background:#ffda79;color:#183d39}.on small{color:inherit}aside{position:fixed;right:9px;bottom:calc(168px + env(safe-area-inset-bottom));display:grid;padding:4px;gap:3px}#msg{padding:4px;font-size:13px;flex:1}dialog{width:min(90%,375px);line-height:1.55;background:#12373b;padding:22px}dialog::backdrop{background:#12373b77}dialog button{width:100%;margin-top:8px}#reset{background:#ffffff18;color:white}#bar{margin-bottom:7px}#yes{padding:0 12px}
 [hidden]{display:none!important}header,footer,aside{background:linear-gradient(145deg,#153f43fa,#092f37fa)}#yes{background:#83f0bd;font-size:15px;min-width:120px}#bar{min-height:48px}#msg{line-height:1.28}#abort{font-size:20px}nav button{border:1px solid #ffffff17;font-size:12px}nav button.on{box-shadow:inset 0 -3px #d39138}#stats{border-top:1px solid #ffffff25;margin-top:3px}#stats strong{font-size:16px}aside button{font-size:19px}#bubble{font-size:13px}body{background:linear-gradient(#57baca,#2e99b9)}@media(max-width:365px){nav{gap:2px}footer{padding:7px}nav button{font-size:11px}#msg{font-size:12px}#yes{min-width:105px;padding:0 6px}}
-dialog{max-height:80dvh;overflow:auto;touch-action:pan-y}dialog *{touch-action:pan-y}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}nav button{padding:3px 1px;line-height:18px}nav i{display:inline;font-size:16px;margin-right:3px}nav small{display:inline;margin-left:3px;font-size:11px}nav .zone{background:var(--tone);color:#082e33;font-weight:800;position:relative;padding:4px 1px 9px}nav .zone small{display:block;color:inherit;line-height:14px}nav .zone.on{outline:2px solid white;outline-offset:-2px;box-shadow:inset 0 0 0 4px #143f42}nav .zone em{position:absolute;height:4px;bottom:5px;left:12%;width:76%;border-radius:8px;background:#082e3338}nav .zone em.active{background:#12373b}aside{bottom:calc(196px + env(safe-area-inset-bottom))}#bar{margin-bottom:4px}#msg{font-size:12px}#layers{font-size:12px}#tools button[data-t="7"]{color:#fff;background:#a06039}#tools button[data-t="7"] em.active{background:white}@media(max-width:370px){nav i{display:none}nav button{font-size:11px}#stats strong{font-size:14px}}#nets{font-size:12px;background:#a5edd4;color:#12383b}#nets.warn{background:#ff9979}#nets.on{background:#ffdb78}#panel{padding:16px;max-height:85dvh;font-size:13px}#panel p{margin:9px 0}#rows{padding:0}#rows button{padding:9px 11px;text-align:left;background:#ffffff0e;color:white;border:1px solid #ffffff1a}#rows button.active{border-color:#7fe4c3;background:#255655}#rows strong{font-size:15px}#rows small{font-weight:500;line-height:1.55}#rows span{float:right}#rows progress{width:100%;height:7px;display:block;margin:6px 0}#rows .add{margin:5px 0 0;background:#ffda79;color:#12383b;font-size:13px;text-align:center;padding:5px}#rows article{display:grid;grid-template-columns:1fr 94px;gap:6px}#rows article button{margin:4px 0}#summary button{margin:0;width:44px;min-height:44px}#panel #heat{background:#8dedc7}#panel small{line-height:1.4}#panel::backdrop{background:#0b2836a8}aside{gap:4px}aside button{min-height:44px}#panel{overscroll-behavior:contain}@media(max-height:710px){aside{grid-template-columns:44px 44px}#layers{grid-column:span 2}}</style>
-<canvas id=c></canvas><output id=bubble hidden></output><header><div><button onclick="help()">☰</button><section style="flex:1"><b>Oeverdam</b><small id=stage></small></section><button id=speed onclick="rate=(rate+1)%3;speed.textContent=['Ⅱ','1×','3×'][rate]">1×</button></div><div id=stats></div></header>
+dialog{max-height:80dvh;overflow:auto;touch-action:pan-y}dialog *{touch-action:pan-y}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}nav button{padding:3px 1px;line-height:18px}nav i{display:inline;font-size:16px;margin-right:3px}nav small{display:inline;margin-left:3px;font-size:11px}nav .zone{background:var(--tone);color:#082e33;font-weight:800;position:relative;padding:4px 1px 9px}nav .zone small{display:block;color:inherit;line-height:14px}nav .zone.on{outline:2px solid white;outline-offset:-2px;box-shadow:inset 0 0 0 4px #143f42}nav .zone em{position:absolute;height:4px;bottom:5px;left:12%;width:76%;border-radius:8px;background:#082e3338}nav .zone em.active{background:#12373b}aside{bottom:calc(196px + env(safe-area-inset-bottom))}#bar{margin-bottom:4px}#msg{font-size:12px}#layers{font-size:12px}#tools button[data-t="7"]{color:#fff;background:#a06039}#tools button[data-t="7"] em.active{background:white}@media(max-width:370px){nav i{display:none}nav button{font-size:11px}#stats strong{font-size:14px}}#nets{font-size:12px;background:#a5edd4;color:#12383b}#nets.warn{background:#ff9979}#nets.on{background:#ffdb78}#panel{padding:16px;max-height:85dvh;font-size:13px}#panel p{margin:9px 0}#rows{padding:0}#rows button{padding:9px 11px;text-align:left;background:#ffffff0e;color:white;border:1px solid #ffffff1a}#rows button.active{border-color:#7fe4c3;background:#255655}#rows strong{font-size:15px}#rows small{font-weight:500;line-height:1.55}#rows span{float:right}#rows progress{width:100%;height:7px;display:block;margin:6px 0}#rows .add{margin:5px 0 0;background:#ffda79;color:#12383b;font-size:13px;text-align:center;padding:5px}#rows article{display:grid;grid-template-columns:1fr 94px;gap:6px}#rows article button{margin:4px 0}#summary button{margin:0;width:44px;min-height:44px}#panel #heat{background:#8dedc7}#panel small{line-height:1.4}#panel::backdrop{background:#0b2836a8}aside{gap:4px}aside button{min-height:44px}#panel{overscroll-behavior:contain}@media(max-height:710px){aside{grid-template-columns:44px 44px}#layers{grid-column:span 2}}#cityBtn{background:#ffdb78;color:#143d40;font-size:13px}#city{font-size:13px;padding:15px}#cityBody{padding:0}#cityBody button{margin:0;width:44px}#cityBody div{margin-top:7px}#cityBody .offer{background:#ffffff10;border-radius:12px;padding:8px 10px}#cityBody .offer button{width:93px;font-size:13px}#cityBody strong{font-size:15px}#city p{line-height:1.35}#cityBody small{font-weight:500}#cityBody .summary{background:#92edce;color:#103c43;padding:9px;border-radius:12px;margin:10px 0;font-weight:650} @media(max-height:745px){aside{grid-template-columns:44px 44px}#layers{grid-column:auto}}</style>
+<canvas id=c></canvas><canvas id=traffic style="pointer-events:none"></canvas><output id=bubble hidden></output><header><div><button onclick="help()">☰</button><section style="flex:1"><b>Oeverdam</b><small id=stage></small></section><button id=speed onclick="rate=(rate+1)%3;speed.textContent=['Ⅱ','1×','3×'][rate]">1×</button></div><div id=stats></div></header>
 <dialog id=panel><div><b>Voorzieningen</b><button style="width:44px;margin:0" onclick="panel.close()">×</button></div><p id=summary></p><section id=rows></section>
 <button id=heat onclick="panel.close();selectTool(5);view=chosen;draw()">Toon op kaart</button>
 <p>Elke dienst start met 6 eenheden per wegennet. Bouw naast een weg. Bij een tekort stopt nieuwbouw op dat net en daalt het aantal woonplekken en banen naar verhouding, tot minimaal de helft.</p><small>Geel op de kaart betekent bijna vol. Rood betekent tekort. Tik met Hand op een weg of gebouw voor het bijbehorende net.</small></dialog>
-<aside><button id=nets onclick="openNet()">Netten</button><button id=layers onclick="overlay=view<0&&!overlay;view=-1;draw()">Lagen</button><button onclick="zoom(1.25)">＋</button><button onclick="zoom(.8)">−</button><button onclick="X=Y=0;draw()">◎</button></aside>
+<dialog id=city><div><b>Stad & vervoer</b><button style="width:44px;margin:0" onclick="city.close()">×</button></div><section id=cityBody></section><p>Leg twee haltes naast verschillende wegvakken van één net. Bussen volgen de kortste route tussen opeenvolgende haltes. Elke lijn verlaagt de drukte met 25 procentpunten.</p><small>Drukte boven 65% remt de groei. Criminaliteit en brandschade kosten geld. Zorg versnelt de groei en onderwijs verhoogt de opbrengst van banen. Elke dienst bedient het hele aangesloten net.</small></dialog><aside><button id=cityBtn onclick="cityMenu()">Stad</button><button id=nets onclick="openNet()">Netten</button><button id=layers onclick="overlay=view<0&&!overlay;view=-1;draw()">Lagen</button><button onclick="zoom(1.25)">＋</button><button onclick="zoom(.8)">−</button><button onclick="X=Y=0;draw()">◎</button></aside>
 <footer><div id=bar><span id=msg></span><button id=undoBtn onclick="reverseBuild()">↶ Herstel</button><button id=abort aria-label="Annuleren" onclick="selectTool(5)">×</button><button id=yes onclick="build()">Sloop</button></div><nav id=tools></nav></footer>
-<dialog id=info><b>Oeverdam · 0.4</b><p>Leg een weg aan. Kies een kleur en sleep een rechthoek naast de weg. Tik op Akkoord. Water en bezette vakken worden overgeslagen.</p>
+<dialog id=info><b>Oeverdam · 0.6</b><p>Leg een weg aan. Kies een kleur en sleep een rechthoek naast de weg. Tik op Akkoord. Water en bezette vakken worden overgeslagen.</p>
 <p>Open <strong>Netten</strong> om voorzieningen naast de weg te bouwen. Elke losse groep wegen start met 6 eenheden per dienst. Leidingen en kabels lopen automatisch onder de straat. Verbind wegen om installaties te delen. De basis blijft 6 per dienst na samenvoegen.</p><p>Per maand kan per kleur één gebouw ontstaan. Een vol balkje betekent vraag. Een weg bedient maximaal drie vakken diep via dezelfde kleur. Een uitroepteken betekent dat de weg ontbreekt.</p>
 <p>🟩 Wonen · 8 plekken. Vanaf 100 inwoners kunnen huizen bij een park bij voldoende vraag flats worden met 24 plekken. Een park binnen twee vakken geeft nog 4 extra plekken.</p>
 <p>🟦 Winkels · 8 banen, vanaf 4 inwoners.<br>🟨 Industrie · 16 banen, vanaf 2 inwoners bij behoefte aan werk.<br>🟫 Landbouw · 5 banen en €3 per maand.</p>
 <p>Zonder werk komen maximaal 4 pioniers. Tik met Hand op een vak voor details. Met de lagenknop zie je alle kleuren. Sloop verwijdert ook de zone.</p><small id=report></small><button onclick="info.close()">Verder bouwen</button><button id=reset onclick="if(confirm('Oeverdam wissen en opnieuw beginnen?')){s=fresh();view=-1;overlay=false;focused=null;historyOps=[];clearMark();X=Y=0;info.close();save();selectTool(5)}">Opnieuw beginnen</button></dialog>
 <script>
-const g=c.getContext('2d'),names=['Sloop','Weg','Wonen','Winkels','Park','Hand','Industrie','Landbouw','Windmolen','Watertoren','Zuivering','Milieustraat'],cost=[0,20,12,16,65,0,20,8,180,145,135,110],key='oeverdam01',fresh=()=>({a:{},dev:{},cash:1300,p:0,m:0,level:0})
+const g=c.getContext('2d'),names=['Sloop','Weg','Wonen','Winkels','Park','Hand','Industrie','Landbouw','Windmolen','Watertoren','Zuivering','Milieustraat','Bushalte','Politie','Brandweer','Ziekenhuis','School'],cost=[0,20,12,16,65,0,20,8,180,145,135,110,60,220,240,330,190],key='oeverdam01',fresh=()=>({a:{},dev:{},cash:1300,p:0,m:0,level:0})
 let s=fresh(),X=0,Y=0,z=1.28,tool=5,path=[],rate=1,W,H,cap,jobs,net,warning=''
 try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
 const colors={2:'#4bdd87',3:'#56baff',6:'#ffcf45',7:'#bf8050'},zones=[2,3,6,7],zone=t=>zones.includes(t)
@@ -27,7 +27,7 @@ function adj(k){return [1,-1,100,-100].filter(d=>s.a[k+d]==1)}
 function bridge(k){let y=Math.round(k/100);return water(k-100*y,y)}
 function price(k,t){return t===1&&bridge(k)?80:cost[t]||0}
 function total(){return path.reduce((v,k)=>v+price(k,tool),0)}
-const service=['Stroom','Drinkwater','Riolering','Afval'],size=[28,26,24,20],fee=[5,4,4,3],loads={2:[2,2,2,1],3:[3,1,1,2],6:[5,3,3,4],7:[1,4,1,1]},steps=[1,-1,100,-100]
+const service=['Stroom','Drinkwater','Riolering','Afval'],size=[28,26,24,20],fee=[5,4,4,3,2,7,8,11,6],loads={2:[2,2,2,1],3:[3,1,1,2],6:[5,3,3,4],7:[1,4,1,1]},steps=[1,-1,100,-100]
 let grids=[],gridAt=new Map(),view=-1,chosen=0,focused=null,selected=0
 function connected(){
  grids=[];gridAt=new Map()
@@ -47,7 +47,7 @@ function connected(){
  let t=s.a[k];if(!zone(t)&&t<8)continue
  let r=gridAt.get(k+adj(k)[0]);if(!r)continue
  gridAt.set(k,r)
- if(t>=8)r.max[t-8]+=size[t-8]
+ if(t>=12)continue;else if(t>=8)r.max[t-8]+=size[t-8]
  else{seen.add(k);pending.push(k)}
  }
  for(let depth=1;depth<3;depth++){
@@ -80,8 +80,39 @@ function showNet(){
 function netHint(r,i){return 'Net '+(r.id+1)+' · '+service[i]+' '+r.used[i]+'/'+r.max[i]+(r.used[i]>r.max[i]?' · tekort':'')}
 function nearNet(k){return gridAt.get(k+adj(k)[0])}
 function nearPark(k){for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(s.a[k+i+j*100]==4)return true;return false}
+let townIndex=0,flows=[],time=0,last=0,trafficKey=''
+const tint=['#12aa96','#347ab6','#cf463e','#efefeb','#e4a449']
+function urban(){
+ for(let r of grids)Object.assign(r,{builds:[0,0,0,0,0],stops:[],lines:[],homes:0,work:0,plants:0,streets:[]})
+ for(let [k,r] of gridAt){
+ let t=s.a[k]
+ if(t===1)r.streets.push(k)
+ else if(t>=12){r.builds[t-12]++;if(t===12){let stop=k+adj(k)[0];if(!r.stops.includes(stop))r.stops.push(stop)}}
+ else if(s.dev[k]){if(t===2)r.homes+=s.dev[k]===2?3:1;else r.work++;if(t===6)r.plants++}
+ }
+ for(let r of grids){
+ let [bus,pol,fire,care,school]=r.builds,h=r.homes,w=r.work
+ for(let j=1;j<r.stops.length;j++)r.lines.push([r.stops[j-1],r.stops[j]])
+ r.busy=Math.max(0,Math.min(100,Math.round((h*38+w*58)/r.roads)-25*r.lines.length))
+ r.crime=Math.max(0,Math.min(95,h*3+w*4-pol*45))
+ r.fire=Math.max(0,Math.min(95,h*2+w*3+r.plants*9-fire*55))
+ r.health=h?Math.min(100,Math.round(1000*care/h)):0
+ r.edu=h?Math.min(100,Math.round(800*school/h)):0
+ r.loss=Math.floor(r.crime*(h+w)/80)
+ r.gain=Math.floor(Math.min(h*8,w*10)*r.edu/250)
+ }
+}
+function metrics(r){return [r.lines.length+' lijnen · '+r.busy+'% drukte',r.crime+'% criminaliteit',r.fire+'% brandrisico',r.health+'% zorgdekking',r.edu+'% onderwijsdekking']}
+function cityMenu(){
+ calc();townIndex=(gridAt.get(focused)||grids[0])?.id||0;cityPage();city.showModal()
+}
+function cityPage(){
+ let r=grids[townIndex],m=r?metrics(r):[]
+ cityBody.innerHTML=(r?'<div><button onclick="townIndex=(townIndex+grids.length-1)%grids.length;cityPage()">‹</button>Net '+(townIndex+1)+' van '+grids.length+' · '+r.roads+' wegvakken<button onclick="townIndex=(townIndex+1)%grids.length;cityPage()">›</button></div><section class="summary">Diefstal −€'+r.loss+' · Onderwijs +€'+r.gain+' / maand</section>':'<p>Leg eerst een weg aan.</p>')+
+ names.slice(12).map((n,i)=>'<div class="offer"><section><strong>'+n+' × '+(r?.builds[i]||0)+'</strong><small>'+(m[i]||'Nog geen netwerk')+'</small></section><button onclick="city.close();selectTool('+(i+12)+')">€'+cost[i+12]+'<br>€'+fee[i+4]+'/mnd</button></div>').join('')+'<small>'+(s.incident||'Nog geen brand gemeld.')+'</small>'
+}
 function calc(){
- access=connected();cap=jobs=0;counts={2:0,3:0,6:0,7:0}
+ access=connected();urban();cap=jobs=0;counts={2:0,3:0,6:0,7:0}
  let expense=0
  for(let id in s.a){
  let k=+id,t=s.a[k]
@@ -92,7 +123,7 @@ function calc(){
  else jobs+=Math.floor(({3:8,6:16,7:5})[t]*ratio)
  }
  demand={2:cap===0||cap<=Math.min(s.p+5,jobs+4),3:s.p>=4+counts[3]*12,6:s.p>=2&&jobs<s.p+10,7:counts[7]===0||s.p>=counts[7]*14}
- net=12+s.p*2+Math.min(s.p,jobs)+counts[7]*3+counts[6]*4-expense
+ net=grids.reduce((v,r)=>v+r.gain-r.loss,0)+12+s.p*2+Math.min(s.p,jobs)+counts[7]*3+counts[6]*4-expense
 }
 function tick(){
  calc()
@@ -106,7 +137,14 @@ function tick(){
  }
  if(k!==undefined){s.dev[k]=1;calc()}
  }
- calc();s.p+=Math.max(-3,Math.min(2+Math.floor(s.p/25),Math.min(cap,jobs+4)-s.p))
+ calc()
+ let homes=grids.reduce((a,r)=>a+r.homes,0)||1
+ let mod=grids.reduce((a,r)=>a+r.homes*(r.health/100-(r.busy>65?1:0)),0)/homes
+ for(let r of grids)if(Math.random()<r.fire/600){
+ let damage=Math.min(s.cash,20+2*r.plants);s.cash-=damage;s.incident='Maand '+(s.m+1)+' · brand in net '+(r.id+1)+' · €'+damage+' schade'
+ if(tool===5&&!points.size){note=s.incident;fade()}
+ }
+ s.p+=Math.max(-3,Math.min(2+Math.round(mod)+Math.floor(s.p/25),Math.min(cap,jobs+4)-s.p))
  s.level=Math.max(s.level,+!!Object.keys(s.a).length,s.p>=24?1.5:0,s.p>=100?2:0,s.p>=500?3:0)
  calc();s.cash=Math.max(0,s.cash+net);s.m++;save();draw()
 }
@@ -127,6 +165,7 @@ yes.textContent=tool?'✓ Akkoord  €'+total():'Sloop  +€'+Math.floor(price(p
 for(let t of zones){let el=document.getElementById('d'+t);if(el)el.classList.toggle('active',!!demand[t])}
 const tips=['Tik om een vak te verwijderen.','Sleep een weg. Brug €80 per vak.','','','Kies een plek bij huizen.',!Object.values(s.a).includes(1)?'Begin met Weg. Sleep je eerste straat.':!Object.values(s.a).includes(2)?'Sleep een groene woonzone naast de weg.':jobs<=s.p?'Maak ruimte voor banen met een werkzone.':'Tik op een vak voor details. Balkjes tonen vraag.']
 if(tool>=8)tips[tool]=names[tool]+' · tik naast een weg. +'+size[tool-8]+' voor €'+fee[tool-8]+'/mnd.'
+if(tool>=12)tips[tool]=names[tool]+' naast een weg · €'+fee[tool-8]+'/mnd'
 if(view>=0&&tool===5)tips[5]=service[view]+' · groen is goed, geel bijna vol, rood tekort.'
 else if(bad&&tool===5)tips[5]=netHint(bad,bad.lack[0])+' · tik op Net !'
 msg.textContent=warning+(note||(zone(tool)?'Sleep een vlak bij de weg. '+(demand[tool]?'Er is vraag.':'Nog geen vraag.'):tips[tool]))
@@ -148,8 +187,8 @@ function error(){
  return total()>s.cash?'Te weinig geld':''
 }
 function selectTool(t){
- prior=null;clearMark();tool=t
- if(t>=8)overlay=false
+ prior=null;clearMark();tool=t;document.querySelector('aside').hidden=t!==5
+ if(t>=12)view=-1; if(t>=8)overlay=false
  else view=-1
  tools.innerHTML=[5,1,4,0,...zones].map(i=>'<button data-t="'+i+'" style="--tone:'+colors[i]+'" class="'+(i===t?'on ':'')+(zone(i)?'zone':'')+'" onclick="selectTool('+i+')">'+(zone(i)?names[i]+'<small>€'+cost[i]+' / vak</small><em id="d'+i+'"></em>':'<i>'+({0:'⚒',1:'+',4:'♣',5:'✋'})[i]+'</i>'+names[i]+(i===5?'':'<small>'+(i?'€'+cost[i]:'½')+'</small>'))+'</button>').join('')
  draw()
@@ -199,6 +238,72 @@ function facility(t){
  for(let i=0;i<3;i++)box(-12+10*i,3+i%2*4,6,6,'#536878','#31495a',['#ffd54e','#56baff','#fb9055'][i])
  }
 }
+function civic(t){
+ let col=tint[t-12]
+ if(t===12){
+ poly('#738389',-22,1,0,-10,22,1,0,12)
+ for(let x of [-14,3,14]){g.fillStyle='#213f56';g.fillRect(x,-15,2,17)}
+ poly('#8de3e7',-12,-12,1,-6,1,5,-12,-1)
+ poly(col,-20,-14,0,-23,20,-14,0,-5)
+ g.fillStyle='white';g.font='bold 10px system-ui';g.fillText('BUS',-10,-11);return
+ }
+ let h=t===15?30:19
+ poly('#fbecd6',-22,0,-22,-h,0,11-h,0,11)
+ poly('#a3b2b9',0,11,0,11-h,22,-h,22,0)
+ for(let a of [-1,1])for(let i of [5,14])for(let j=0;j<h-8;j+=10){
+ g.fillStyle=t===14?'#bf4234':'#34627a';g.fillRect(a*i-3,1-i*.5-j,6,6)}
+ poly(col,-24,-h,0,-h-12,24,-h,0,12-h)
+ g.fillStyle=t===15?'#e04848':'white';g.font='bold 14px system-ui';g.textAlign='center';g.fillText(['','P','B','✚','S'][t-12],0,5-h)
+}
+function route(a,b){
+ let q=[a],prev=new Map([[a,null]])
+ for(let j=0;j<q.length&&!prev.has(b);j++)for(let d of adj(q[j])){let n=q[j]+d;if(!prev.has(n)){prev.set(n,q[j]);q.push(n)}}
+ let p=[];for(let i=b;i!=null;i=prev.get(i))p.push(i)
+ return p.reverse()
+}
+function plan(){
+ let key=JSON.stringify(s.a)+'/'+JSON.stringify(s.dev)
+ if(key===trafficKey)return
+ trafficKey=key;flows=[]
+ for(let r of grids){
+ let list=r.streets
+ if(list.length<2)continue
+ let add=(p,kind)=>{if(p.length>1)flows.push({p,kind,busy:r.busy})}
+ for(let pair of r.lines)add(route(...pair),'bus')
+ let n=Math.min(list.length,Math.ceil((r.homes+r.work)*1.5))
+ for(let i=0;i<n&&flows.length<65;i++){
+ let a=i%list.length,b=(a+Math.ceil(list.length/2))%list.length
+ let p=route(list[a],list[b]);if(i%2===0||!r.lines.length)add(p,'car');add(p,'walk')
+ }
+ }
+}
+function xy(k){let j=Math.round(k/100),i=k-j*100;return [(i-j)*36,(i+j)*18]}
+const ctx=traffic.getContext('2d')
+function animate(now){
+ requestAnimationFrame(animate)
+ if(now-last<40)return
+ if(rate&&!info.open&&!panel.open&&!city.open)time+=Math.min(100,now-last)*(rate===2?3:1)/1000
+ last=now
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,W,H)
+ if(overlay||view>=0||tool!==5)return
+ ctx.translate(W/2+X,H*.46+Y);ctx.scale(z,z)
+ flows.forEach(({p,kind,busy},i)=>{
+ let walk=kind==='walk',bus=kind==='bus',n=p.length-1,f=(time*(walk?.48:bus?1.15:1.9-busy*.012)+i*.613)%(2*n),d=f<n?1:-1
+ if(f>=n)f=2*n-f
+ let j=Math.min(n-1,Math.floor(f)),[x,y]=xy(p[j]),[u,v]=xy(p[j+1]),a=(u-x)*d/36,b=(v-y)*d/18,o=walk?13:5
+ ctx.save();ctx.translate(x+(u-x)*(f-j)-b*o,y+(v-y)*(f-j)+a*o*.5)
+ if(walk){ctx.fillStyle='#283948';ctx.fillRect(-1, -3,2,4);ctx.fillStyle=i%2?'#de5367':'#3267a9';ctx.fillRect(-2,-6,4,4);ctx.fillStyle='#ffd39d';ctx.fillRect(-1.5,-8,3,3)}
+ else{
+ ctx.transform(a,b*.5,-b,a*.5,0,0)
+ let w=bus?12:6
+ ctx.fillStyle='#25394c';ctx.fillRect(-w,-4,w*2,8)
+ ctx.translate(-b*3,-a*3);ctx.fillStyle=bus?'#03b99b':['#fd754f','#ffca42','#507bc8','#f6f3eb'][i%4];ctx.fillRect(-w,-4,w*2,8)
+ ctx.fillStyle='#21465b';ctx.fillRect(w-4,-3,3,6);ctx.fillStyle='#fff';ctx.fillRect(-w+2,-2,w-1,4)
+ }
+ ctx.restore()
+ })
+}
+requestAnimationFrame(animate)
 function tile(x,y){
 let k=x+y*100,t=s.a[k],n=Math.abs(Math.sin(x*12.9898+y*78.233)*43758.5453)%1,wet=water(x,y)
 if(wet&&t!==1){if(n<.22)oval(0,0,4+n*30,1,'#b3f3f982');return}
@@ -253,7 +358,7 @@ oval(-11,1,2,2,'#35566b')}
 else for(let i=0;i<20;i+=4)poly(i%8?'#fff':'#fa9642',-i,10-i/2,-i-4,8-i/2,-i-7,13-i/2,-i-3,15-i/2)
 g.restore()}
 if(zone(t)&&s.dev[k]&&!overlay){poly(colors[t],-18,8,0,17,18,8,0,13)}
-if(t>=8)facility(t)
+if(t>=12)civic(t);else if(t>=8)facility(t)
 let r=gridAt.get(k)
 if(view>=0&&r){
  let val=r.used[view]/r.max[view],col=val>1?'#ff543d':val>=.8?'#ffd140':'#1ada98'
@@ -263,12 +368,12 @@ if(view>=0&&r){
 if(((zone(t)&&!access.has(k))||(t>=8&&!r)||(zone(t)&&s.dev[k]&&r?.lack.length&&view<0))&&!path.includes(k)){oval(12,-24,8,8,'#ffb84c');g.fillStyle='#522';g.font='bold 14px system-ui';g.fillText('!',10,-19)}
 if(path.includes(k)||mark.includes(k)){poly(invalid||tool===0?'#ff534877':'#fff17833',-36,0,0,-18,36,0,0,18);g.strokeStyle=invalid||tool===0?'#ff4030':'#fff889';g.lineWidth=3;g.stroke()}
 }
-function draw(){calc();
+function draw(){calc();plan();
  let previews=tool&&!error()?path.filter(k=>!s.a[k]):[]
  for(let k of previews)s.a[k]=tool
  g.setTransform(c.width/W,0,0,c.height/H,0,0);g.clearRect(0,0,W,H);g.translate(W/2+X,H*.46+Y);g.scale(z,z)
 for(let l=-30;l<=30;l++)for(let x=-21;x<=21;x++){let y=l-x,u=(x-y)*36,v=l*18;if(Math.abs(u*z+X)>W/2+38*z||Math.abs(v*z+Y)>H*.55+80*z)continue;g.save();g.translate(u,v);if(previews.includes(x+y*100))g.globalAlpha=.83;tile(x,y);g.restore()}for(let k of previews)delete s.a[k];hud()}
-function resize(){W=innerWidth;H=innerHeight;c.style.width=W+'px';c.style.height=H+'px';c.width=W*2;c.height=H*2;draw()}
+function resize(){W=innerWidth;H=innerHeight;traffic.width=W*2;traffic.height=H*2;traffic.style.width=W+"px";traffic.style.height=H+"px";c.style.width=W+'px';c.style.height=H+'px';c.width=W*2;c.height=H*2;draw()}
 function zoom(f,x=W/2,y=H*.46,dx=0,dy=0){
  let a=z;z=Math.min(3,Math.max(.4,z*f))
  X=x-W/2+(X-x+W/2)*z/a+dx;Y=y-H*.46+(Y-y+H*.46)*z/a+dy
@@ -295,7 +400,7 @@ function preview(x,y){
  }
  let err=error(),label=zone(tool)?names[tool]+' × '+path.length:tool===1?(path.length+' vak'+(path.length===1?'':'ken')+(path.some(bridge)?' · brug':'')):names[tool]
  hint(err||(tool?label+' · €'+total():'Slopen?'),x,y,!!err)
- note=err||(tool>=8?'Net '+(nearNet(path[0]).id+1)+' · +'+size[tool-8]+' '+service[tool-8].toLowerCase():tool===0?'Sloop bevestigen?':zone(tool)?label:label+' · voorbeeld')
+ note=err||(tool>=12?names[tool]+' · net '+(nearNet(path[0]).id+1):tool>=8?'Net '+(nearNet(path[0]).id+1)+' · +'+size[tool-8]+' '+service[tool-8].toLowerCase():tool===0?'Sloop bevestigen?':zone(tool)?label:label+' · voorbeeld')
  draw()
 }
 function pair(){
@@ -334,6 +439,8 @@ c.onpointerup=e=>{
  focused=k
  let r=gridAt.get(k)
  if(r&&(view>=0||r.lack.length||t>=8||t===1))note=netHint(r,view>=0?view:t>=8?t-8:r.lack[0]??0)
+ if(t>=12&&r)note=names[t]+' · net '+(r.id+1)+' · '+metrics(r)[t-12]
+ if(t===1&&r&&view<0&&!r.lack.length)note='Net '+(r.id+1)+' · drukte '+r.busy+'% · '+r.lines.length+' buslijnen'
  if(t>=8&&!r)note=names[t]+' · geen weg'
  mark=[k];draw();clearTimeout(timer);timer=setTimeout(()=>{clearMark();draw()},3500)
  }
@@ -348,5 +455,5 @@ let lastTouch=-1000;document.addEventListener('pointerup',e=>{if(e.pointerType==
  b.click()
 },true)
 document.addEventListener('click',e=>{if(e.detail!==0&&(performance.now()-lastTouch<500||e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents))e.stopImmediatePropagation()},true)
-onresize=resize;resize();selectTool(5);setInterval(()=>{if(rate&&!info.open&&!panel.open&&!document.hidden)tick()},6000);setInterval(()=>{if(rate==2&&!info.open&&!panel.open&&!document.hidden)tick()},3000)
+onresize=resize;resize();selectTool(5);setInterval(()=>{if(rate&&!info.open&&!panel.open&&!city.open&&!document.hidden)tick()},6000);setInterval(()=>{if(rate==2&&!info.open&&!panel.open&&!city.open&&!document.hidden)tick()},3000)
 </script></html>
