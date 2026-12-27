@@ -33,7 +33,7 @@ dialog{padding:18px;width:min(92%,410px);max-height:85dvh;overflow:auto;line-hei
 <p>Vijf mensen. Eén vuur. Een nieuw begin.</p>
 <button class=primary id=play onclick="begin()">Ontdek de vallei</button>
 <button onclick="reroll()">Nieuwe wereld</button>
-<small>De oorsprong &nbsp; · &nbsp; v0.06</small></section></div>
+<small>De oorsprong &nbsp; · &nbsp; v0.08</small></section></div>
 <div id=hud hidden><header class=panel><button aria-label="Menu" data-icon="menu" onclick="menu()"></button><section><b>Steentijd</b><small>10.000 v.Chr. · <span id=day></span></small></section><div id=clock></div><button id=speed onclick="faster()">1×</button></header><div class=panel id=supply></div><button id=meters class=panel onclick="wellbeing()"></button><div class=panel id=construction hidden><button onclick="cancelBuild()">×</button><span id=proposal></span><button id=accept class=primary onpointerup="if(event.pointerType==='touch'&&this.contains(document.elementFromPoint(event.clientX,event.clientY)))construct()" onclick="if(mode)construct()">Akkoord</button></div>
 <aside class=panel><button onclick="scaleBy(1.25)">+</button><button onclick="scaleBy(.8)">−</button></aside>
 <div class=panel id=tip></div>
@@ -76,7 +76,7 @@ function dot(c,x,y,w,h,fill){c.fillStyle=fill;c.beginPath();c.ellipse(x,y,w,h,0,
 function line(c,col,width,...p){c.strokeStyle=col;c.lineWidth=width;c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.stroke()}
 function corner(x,y){let v=[];for(let i of [x-1,x])for(let j of [y-1,y])if(inside(i,j))v.push(tiles[idx(i,j)].h);return v.includes(0)?0:v.reduce((a,b)=>a+b)/v.length}
 function generate(){
- s.stock??=[15,10,5,0];s.build??={};s.got??=[0,0,0,0];s.tasks??={};s.goals??=[];s.roles??=Array(5).fill(-1);s.life??={food:100,drink:100,warm:100,health:100,fuel:65,growth:0,age:0,autoFire:true};
+ s.carry??={};s.tech??=[false,false,false,false];s.haul??=[0,0,0];s.wild??={};s.crops??={};s.stock??=[15,10,5,0];s.build??={};s.got??=[0,0,0,0];s.tasks??={};s.goals??=[];s.roles??=Array(5).fill(-1);s.life??={food:100,drink:100,warm:100,health:100,fuel:65,growth:0,age:0,autoFire:true};
  seed=s.seed;chars=[];tiles=[];features=[];waterTiles=[];points=[];focus=[];sprites=[]
  for(let y=-R;y<R;y++)for(let x=-R;x<R;x++)tiles.push(land(x,y))
  bg.setTransform(1,0,0,1,1940,1220);bg.clearRect(-1940,-1220,3880,2310)
@@ -156,6 +156,7 @@ function spawn(){
  for(let i=0;i<38;i++)add(open[i<3?i*4:floor(hash(i,77)*open.length)],i%3===0?'rabbit':'deer',5+i)
 }
 function move(p,dt){
+ if(gone(p)||p.kind!=='person'&&!p.phase&&members().some(m=>m.job?.target===p&&!m.job.back))return
  if(p.job){if(dt)workStep(p,dt);return}
  if(!dt)return
  if(p.rest>0){p.rest-=dt;return}
@@ -199,6 +200,8 @@ function actor(p){
  dot(g,3,-16.5,.75,.9,'#271d1a');line(g,cloth,1.3,-4,-18,5,-18.7)
  if(p.job){
  let j=p.job
+ if(!j.back&&j.role===4){line(g,'#966035',1.8,4,0,9,-26);poly(g,'#dad9c5',7,-25,10,-32,11,-24)}
+ if(!j.back&&j.role===5){line(g,'#e1ac68',1.4,4,-7,15,-23);line(g,'#fffada',.55,15,-23,18,3);dot(g,18,3,1.5,1.2,'#ff6642')}
  if(j.back){g.fillStyle='#68421f';g.fillRect(-8,-14,6,9);dot(g,-5,-14,3.8,2.4,tones[j.i]);line(g,'#d0a460',1,-8,-10,-2,-10)}
  if(j.harvest>0)line(g,'#fde9a2',1.8,4,-9,10,-10+sin(t*12)*5)
  }
@@ -271,10 +274,10 @@ function draw(){
  let l=a.obj==='rock'?9:20
  g.save();g.translate(a.u,a.v);g.transform(1,0,sx/12,1,0,0);dot(g,0,3,l,7,'#172a2838');g.restore()
  }
- for(let p of chars)if(visible(p))items.push(p)
+ for(let p of chars)if(!gone(p)&&visible(p))items.push(p)
  let camp=tiles[idx(0,0)];items.push(camp);items.sort((a,b)=>a.v-b.v)
  for(let a of items){
- if(a.built){g.save();g.translate(a.u,a.v);g.globalAlpha=a.ghost?.83:mode?.52:1;structure(g,a.built,a.b);g.restore()}
+ if(a.built){g.save();g.translate(a.u,a.v);g.globalAlpha=a.ghost?.83:mode?.52:1;structure(g,a.built,a.b,a.ghost?null:keyOf(a));g.restore()}
  else if(a.kind)actor(a)
  else if(a===camp){g.save();g.translate(0,camp.v);fire();g.restore()}
  else{
@@ -335,7 +338,7 @@ function inspect(x,y){
  if(at&&building(at)){picked=at;let k=building(at);tip(labels[k],k==='hut'?'3 slaapplaatsen · '+beds()+' in totaal':k==='store'?'Inleverpunt · +40 ruimte per grondstof':'Stamleden lopen hier sneller.');return}
  let target=picked;let [ox,oy]=camera(),u=(x-ox)/zoom,v=(y-oy)/zoom
  if(target&&hypot(target.u-u,target.v-v)<10){discover(target.type);return}
- let hit=chars.map(p=>[p,hypot(u-p.u,v-p.v+(p.kind==='rabbit'?4:9))]).sort((a,b)=>a[1]-b[1])[0]
+ let hit=chars.filter(p=>!gone(p)).map(p=>[p,hypot(u-p.u,v-p.v+(p.kind==='rabbit'?4:9))]).sort((a,b)=>a[1]-b[1])[0]
  picked=null;follow=-1
  if(hit[1]<max(12,17/zoom)){
  let p=hit[0];if(p.kind==='person'){tip(people[p.n],'Stamlid · tik op Stam om te volgen.');return}
@@ -349,6 +352,9 @@ function inspect(x,y){
  if(score<best){best=score;picked=a}
  }
  if(best>45){picked=null;tip('Rand van de vallei','Tik op Kamp om terug te keren.');return}
+ if(building(picked)==='field'){
+ let end=s.crops[keyOf(picked)]
+ tip('Akker',end==null?'Wacht op water boven de reserve van twee maaltijden.':end>s.life.age?'Rijp over '+Math.ceil(end-s.life.age)+' spelseconden.':'Rijp · kies een boer via Stam.');return}
  discover(picked.type)
 }
 function scaleBy(f,x=W/2,y=H*.465,dx=0,dy=0){
@@ -400,7 +406,55 @@ function findPlace(i){
  tip('Zoek '+checklist[i].toLowerCase(),'Tik in het midden om de ontdekking vast te leggen.')
 }
 const members=()=>chars.slice(0,s.roles.length)
-const jobs=['Verzamelaar','Houthakker','Steenhouwer','Waterdrager'],vitals=['food','drink','warm','health'],captions=['Voeding','Water','Warmte','Gezond']
+const jobs=['Verzamelaar','Houthakker','Steenhouwer','Waterdrager','Jager','Visser','Boer'],vitals=['food','drink','warm','health'],captions=['Voeding','Water','Warmte','Gezond']
+const ideas=[
+ ['Vuurstenen speer',3,2,'Jagers volgen herten en konijnen. Na de vangst blijft het gebied 90 seconden rustig.'],
+ ['Visfuik',5,1,'Vissers halen 7 voedsel per tocht bij de oever.'],
+ ['Graafstok',4,3,'Bouw akkers. Een boer oogst 12 voedsel per rijpe akker.'],
+ ['Droogrek',8,5,'Elke vangst en oogst levert 3 extra voedsel op.']
+]
+function invent(i){
+ let [,w,r]=ideas[i]
+ if(s.tech[i]||s.stock[1]<w||s.stock[2]<r||i===3&&s.haul.some(n=>!n))return
+ s.stock[1]-=w;s.stock[2]-=r;s.tech[i]=true;stocks();save();research()
+}
+function research(){
+ panel('Uitvindingen','<div class=tag>Steentijd · '+s.tech.filter(Boolean).length+' / 4</div><p>'+s.stock[1]+' hout · '+s.stock[2]+' steen</p><small>Kies na een uitvinding bij Stam het nieuwe beroep. Bij voldoende voorraad rusten specialisten uit.</small>'+ideas.map(([name,w,r,desc],i)=>{
+ let locked=i===3&&s.haul.some(n=>!n)
+ return '<div class=item><b>'+(s.tech[i]?'✓ ':'')+name+'</b><small>'+desc+'</small>'+(s.tech[i]?(i<3?'<small>'+jobs[i+4]+' · '+s.haul[i]+' voedsel geleverd</small>':''): '<button class="wide primary" '+(locked||s.stock[1]<w||s.stock[2]<r?'disabled':'')+' onclick="invent('+i+')">'+(locked?'Eerst jagen, vissen en oogsten':'Ontwikkel · '+w+' hout · '+r+' steen')+'</button>')+'</div>'
+ }).join('')+'<button class="wide primary" onclick="tribe()">Beroepen verdelen ›</button><button class=wide onclick="buildPanel()">Naar Bouw ›</button>')
+}
+const gone=p=>p.kind!=='person'&&s.wild[p.n]>s.life.age
+function expedition(p,role){
+ let choices=new Map(),claimed=members().map(m=>m.job?.target)
+ if(role===4){
+ for(let a of chars)if(a.kind!=='person'&&!gone(a)&&!claimed.includes(a)&&reachable.has(a.to)&&!solid(a.to))choices.set(a.to,a)
+ }else if(role===5){
+ for(let a of sources[3])if(!solid(a)&&!claimed.includes(a))choices.set(a,a)
+ }else for(let id in s.crops){
+ let a=tiles[id]
+ if(s.crops[id]!=null&&s.crops[id]<=s.life.age&&!claimed.includes(a)&&building(a)==='field')choices.set(a,a)
+ }
+ if(!choices.size)return
+ let path=way(p.to,choices)
+ if(!path)return
+ let source=path.at(-1)||p.to,target=choices.get(source)
+ p.job={i:0,role,path,source,target,harvest:0,amount:(role===4?(target.kind==='deer'?10:6):role===5?7:12)+(s.tech[3]?3:0)}
+ p.rest=0;s.tasks[p.n]=0
+}
+function field(c,id){
+ let f=id==null?1:s.crops[id]==null?0:clamp(1-(s.crops[id]-s.life.age)/40,0,1)
+ poly(c,'#714328',0,-13,27,0,0,14,-27,0)
+ for(let i=-2;i<=2;i++){
+ line(c,'#ae7040',3,i*5-11,i*2.5+5.5,i*5+11,i*2.5-5.5)
+ for(let j=-2;j<=2;j++){
+ let x=(i+j)*5,y=(i-j)*2.5,h=2+f*10
+ line(c,f===1?'#e4b144':'#91b64b',1.6,x,y,x+1,y-h)
+ line(c,'#bcd764',1,x,y-2,x-2,y-h*.8)
+ if(f===1)dot(c,x+1,y-h,1.6,3,'#ffde72')
+ }}
+}
+
 function join(n){
  let a=tiles.filter(q=>!q.wet&&!q.obj&&!building(q)&&(q.x||q.y)&&hypot(q.x,q.y)<5&&!chars.some(p=>p.to===q))[0]||tiles[idx(1,0)]
  chars.splice(n,0,{kind:'person',n,base:a,from:a,to:a,u:a.u,v:a.v,phase:0,rest:1,dir:1})
@@ -429,12 +483,20 @@ function feedFire(){
 }
 function distribute(){
  let expected=s.stock.slice()
- for(let i of Object.values(s.tasks))expected[i]+=yields[i]
+ for(let m of members())if(m.job)expected[m.job.i]+=m.job.amount??yields[m.job.i]
+ let priority=m=>{let i=s.roles[m.n];return i===-1?1e8:i>=4?s.haul[i-4]:1e7}
  let wants=[min(limit(),max(15,need()*4)),min(limit(),22),min(limit(),14),min(limit(),max(12,need()*4))]
- let available=members().filter(p=>!p.job&&s.roles[p.n]!==-2).sort((a,b)=>(s.roles[a.n]===-1)-(s.roles[b.n]===-1))
+ let available=members().filter(p=>!p.job&&s.roles[p.n]!==-2).sort((a,b)=>priority(a)-priority(b))
  let changed=false
  for(let p of available){
  let i=s.roles[p.n]
+ if(i>=4){
+ if(expected[0]<limit()&&s.tech[i-4]){
+ expedition(p,i)
+ if(p.job){expected[0]+=p.job.amount;changed=true}
+ }
+ continue
+ }
  if(i===-1){
  let ranked=[3,0,1,2].filter(j=>expected[j]<wants[j]).sort((a,b)=>expected[a]/wants[a]-expected[b]/wants[b])
  if(!ranked.length)break
@@ -447,6 +509,7 @@ function distribute(){
  if(changed)stocks()
 }
 function survival(){
+ for(let id in s.crops)if(s.crops[id]===null&&s.stock[3]>need()*2){s.stock[3]--;s.crops[id]=floor(s.life.age)+40;stocks()}
  let l=s.life,sec=floor(l.age),n=s.roles.length
  l.fuel=max(0,l.fuel-(night()?1.15:.65))
  if(l.autoFire&&l.fuel<=25&&s.stock[1]){s.stock[1]--;l.fuel+=40;stocks()}
@@ -479,7 +542,7 @@ function assign(n,v){s.roles[n]=Number(v);save();tribe()}
 function allRoles(v){s.roles.fill(v);save();tribe()}
 function tribe(){
  let top=sheet.open?sheet.scrollTop:0
- panel('Stam · '+s.roles.length,'<div class=item><b>'+beds()+' slaapplaatsen · '+s.roles.length+' mensen</b><div class=track><em style="width:'+100*s.life.growth/75+'%"></em></div><small>'+(barrier()||'Nieuwe bewoner over '+(75-s.life.growth)+' spelseconden.')+'</small></div><div class=sub><button onclick="allRoles(-1)">Iedereen auto</button><button onclick="allRoles(-2)">Handmatig</button><button onclick="wellbeing()">Welzijn</button></div><small>Auto vult tekorten aan. Specialisten verzamelen sneller en werken tot de opslag vol is. Handmatig werkt alleen op jouw verzoek. Lopende klussen worden afgemaakt.</small>'+members().map(p=>'<div class=mate><button onclick="watch('+p.n+')"><b>'+people[p.n]+' ›</b><small>'+(p.job?(p.job.back?'Brengt ':'Haalt ')+resources[p.job.i].toLowerCase():'In het kamp')+'</small></button><select aria-label="Beroep '+people[p.n]+'" onchange="assign('+p.n+',this.value)">'+['Handmatig','Auto',...jobs].map((j,i)=>'<option value="'+(i-2)+'" '+(s.roles[p.n]===i-2?'selected':'')+'>'+j+'</option>').join('')+'</select></div>').join('')+'<button class=wide onclick="missions()">Kampdoelen ›</button>')
+ panel('Stam · '+s.roles.length,'<button class="wide primary" onclick="research()">Uitvindingen · '+s.tech.filter(Boolean).length+' / 4 ›</button><div class=item><b>'+beds()+' slaapplaatsen · '+s.roles.length+' mensen</b><div class=track><em style="width:'+100*s.life.growth/75+'%"></em></div><small>'+(barrier()||'Nieuwe bewoner over '+(75-s.life.growth)+' spelseconden.')+'</small></div><div class=sub><button onclick="allRoles(-1)">Iedereen auto</button><button onclick="allRoles(-2)">Handmatig</button><button onclick="wellbeing()">Welzijn</button></div><small>Auto vult tekorten aan. Specialisten verzamelen sneller en werken tot de opslag vol is. Handmatig werkt alleen op jouw verzoek. Lopende klussen worden afgemaakt.</small>'+members().map(p=>'<div class=mate><button onclick="watch('+p.n+')"><b>'+people[p.n]+' ›</b><small>'+(p.job?(p.job.back?'Brengt ':'Haalt ')+resources[p.job.i].toLowerCase():'In het kamp')+'</small></button><select aria-label="Beroep '+people[p.n]+'" onchange="assign('+p.n+',this.value)">'+['Handmatig','Auto',...jobs].map((j,i)=>'<option value="'+(i-2)+'" '+(i>=6&&!s.tech[i-6]?'disabled ':'')+(s.roles[p.n]===i-2?'selected':'')+'>'+j+'</option>').join('')+'</select></div>').join('')+'<button class=wide onclick="missions()">Kampdoelen ›</button>')
  sheet.scrollTop=top
 }
 function wellbeing(){
@@ -499,7 +562,7 @@ function mapPanel(){
  el.onpointerup=e=>{let b=el.getBoundingClientRect(),a=tiles[idx(clamp(floor(64*(e.clientX-b.left)/b.width)-32,-32,31),clamp(floor(64*(e.clientY-b.top)/b.height)-32,-32,31))];if(!a)return;sheet.close();center(a.u,a.v);picked=a;tip('Vallei · '+s.seed,'Tik op de kaart om de omgeving te onderzoeken.')}
 }
 function menu(){
- panel('Oeverdam Ages','<div class=tag>De oorsprong · v0.06</div><p>Verken het landschap rond het kamp. Stel via Stam beroepen in. Tik op de vier balkjes voor gezondheid en groei. Gebruik twee vingers om te zoomen en het ontdekboek om dieren en plekken te vinden.</p><div class=item><b>Wereld '+s.seed+'</b><small>'+(canSave?'Automatisch lokaal opgeslagen':'Lokale opslag niet beschikbaar')+'</small></div><button class=wide onclick="low=!low;resize();save();menu()">Batterijbesparing · '+(low?'aan':'uit')+'</button><button class=wide onclick="sheet.close();homeScreen()">Beginscherm</button><button class="primary wide" onclick="sheet.close()">Verder verkennen</button>')
+ panel('Oeverdam Ages','<div class=tag>De oorsprong · v0.08</div><p>Verken het landschap rond het kamp. Open Stam → Uitvindingen en verdeel de nieuwe beroepen. Tik op de vier balkjes voor gezondheid en groei. Gebruik twee vingers om te zoomen en het ontdekboek om dieren en plekken te vinden.</p><div class=item><b>Wereld '+s.seed+'</b><small>'+(canSave?'Automatisch lokaal opgeslagen':'Lokale opslag niet beschikbaar')+'</small></div><button class=wide onclick="low=!low;resize();save();menu()">Batterijbesparing · '+(low?'aan':'uit')+'</button><button class=wide onclick="sheet.close();homeScreen()">Beginscherm</button><button class="primary wide" onclick="sheet.close()">Verder verkennen</button>')
 }
 function homeScreen(){cancelBuild();rate=1;previous=1;controls();stamp=-1;save();playing=false;center();zoom=1.7;picked=null;$('play').textContent=s.started?'Verder verkennen':'Ontdek de vallei';$('home').hidden=false;$('hud').hidden=true}
 function reroll(){
@@ -532,7 +595,7 @@ function loop(now){
  }
  draw()
 }
-const resources=['Voedsel','Hout','Steen','Water'],tones=['#fa8061','#d4a467','#bdc8ca','#5cdff3'],yields=[5,5,4,6],labels={hut:'Huiden hut',path:'Zandpad',store:'Opslagplaats',remove:'Slopen'},costs={hut:[8,3],path:[1,0],store:[12,6],remove:[0,0]}
+const resources=['Voedsel','Hout','Steen','Water'],tones=['#fa8061','#d4a467','#bdc8ca','#5cdff3'],yields=[5,5,4,6],labels={hut:'Huiden hut',path:'Zandpad',store:'Opslagplaats',field:'Akker',remove:'Slopen'},costs={hut:[8,3],path:[1,0],store:[12,6],field:[4,1],remove:[0,0]}
 labels.hut='Hut van huiden'
 let mode='',plan=[],prior=[],startTile,issue='',berryTiles=[],deposits=[],sources=[],reachable
 const keyOf=a=>idx(a.x,a.y),building=a=>s.build[keyOf(a)],solid=a=>building(a)&&building(a)!=='path',count=k=>Object.values(s.build).filter(x=>x===k).length,beds=()=>count('hut')*3,limit=()=>25+count('store')*40
@@ -556,7 +619,11 @@ function initCamp(){
  occupied.add(p.from)
  }
  let queued=s.tasks;s.tasks={}
- for(let id in queued)send(queued[id],+id)
+ for(let id in s.carry){
+ let p=chars[id],j=s.carry[id]
+ p.job={...j,i:0,back:true,path:way(p.to,new Set([camp]))||[]};s.tasks[id]=0;delete queued[id]
+ }
+ for(let id in queued)if(s.roles[id]<4)send(queued[id],+id)
  stocks()
 }
 function stocks(){
@@ -609,16 +676,19 @@ function workStep(p,dt){
  let j=p.job
  if(!p.phase&&!j.path.length){
  if(j.back){
- let add=max(0,min(limit()-s.stock[j.i],yields[j.i]))
- s.stock[j.i]+=add;s.got[j.i]+=add
- delete s.tasks[p.n];p.job=null;p.rest=1;stocks()
+ let add=max(0,min(limit()-s.stock[j.i],j.amount??yields[j.i]))
+ if(j.role)s.haul[j.role-4]+=add;s.stock[j.i]+=add;s.got[j.i]+=add
+ delete s.carry[p.n];delete s.tasks[p.n];p.job=null;p.rest=1;stocks()
  if(!mode&&j.manual)tip(people[p.n]+' is terug · +'+add+' '+resources[j.i].toLowerCase(),advice())
  if(picked===j.source)picked=null
  save();return
  }
- if(!j.harvest)j.harvest=2
+ if(!j.harvest)j.harvest=j.role===5?6:j.role?4:2
  j.harvest-=dt*(s.life.health<50?.65:1)*(s.roles[p.n]===j.i?1.5:1)
  if(j.harvest>0)return
+ if(j.role)s.carry[p.n]={role:j.role,amount:j.amount}
+ if(j.role===4)s.wild[j.target.n]=s.life.age+90
+ if(j.role===6)s.crops[keyOf(j.source)]=null
  j.back=true;j.harvest=0
  let places=[tiles[idx(0,0)],...Object.keys(s.build).filter(k=>s.build[k]==='store').map(k=>tiles[k])]
  let open=places.flatMap(neighbors).filter(a=>!a.obj&&reachable.has(a)&&!solid(a)&&!members().some(o=>o!==p&&(o.to===a||o.job?.back&&o.job.path.at(-1)===a)))
@@ -630,19 +700,19 @@ function workStep(p,dt){
  let q=p.phase;p.u=p.from.u+(p.to.u-p.from.u)*q;p.v=p.from.v+(p.to.v-p.from.v)*q
  if(q>=1){p.phase=0;p.from=p.to}
 }
-function objectives(){return [['Verzamel alle vier de grondstoffen',s.got.every(v=>v>0)],['Bouw twee hutten voor de stam',beds()>=5],['Leg drie vakken zandpad aan',count('path')>=3],['Bouw een opslagplaats',count('store')>0],['Verwelkom een zesde stamlid',s.roles.length>=6]]}
+function objectives(){return [['Verzamel alle vier de grondstoffen',s.got.every(v=>v>0)],['Bouw twee hutten voor de stam',beds()>=5],['Leg drie vakken zandpad aan',count('path')>=3],['Bouw een opslagplaats',count('store')>0],['Verwelkom een zesde stamlid',s.roles.length>=6],['Jaag, vis en oogst met drie beroepen',s.haul.every(n=>n>0)],['Ontwikkel het droogrek',s.tech[3]]]}
 function advice(){return objectives().find(v=>!v[1])?.[0]||'Alle kampdoelen behaald!'}
 function missions(){
  panel('Kampdoelen',objectives().map(([n,b])=>'<div class=item>'+(b?'✓ ':'○ ')+n+'</div>').join('')+'<p>Tik op de voorraadbalk om iemand één keer te laten verzamelen. Halverwege het werk zie je een grondstof boven het stamlid. Zandpaden versnellen het lopen.</p><small>De stam eet en drinkt elke 30 spelseconden. Bronnen raken niet uitgeput. Tik op Stam voor beroepen.</small><button class="wide primary" onclick="buildPanel()">Bouwen</button>')
 }
 function buildPanel(){
- panel('Nederzetting','<small>'+beds()+' slaapplaatsen · opslag tot '+limit()+' per soort</small>'+Object.keys(labels).map((k,i)=>'<button class="wide recipe" id="r'+k+'" onclick="choose(&quot;'+k+'&quot;)"><canvas width="126" height="106"></canvas><span><b>'+labels[k]+'</b><small>'+['3 slaapplaatsen','Sneller lopen · per vak','+40 per soort en inleverpunt','De helft van het materiaal terug'][i]+'</small>'+(i<3?costs[k][0]+' hout'+(costs[k][1]?' · '+costs[k][1]+' steen':''):'')+'</span><em>›</em></button>').join('')+'<button class=wide onclick="missions()">Kampdoelen · '+objectives().filter(v=>v[1]).length+' / 4</button>')
+ panel('Nederzetting','<button class="wide primary" onclick="research()">Uitvindingen ›</button><small>'+beds()+' slaapplaatsen · opslag tot '+limit()+' per soort</small>'+Object.keys(labels).map((k,i)=>'<button class="wide recipe" id="r'+k+'" onclick="choose(&quot;'+k+'&quot;)"><canvas width="126" height="106"></canvas><span><b>'+labels[k]+'</b><small>'+['3 slaapplaatsen','Sneller lopen · per vak','+40 per soort en inleverpunt',s.tech[2]?'1 water · groeit in 40 s · vereist boer':'Ontwikkel de graafstok','De helft van het materiaal terug'][i]+'</small>'+(i<4?costs[k][0]+' hout'+(costs[k][1]?' · '+costs[k][1]+' steen':''):'')+'</span><em>›</em></button>').join('')+'<button class=wide onclick="missions()">Kampdoelen · '+objectives().filter(v=>v[1]).length+' / 7</button>')
  for(let k in labels){let c=$('r'+k).querySelector('canvas').getContext('2d');c.translate(63,73);c.scale(2,2)
  if(k==='path'){line(c,'#986d3c',14,-25,2,-4,-10,22,3);line(c,'#e3bd78',11,-25,2,-4,-10,22,3)}
  else if(k==='remove'){line(c,'#bb8254',5,-11,8,7,-24);poly(c,'#b8cbca',-7,-27,13,-24,18,-15,-9,-18)}
  else structure(c,k,.8)}
 }
-function choose(k){
+function choose(k){if(k==='field'&&!s.tech[2])return research()
  sheet.close();mode=k;follow=-1;picked=null;plan=[];prior=[]
  $('construction').hidden=false;document.querySelector('footer').hidden=true;document.querySelector('aside').hidden=true
  tip(labels[k],k==='path'?'Sleep je pad. Twee vingers om te schuiven.':'Tik op een vak. Wijzig de plek of bevestig.')
@@ -677,6 +747,7 @@ function review(){
  if(mode==='remove'&&n){
  let k=building(plan[0])
  if(!k)issue='Hier staat niets'
+ else if(k==='field'&&members().some(p=>p.job?.target===plan[0]&&!p.job.back))issue='Oogst bezig'
  else if(k==='store'&&s.stock.some(q=>q>limit()-40))issue='Gebruik eerst de extra voorraad'
  else text=labels[k]+' slopen?'
  }else if(n){
@@ -699,10 +770,10 @@ function construct(){
  for(let a of plan){
  let id=keyOf(a)
  if(mode==='remove'){
- let k=building(a);delete s.build[id]
+ let k=building(a);delete s.build[id];delete s.crops[id]
  for(let i=0;i<2;i++)s.stock[i+1]=min(limit(),s.stock[i+1]+floor(costs[k][i]/2))
  }else{
- s.build[id]=mode
+ s.build[id]=mode;if(mode==='field')s.crops[id]=null
  if(mode!=='path')for(let p of chars)if(p.to===a&&!p.job){
  let q=neighbors(a).find(b=>!b.wet&&!b.obj&&!solid(b)&&(b.x||b.y)&&!chars.some(o=>o.to===b))
  if(q){p.from=p.to=q;p.u=q.u;p.v=q.v;p.phase=0}
@@ -723,7 +794,7 @@ function drawPath(c,a){
  }
  for(let j=0;j<4;j++)dot(c,a.u+sin(j*4)*6,a.v+cos(j*3)*2,1,.6,'#a97a4e')
 }
-function structure(c,k,b){
+function structure(c,k,b,id){if(k==='field')return field(c,id)
  dot(c,4,3,23,9,'#29282250')
  if(k==='hut'){
  dot(c,0,1,20,9,'#593e2c')
